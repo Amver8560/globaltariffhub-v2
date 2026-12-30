@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageLang from "@/components/PageLang";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
 
 export default function Terms() {
   return (
-    <div style={{ backgroundColor: "#0B1B33", minHeight: "100vh", color: "#FFFFFF", fontFamily: "'Helvetica Neue', Arial, sans-serif" }}>
+    <div lang="en" style={{ backgroundColor: "#0B1B33", minHeight: "100vh", color: "#FFFFFF", fontFamily: "'Helvetica Neue', Arial, sans-serif" }}>
+      <PageLang lang="en" />
 
       {/* Navbar */}
       <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 40px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
@@ -28,7 +30,7 @@ export default function Terms() {
         <div style={{ marginBottom: 40 }}>
           <span style={{ background: "rgba(227,179,65,0.15)", border: "1px solid rgba(227,179,65,0.4)", borderRadius: 20, padding: "5px 16px", color: "#E3B341", fontSize: 12, fontWeight: 600 }}>Legal</span>
           <h1 style={{ fontSize: 34, fontWeight: 800, marginTop: 20, marginBottom: 8, letterSpacing: -0.5 }}>Terms of Use</h1>
-          <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13 }}>Last updated: June 2026</p>
+          <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13 }}>Last updated: December 2026</p>
         </div>
 
         {[
@@ -38,7 +40,7 @@ export default function Terms() {
           },
           {
             title: "2. Description of service",
-            body: "Global Tariff Hub is a support platform for international trade analysis. It enables users to search tariff codes (HS, NCM, TARIC), analyze transactions using certificates of origin, calculate CIF costs, and analyze the viability of import operations. All data is provided for reference purposes and is sourced from public sources such as the WTO (WTO API), Brazil's Siscomex, and the European Union's TARIC database, all of which are subject to changes that may not be reflected in real time.",
+            body: "Global Tariff Hub is a support platform for international trade analysis. It enables users to search tariff codes (HS, NCM, TARIC), analyze transactions using certificates of origin, calculate CIF costs, and analyze the viability of import operations. All data is provided for reference purposes and is sourced from public sources such as the WTO (WTO API), WITS / UNCTAD TRAINS, Brazil's Siscomex, and the European Union's TARIC database, all of which are subject to changes that may not be reflected in real time.",
           },
           {
             title: "3. Informational nature of data",
@@ -50,7 +52,7 @@ export default function Terms() {
           },
           {
             title: "5. Reference sources and limitation of liability",
-            body: "GTH uses data from public sources (WTO API, BrasilAPI/Siscomex, TARIC EU) as reference. These sources are subject to frequent regulatory changes. We do not guarantee the accuracy, completeness, or real-time currency of the data provided. AI-generated results are indicative only and do not constitute legal, tax, or customs advice. GTH shall not be liable for economic losses, customs penalties, classification errors, or any other damages arising from use of the platform.",
+            body: "GTH uses data from public sources (WTO API, WITS / UNCTAD TRAINS, BrasilAPI/Siscomex, TARIC EU) as reference. These sources are subject to frequent regulatory changes. We do not guarantee the accuracy, completeness, or real-time currency of the data provided. AI-generated results are indicative only and do not constitute legal, tax, or customs advice. GTH shall not be liable for economic losses, customs penalties, classification errors, or any other damages arising from use of the platform.",
           },
           {
             title: "6. Intellectual property",

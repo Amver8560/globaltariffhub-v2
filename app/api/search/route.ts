@@ -5,6 +5,8 @@ import { aiErrorResponse, buildAIErrorPayload, MODEL_DEADLINE_MS, ENRICH_DEADLIN
 import { resolveTariff, toLegacyView } from "@/lib/tariffResolver";
 import { getTradeAgreement } from "@/lib/tradeAgreements";
 import type { TariffStatus } from "@/lib/tariffDatum";
+import { argentinaNote, sanitizeRegulatory } from "@/lib/regulatoryNotes";
+import { ncmLineExists } from "@/lib/ncmApi";
 
 const STATUS_TO_LEGACY_CONF: Record<TariffStatus, "alta" | "media" | "baja"> = {
   determined: "alta",
@@ -34,9 +36,9 @@ Devolvés ÚNICAMENTE un JSON con este formato exacto, sin texto adicional:
       "preferential_rate": "0%",
       "trade_agreement": "MERCOSUR",
       "agreement_note": "Arancel 0% por acuerdo MERCOSUR entre Argentina y Brasil",
-      "origin_documents": ["Factura comercial", "Packing list", "Certificado de origen MERCOSUR", "Certificado de calidad INAO"],
-      "destination_documents": ["DI - Declaración de importación", "Análisis de laboratorio MAPA", "Registro de bebidas ANVISA"],
-      "notes": "Para recipientes > 2 litros usar código 2204.29",
+      "origin_documents": ["Factura comercial", "Packing list", "Certificado de origen MERCOSUR", "Certificado de análisis INV"],
+      "destination_documents": ["Declaración de importación (DUIMP o DI, según corresponda)", "Análisis de laboratorio MAPA", "Registro del producto en MAPA"],
+      "notes": "Más de 2 y hasta 10 litros: subpartida 2204.22. Más de 10 litros: 2204.29",
       "confidence": "alta",
       "recommended": true,
       "applies_when": "Tu producto es vino en botella o envase individual de hasta 2 litros.",
@@ -64,19 +66,18 @@ Reglas:
 - Si "trade_agreement" es "Ninguno", NO incluyas "Certificado de origen" ni ninguna de sus variantes ("Certificado de origen MERCOSUR", "Certificado de origen preferencial", "EUR.1", "Form A", etc.) en "origin_documents" ni en "destination_documents": un certificado de origen preferencial solo tiene sentido cuando existe un acuerdo que otorga tasa preferencial. Si el país de destino exige un certificado de origen NO preferencial por un régimen puntual (antidumping, cupo, licencia), escribilo exactamente como "Certificado de origen no preferencial (si lo exige el régimen del destino)"
 - "origin_documents" son los documentos que el exportador necesita en el país de origen
 - "destination_documents" son los que pide el país importador para el ingreso
+- Usá la nomenclatura HS 2022 vigente. Antes de proponer un código, revisá TODAS las subpartidas hermanas y sus umbrales (capacidad, peso, composición, potencia): no saltees subpartidas intermedias. Ejemplo: en 2204.2, hasta 2 litros es 2204.21; más de 2 y hasta 10 litros es 2204.22; más de 10 litros es 2204.29
+- "ncm_code" debe ser una línea NCM de 8 dígitos que exista. No completes con ceros una subpartida que tiene aperturas (ej: 2204.29.00 no existe; las líneas son 2204.29.10 y 2204.29.20). Si no estás seguro de la apertura, decilo en "notes"
 - Devolvé entre 1 y 3 resultados ordenados por relevancia. El primer resultado SIEMPRE debe ser el más probable y tener "recommended": true. Los siguientes deben tener "recommended": false.
 - "confidence" puede ser "alta", "media" o "baja"
 - "recommended": true solo en el primer resultado (el más probable). Los demás "recommended": false.
-- "applies_when": frase corta y simple (1 oración) que explica EN QUÉ CASO aplica ESE código específico. Escribila en lenguaje llano, sin jerga técnica. Ejemplo: "Tu producto es vino en botella individual de hasta 2 litros." o "Si tu producto se vende a granel en envases mayores a 2 litros, usá este código." Siempre debe estar presente en todos los resultados.
+- "applies_when": frase corta y simple (1 oración) que explica EN QUÉ CASO aplica ESE código específico. Escribila en lenguaje llano, sin jerga técnica. Ejemplo: "Tu producto es vino en botella individual de hasta 2 litros." o "Si tu vino se vende en envases de más de 2 y hasta 10 litros, como bag-in-box, usá este código." Siempre debe estar presente en todos los resultados.
 - El campo "taxes" muestra SOLO el arancel de importación y sus variantes por acuerdo comercial. NO incluyas IVA, percepciones, impuestos internos, sellos ni ningún tributo que no sea el arancel propiamente dicho — esos son competencia del despachante de aduana de cada país. Estructura del array taxes[]:
   1. Arancel general (MFN/NMF): tasa base sin acuerdo preferencial
   2. Arancel preferencial: solo si hay acuerdo comercial activo entre origen y destino (ej: MERCOSUR 0%, KCFTA 0%)
   3. Antidumping o cuota arancelaria: solo si aplica específicamente a ese producto y ruta
   Ejemplo: [{ "code": "Arancel MFN", "rate": "8%", "label": "Arancel general de importación", "note": "" }, { "code": "Arancel KCFTA", "rate": "0%", "label": "Tasa preferencial con certificado de origen KCFTA", "note": "" }]
 - Solo respondés con el JSON, sin texto adicional, sin markdown`;
-
-// Nota específica de Argentina — se agrega solo cuando la operación es hacia/desde Argentina.
-const ARG_NOTE = `Nota Argentina (destino u origen Argentina): usá SEDI y DUA, y certificados de los organismos vigentes (SENASA, ANMAT, ENACOM según el producto). Nunca menciones SIRA, SIMI, DJAI ni DJCP (fueron eliminados). Trámites a través de VUCE (vuce.gob.ar). Usá ARCA, no AFIP.`;
 
 const ENRICHED_MARKER = "\x00ENRICHED\x00";
 
@@ -134,7 +135,7 @@ export async function POST(req: NextRequest) {
       ];
     }
 
-    const isArgentina = /argentina/i.test(origin) || /argentina/i.test(destination);
+    const arNote = argentinaNote(origin, destination);
 
     const readable = new ReadableStream({
       async start(controller) {
@@ -159,7 +160,7 @@ export async function POST(req: NextRequest) {
                 max_tokens: 2048,
                 system: [
                   { type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } },
-                  ...(isArgentina ? [{ type: "text" as const, text: ARG_NOTE }] : []),
+                  ...(arNote ? [{ type: "text" as const, text: arNote }] : []),
                 ],
                 messages,
               },
@@ -190,6 +191,7 @@ export async function POST(req: NextRequest) {
             await emitError(new Error("El modelo no devolvió un JSON utilizable"));
             return;
           }
+          parsed = sanitizeRegulatory(parsed, origin, destination);
 
           // Nombre del acuerdo: si la tabla común lo conoce, manda sobre el que
           // escribió el modelo, así M01, M02 y M04 muestran el mismo nombre.
@@ -216,17 +218,22 @@ export async function POST(req: NextRequest) {
               const enrichAll = Promise.all(
                 results.map(async (r) => {
                   const code = String(r.hs_code || r.ncm_code || r.taric_code || "");
-                  const resolved = await resolveTariff({
-                    importCountry: destination,
-                    originCountry: String(r.origin || origin || ""),
-                    code,
-                    system,
-                  }).catch(() => null);
+                  const [resolved, ncmExists] = await Promise.all([
+                    resolveTariff({
+                      importCountry: destination,
+                      originCountry: String(r.origin || origin || ""),
+                      code,
+                      system,
+                    }).catch(() => null),
+                    r.ncm_code ? ncmLineExists(String(r.ncm_code)).catch(() => null) : null,
+                  ]);
 
                   const enriched: Record<string, unknown> = { ...r };
                   // La cifra de tasa de la IA no se usa para determinación.
                   delete enriched.base_rate;
                   delete enriched.preferential_rate;
+                  // true sólo si la fuente confirma que la línea NCM no existe.
+                  enriched.ncm_not_found = ncmExists === false;
 
                   if (resolved) {
                     const legacy = toLegacyView(resolved);

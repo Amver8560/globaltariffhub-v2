@@ -29,7 +29,7 @@ export default function Legales() {
         <div style={{ marginBottom: 48 }}>
           <span style={{ background: "rgba(227,179,65,0.15)", border: "1px solid rgba(227,179,65,0.4)", borderRadius: 20, padding: "5px 16px", color: "#E3B341", fontSize: 12, fontWeight: 600 }}>Legal</span>
           <h1 style={{ fontSize: 34, fontWeight: 800, marginTop: 20, marginBottom: 8, letterSpacing: -0.5 }}>Aviso Legal</h1>
-          <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13 }}>Última actualización: junio 2026</p>
+          <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13 }}>Última actualización: diciembre 2026</p>
         </div>
 
         {/* Aviso principal — destacado */}
@@ -63,7 +63,7 @@ export default function Legales() {
           {
             icon: "🌐",
             title: "Fuentes de referencia utilizadas",
-            body: "GTH utiliza como referencia datos provenientes de: WTO API (Organización Mundial del Comercio), BrasilAPI / Siscomex (Receita Federal de Brasil) y TARIC (Comisión Europea). Estas fuentes están sujetas a cambios normativos que pueden no reflejarse de inmediato en la plataforma. GTH actúa como intermediario de consulta y no redistribuye bases de datos completas ni garantiza la vigencia de los datos en el momento exacto de la consulta.",
+            body: "GTH utiliza como referencia datos provenientes de: WTO API (Organización Mundial del Comercio), WITS / UNCTAD TRAINS (Banco Mundial y UNCTAD), BrasilAPI / Siscomex (Receita Federal de Brasil) y TARIC (Comisión Europea). Estas fuentes están sujetas a cambios normativos que pueden no reflejarse de inmediato en la plataforma. GTH actúa como intermediario de consulta y no redistribuye bases de datos completas ni garantiza la vigencia de los datos en el momento exacto de la consulta.",
           },
           {
             icon: "🤖",
@@ -107,7 +107,7 @@ export default function Legales() {
           </p>
 
           <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.85 }}>
-            Los datos arancelarios se obtienen de fuentes de referencia públicas (WTO, Siscomex, TARIC EU) y se citan con la atribución correspondiente. GTH no reclama derechos sobre dichos datos y no garantiza su vigencia en el momento de la consulta.
+            Los datos arancelarios se obtienen de fuentes de referencia públicas (WTO, WITS / UNCTAD TRAINS, Siscomex, TARIC EU) y se citan con la atribución correspondiente. GTH no reclama derechos sobre dichos datos y no garantiza su vigencia en el momento de la consulta.
           </p>
         </div>
 

@@ -11,8 +11,8 @@ const CONTACT_EMAIL = "globaltariffhub@gmail.com";
 const MODULES = [
   { href: "/modulo01", emoji: "🔍", title: "Búsqueda Arancelaria", desc: "Consultá posiciones HS, NCM y TARIC con tasa arancelaria y datos de origen/destino.", badge: "M01" },
   { href: "/modulo02", emoji: "📄", title: "Ahorro arancelario según el país de origen", desc: "Analizá si tu operación califica para tasa preferencial y qué certificado de origen necesitás.", badge: "M02" },
-  { href: "/modulo03", emoji: "📦", title: "Calculadora CIF", desc: "Calculá el costo CIF exacto con flete, seguro y todos los tributos por país.", badge: "M03" },
-  { href: "/modulo04", emoji: "💡", title: "Viabilidad de Importación", desc: "Analizá si el negocio cierra: costo nacionalizado, margen y precio de venta sugerido.", badge: "M04" },
+  { href: "/modulo03", emoji: "📦", title: "Calculadora CIF", desc: "Estimá el costo con precio, flete, seguro y arancel según el Incoterm. No incluye impuestos internos.", badge: "M03" },
+  { href: "/modulo04", emoji: "💡", title: "Viabilidad de Importación", desc: "Explorá los números: costo estimado con arancel, margen antes de impuestos internos y precio de venta sugerido.", badge: "M04" },
 ];
 
 export default function DashboardPage() {
@@ -152,8 +152,9 @@ export default function DashboardPage() {
           {/* Consultas usadas */}
           <div style={{ background: "#13294B", borderRadius: 14, padding: 20, border: "1px solid rgba(59,123,246,0.2)" }}>
             <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.5 }}>Consultas realizadas</p>
-            <p style={{ fontSize: 28, fontWeight: 800 }}>{creditsUsed}</p>
-            <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>Total acumulado</p>
+            {/* Las consultas del plan Pro no se cuentan (lib/credits.ts): mostrar 0 era engañoso. */}
+            <p style={{ fontSize: isPro ? 18 : 28, fontWeight: 800 }}>{isPro ? "Sin límite" : creditsUsed}</p>
+            <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>{isPro ? "En el plan Pro no se contabilizan" : "Total acumulado"}</p>
           </div>
         </div>
 

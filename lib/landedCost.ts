@@ -30,6 +30,7 @@ import {
   CONTEXTUAL_BASE,
   ALREADY_IN_PRICE,
   BASE_COMPONENT_LABEL_ES,
+  BASE_COMPONENT_LABEL_EN,
   INCOTERM_META,
   isSupportedIncoterm,
 } from "@/lib/incoterms";
@@ -67,6 +68,7 @@ export interface CostInput {
 export interface LineItem {
   key: string;
   label_es: string;
+  label_en: string;
   amount: number;
 }
 
@@ -88,6 +90,7 @@ export interface CostResult {
 
   /** Componentes de base que el Incoterm pide y NO fueron informados (missing). */
   missing_base_components: string[];
+  missing_base_components_en: string[];
 
   /** true si no falta ningún componente de base NO contextual. */
   base_complete: boolean;
@@ -114,6 +117,7 @@ export interface CostResult {
 
   /** Texto para la UI según completeness. */
   note_es: string;
+  note_en: string;
 }
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
@@ -137,6 +141,7 @@ export function computeLandedCost(input: CostInput): CostResult {
 
   const added_to_base: LineItem[] = [];
   const missing_base_components: string[] = [];
+  const missing_base_components_en: string[] = [];
   let blockingMissing = false;
 
   let runningBase = declared;
@@ -146,6 +151,7 @@ export function computeLandedCost(input: CostInput): CostResult {
       const ins = input.insurance;
       if (!ins || ins.state === "missing") {
         missing_base_components.push(BASE_COMPONENT_LABEL_ES.insurance);
+        missing_base_components_en.push(BASE_COMPONENT_LABEL_EN.insurance);
         if (!contextual.has("insurance")) blockingMissing = true;
         continue;
       }
@@ -155,7 +161,7 @@ export function computeLandedCost(input: CostInput): CostResult {
           ? r2((runningBase * Math.max(0, ins.value)) / 100)
           : r2(Math.max(0, ins.value));
       if (amt > 0) {
-        added_to_base.push({ key: "insurance", label_es: BASE_COMPONENT_LABEL_ES.insurance, amount: amt });
+        added_to_base.push({ key: "insurance", label_es: BASE_COMPONENT_LABEL_ES.insurance, label_en: BASE_COMPONENT_LABEL_EN.insurance, amount: amt });
         runningBase = r2(runningBase + amt);
       }
       continue;
@@ -165,11 +171,12 @@ export function computeLandedCost(input: CostInput): CostResult {
     const n = moneyToNumber(mi);
     if (!n.known) {
       missing_base_components.push(BASE_COMPONENT_LABEL_ES[comp]);
+      missing_base_components_en.push(BASE_COMPONENT_LABEL_EN[comp]);
       if (!contextual.has(comp)) blockingMissing = true;
       continue;
     }
     if (n.value > 0) {
-      added_to_base.push({ key: comp, label_es: BASE_COMPONENT_LABEL_ES[comp], amount: r2(n.value) });
+      added_to_base.push({ key: comp, label_es: BASE_COMPONENT_LABEL_ES[comp], label_en: BASE_COMPONENT_LABEL_EN[comp], amount: r2(n.value) });
       runningBase = r2(runningBase + n.value);
     }
   }
@@ -189,6 +196,7 @@ export function computeLandedCost(input: CostInput): CostResult {
       other_costs_declared.push({
         key: `other:${oc.label}`,
         label_es: oc.label,
+        label_en: oc.label,
         amount: r2(n.value),
       });
     }
@@ -199,14 +207,18 @@ export function computeLandedCost(input: CostInput): CostResult {
   let total_with_other_costs: number | null = null;
   let completeness: ResultCompleteness;
   let note_es: string;
+  let note_en: string;
 
   if (declared === 0) {
     completeness = "not_computable";
     note_es = "Ingresá el precio comercial cotizado para ver la estimación.";
+    note_en = "Enter the quoted commercial price to see the estimate.";
   } else if (!dutyDetermined) {
     completeness = "not_computable";
     note_es =
       "No se puede estimar el arancel: no está determinado para esta posición y jurisdicción. Se muestra la base conocida hasta el momento.";
+    note_en =
+      "The tariff cannot be estimated: it is not determined for this line and jurisdiction. The base known so far is shown.";
   } else {
     operation_estimate = r2(base_known + (duty_amount as number));
     const sumOther = other_costs_declared.reduce((s, l) => s + l.amount, 0);
@@ -215,12 +227,17 @@ export function computeLandedCost(input: CostInput): CostResult {
     if (base_complete) {
       completeness = "complete";
       note_es = "";
+      note_en = "";
     } else {
       completeness = "partial";
       note_es =
         "Estimación provisional. No se informó: " +
         missing_base_components.join(", ") +
         ". El monto puede variar al incorporarlo(s). No se asume ningún valor.";
+      note_en =
+        "Provisional estimate. Not informed: " +
+        missing_base_components_en.join(", ") +
+        ". The amount may change once added. No value is assumed.";
     }
   }
 
@@ -239,6 +256,7 @@ export function computeLandedCost(input: CostInput): CostResult {
     added_to_base,
     base_known,
     missing_base_components,
+    missing_base_components_en,
     base_complete,
     duty: {
       rate: input.duty.status === "referential" ? input.duty.rate : null,
@@ -252,6 +270,7 @@ export function computeLandedCost(input: CostInput): CostResult {
     basis: input.duty.status,
     completeness,
     note_es,
+    note_en,
   };
 }
 

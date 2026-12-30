@@ -18,6 +18,7 @@ import { getWitsRates } from "@/lib/witsApi";
 import { getTARICByHs6, type TaricTableHit } from "@/lib/taricApi";
 import { getNCMCode, isNCMVigente, normalizeNCM8, type NCMResult } from "@/lib/ncmApi";
 import { getTradeAgreement } from "@/lib/tradeAgreements";
+import { recentTariffChange } from "@/lib/regulatoryNotes";
 import { deriveConfidence, notDetermined, joinNote, type TariffDatum } from "@/lib/tariffDatum";
 
 export interface ResolveTariffInput {
@@ -77,8 +78,8 @@ function multilateralDatum(opts: {
     basis: "referential_multilateral",
     source:
       opts.which === "WTO"
-        ? { id: "WTO.HS_A_0010", name: "WTO — promedio simple MFN por HS6", kind: "api" }
-        : { id: "WITS.TRN", name: "WITS / UNCTAD TRAINS — promedio por HS6", kind: "api" },
+        ? { id: "WTO.HS_A_0010", name: "WTO — promedio simple MFN por HS6", name_en: "WTO — simple average MFN rate by HS6", kind: "api" }
+        : { id: "WITS.TRN", name: "WITS / UNCTAD TRAINS — promedio por HS6", name_en: "WITS / UNCTAD TRAINS — HS6 average", kind: "api" },
     as_of: { value: opts.year ? String(opts.year) : undefined, kind: opts.year ? "year" : "unknown" },
     nomenclature: { system: "HS", level: "HS6", code: opts.hs6, national_position_determined: false },
     jurisdiction: { country: opts.importCountry, role: "import" },
@@ -87,6 +88,10 @@ function multilateralDatum(opts: {
     note:
       "Promedio simple MFN a 6 dígitos (HS6). No es la línea nacional/regional aplicable; " +
       "puede diferir de la tasa efectiva. Requiere validación en el sistema oficial del país importador.",
+    note_en:
+      "Simple average MFN rate at 6 digits (HS6). It is not the applicable national/regional line and " +
+      "may differ from the effective rate. Requires validation in the importing country's official system.",
+    alert: recentTariffChange(opts.importCountry, opts.hs6, opts.year) ?? undefined,
   };
 }
 
@@ -120,7 +125,7 @@ function taricTableDatum(hit: TaricTableHit, hs6: string, importCountry: string)
     unit: "%",
     status: "referential",
     basis: "national_source",
-    source: { id: "EU.TARIC.table", name: "Tabla TARIC sincronizada (GTH)", kind: "table" },
+    source: { id: "EU.TARIC.table", name: "Tabla TARIC sincronizada (GTH)", name_en: "Synchronized TARIC table (GTH)", kind: "table" },
     as_of: { kind: "unknown" },
     nomenclature: {
       system: "TARIC",
@@ -132,6 +137,13 @@ function taricTableDatum(hit: TaricTableHit, hs6: string, importCountry: string)
     confidence: conf,
     requires_validation: true,
     note: joinNote(...noteBits),
+    note_en: joinNote(
+      hit.exact
+        ? `TARIC line ${hit.commodity_code} from the synchronized table.`
+        : `TARIC table: ${hit.matches} lines under HS6 ${hs6}${value !== null ? " with the same rate" : ""}.`,
+      "No validity date on record — requires validation in the EU's official system.",
+      value === null ? "No single ad valorem rate can be stated for this HS6; a 10-digit classification is needed." : undefined,
+    ),
   };
 }
 
@@ -154,7 +166,7 @@ function preferentialDatum(opts: {
     unit: "%",
     status: "referential",
     basis: "referential_multilateral",
-    source: { id: "WITS.TRN.pref", name: "WITS / UNCTAD TRAINS — tasa preferencial por par de países", kind: "api" },
+    source: { id: "WITS.TRN.pref", name: "WITS / UNCTAD TRAINS — tasa preferencial por par de países", name_en: "WITS / UNCTAD TRAINS — preferential rate by country pair", kind: "api" },
     as_of: { value: opts.year ? String(opts.year) : undefined, kind: opts.year ? "year" : "unknown" },
     nomenclature: { system: "HS", level: "HS6", code: opts.hs6, national_position_determined: false },
     jurisdiction: { country: opts.importCountry, role: "import" },
@@ -164,6 +176,10 @@ function preferentialDatum(opts: {
       `Tasa preferencial referencial a 6 dígitos bajo ${opts.agreementName}. ` +
       "Su aplicación depende de que la mercadería califique según el régimen de origen del acuerdo. " +
       "No evaluado por GTH; requiere validación.",
+    note_en:
+      `Referential preferential rate at 6 digits under ${opts.agreementName}. ` +
+      "It applies only if the goods qualify under the agreement's rules of origin. " +
+      "Not assessed by GTH; requires validation.",
   };
 }
 
@@ -179,6 +195,7 @@ export async function resolveTariff(input: ResolveTariffInput): Promise<Resolved
       general: notDetermined(
         importCountry,
         "El código provisto no permite identificar una subpartida HS de 6 dígitos.",
+        "The code provided does not identify a 6-digit HS subheading.",
       ),
       jurisdiction: jur,
     };
@@ -226,7 +243,7 @@ export async function resolveTariff(input: ResolveTariffInput): Promise<Resolved
   let general: TariffDatum =
     candidates.find((c) => c.datum.status === "determined")?.datum ??
     candidates.find((c) => c.datum.status === "referential")?.datum ??
-    notDetermined(importCountry, notDeterminedReason(plan));
+    notDetermined(importCountry, notDeterminedReason(plan), "No applicable source returned a rate for this line and jurisdiction. Requires validation in the official system or with a customs broker.");
 
   // NCM aporta nomenclatura + vigencia (NO la tasa — la tasa sigue siendo HS6, D3).
   if (plan.regime === "NCM" && ncm && ncm.source === "NCM" && general.status !== "not_determined") {
@@ -244,6 +261,11 @@ export async function resolveTariff(input: ResolveTariffInput): Promise<Resolved
         general.note,
         `Nomenclatura NCM ${ncm.codigo}${vigente ? "" : ` (vigencia vencida: ${ncm.data_fim})`}.`,
         "El Arancel Externo Común del MERCOSUR a nivel NCM puede diferir de este promedio HS6.",
+      ),
+      note_en: joinNote(
+        general.note_en,
+        `NCM nomenclature ${ncm.codigo}${vigente ? "" : ` (expired: ${ncm.data_fim})`}.`,
+        "MERCOSUR's Common External Tariff at NCM level may differ from this HS6 average.",
       ),
     };
   }

@@ -2,6 +2,8 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
+import { useLang, type Lang } from "@/lib/useLang";
+import { countryLabel } from "@/lib/countryNames";
 import { exportSearchPDF } from "@/lib/exportPDF";
 import LegalDisclaimer from "@/components/LegalDisclaimer";
 import { buildOpQuery } from "@/lib/opContext";
@@ -115,7 +117,6 @@ const t = {
 };
 
 type Tab = "image" | "text" | "code";
-type Lang = "es" | "en";
 type Operation = "importacion" | "exportacion";
 
 interface TaxLine {
@@ -145,6 +146,8 @@ interface SearchResult {
   // Bloque 2 — tasa resuelta por jurisdicción/nomenclatura/fuente.
   tariff?: { general: TariffDatum | null; preferential: TariffDatum | null } | null;
   base_rate_status?: string;
+  /** true sólo si la fuente NCM confirma que el código de 8 dígitos no existe. */
+  ncm_not_found?: boolean;
 }
 
 interface SearchResponse {
@@ -154,7 +157,7 @@ interface SearchResponse {
 }
 
 export default function Modulo01({ defaultLang = "es" }: { defaultLang?: Lang }) {
-  const [lang, setLang] = useState<Lang>(defaultLang);
+  const [lang, setLang] = useLang(defaultLang);
   const [operation, setOperation] = useState<Operation | null>(null);
   const [tab, setTab] = useState<Tab>("image");
   const [origin, setOrigin] = useState("");
@@ -289,7 +292,7 @@ export default function Modulo01({ defaultLang = "es" }: { defaultLang?: Lang })
           <Link href="/modulos" style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, textDecoration: "none" }}>{lang === "es" ? "◇ Todos los módulos" : "◇ All modules"}</Link>
           <div style={{ display: "flex", background: "#13294B", borderRadius: 20, padding: 3, border: "1px solid rgba(59,123,246,0.3)" }}>
             {(["es", "en"] as Lang[]).map((l) => (
-              <button key={l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.5)" }}>{l.toUpperCase()}</button>
+              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.5)" }}>{l.toUpperCase()}</button>
             ))}
           </div>
         </div>
@@ -299,7 +302,7 @@ export default function Modulo01({ defaultLang = "es" }: { defaultLang?: Lang })
 
         {/* Header */}
         <div style={{ marginBottom: 32, textAlign: "center" }}>
-          <span style={{ background: "rgba(59,123,246,0.15)", border: "1px solid rgba(59,123,246,0.4)", borderRadius: 20, padding: "5px 16px", color: "#3B7BF6", fontSize: 12, fontWeight: 600 }}>Módulo 01</span>
+          <span style={{ background: "rgba(59,123,246,0.15)", border: "1px solid rgba(59,123,246,0.4)", borderRadius: 20, padding: "5px 16px", color: "#3B7BF6", fontSize: 12, fontWeight: 600 }}>{lang === "es" ? "Módulo 01" : "Module 01"}</span>
           <h1 style={{ fontSize: 32, fontWeight: 800, marginTop: 14, marginBottom: 6 }}>{c.title}</h1>
           <p style={{ color: "#E3B341", fontSize: 15, fontWeight: 600 }}>{c.subtitle}</p>
           <div style={{ display: "flex", justifyContent: "center", gap: 8, marginTop: 14, flexWrap: "wrap" }}>
@@ -390,7 +393,7 @@ export default function Modulo01({ defaultLang = "es" }: { defaultLang?: Lang })
               <label style={labelStyle}>{c.origin}</label>
               <select value={origin} onChange={(e) => setOrigin(e.target.value)} style={selectStyle}>
                 <option value="">{c.select_country}</option>
-                {COUNTRIES.map((country) => <option key={country} value={country}>{country}</option>)}
+                {COUNTRIES.map((country) => <option key={country} value={country}>{countryLabel(country, lang)}</option>)}
               </select>
             </div>
             <button onClick={swapCountries} className="gth-swap" style={{ padding: "10px 14px", borderRadius: 8, border: "1px solid rgba(59,123,246,0.3)", background: "#0B1B33", color: "#3B7BF6", cursor: "pointer", fontSize: 18, marginBottom: 0 }}>⇄</button>
@@ -398,7 +401,7 @@ export default function Modulo01({ defaultLang = "es" }: { defaultLang?: Lang })
               <label style={labelStyle}>{c.destination}</label>
               <select value={destination} onChange={(e) => { const v = e.target.value; setDestination(v); if (v) setSystem(getSystemForCountry(v)); }} style={selectStyle}>
                 <option value="">{c.select_country}</option>
-                {COUNTRIES.map((co) => <option key={co} value={co}>{co}</option>)}
+                {COUNTRIES.map((co) => <option key={co} value={co}>{countryLabel(co, lang)}</option>)}
               </select>
             </div>
           </div>
@@ -544,6 +547,14 @@ export default function Modulo01({ defaultLang = "es" }: { defaultLang?: Lang })
                   <p style={{ fontSize: 16, fontWeight: 600, marginTop: 10, marginBottom: 6 }}>{r.description}</p>
                   <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)" }}>{c.chapter}: {r.chapter}</p>
 
+                  {r.ncm_not_found && (
+                    <p style={{ fontSize: 12, color: "#FCD34D", background: "rgba(227,179,65,0.12)", border: "1px solid rgba(227,179,65,0.4)", borderRadius: 8, padding: "8px 12px", marginTop: 10, lineHeight: 1.5 }}>
+                      ⚠ {lang === "es"
+                        ? `No encontramos la línea NCM ${r.ncm_code} en la nomenclatura vigente: la subpartida puede tener otras aperturas. Confirmá los 8 dígitos antes de usarla.`
+                        : `We couldn't find NCM line ${r.ncm_code} in the current nomenclature: the subheading may be split differently. Confirm the 8 digits before using it.`}
+                    </p>
+                  )}
+
                   {/* Arancel — resuelto por jurisdicción/nomenclatura/fuente (Bloque 2) */}
                   <div style={{ display: "flex", gap: 20, marginTop: 14, flexWrap: "wrap" }}>
                     <div style={{ background: "rgba(255,255,255,0.05)", borderRadius: 8, padding: "12px 16px", flex: "1 1 260px", minWidth: 240 }}>
@@ -681,8 +692,8 @@ export default function Modulo01({ defaultLang = "es" }: { defaultLang?: Lang })
             {/* Fuentes — al pie, discreta */}
             <p style={{ fontSize: 10, color: "rgba(255,255,255,0.25)", textAlign: "center", marginTop: 8, marginBottom: 16 }}>
               {lang === "es"
-                ? "Fuentes: WTO API · TARIC-EU · Siscomex/NCM · Datos orientativos generados con IA"
-                : "Sources: WTO API · TARIC-EU · Siscomex/NCM · Indicative data generated with AI"}
+                ? "Fuentes: WTO API · WITS / UNCTAD TRAINS · TARIC-EU · Siscomex/NCM · Datos orientativos generados con IA"
+                : "Sources: WTO API · WITS / UNCTAD TRAINS · TARIC-EU · Siscomex/NCM · Indicative data generated with AI"}
             </p>
 
             <LegalDisclaimer lang={lang as "es" | "en"} compact />
@@ -691,7 +702,7 @@ export default function Modulo01({ defaultLang = "es" }: { defaultLang?: Lang })
       </main>
 
       <footer style={{ borderTop: "1px solid rgba(255,255,255,0.08)", padding: "20px 40px", textAlign: "center" }}>
-        <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", lineHeight: 1.6 }}>© {new Date().getFullYear()} Global Tariff Hub — Datos de referencia. No reemplaza consulta profesional.</p>
+        <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", lineHeight: 1.6 }}>© {new Date().getFullYear()} Global Tariff Hub — {lang === "es" ? "Datos de referencia. No reemplaza consulta profesional." : "Reference data. Does not replace professional advice."}</p>
       </footer>
     </div>
   );

@@ -39,6 +39,12 @@ export const BASE_COMPONENT_LABEL_ES: Record<BaseComponent, string> = {
   insurance: "seguro internacional",
 };
 
+export const BASE_COMPONENT_LABEL_EN: Record<BaseComponent, string> = {
+  pre_shipment: "costs before international transport",
+  international_freight: "international freight",
+  insurance: "international insurance",
+};
+
 // Qué componentes de base pide GTH según el Incoterm (nada más).
 // El orden importa: el seguro % se calcula sobre el acumulado previo.
 export const ASK_FOR_BASE: Record<Incoterm, BaseComponent[]> = {
@@ -73,6 +79,19 @@ export const ALREADY_IN_PRICE: Record<Incoterm, string[]> = {
   ],
 };
 
+const ALREADY_IN_PRICE_EN: Record<string, string> = {
+  "Despacho de exportación": "Export clearance",
+  "Gastos de origen hasta la carga a bordo": "Origin charges up to loading on board",
+  "Gastos de origen": "Origin charges",
+  "Flete internacional": "International freight",
+  "Seguro internacional": "International insurance",
+};
+
+/** Traduce para mostrar los rótulos de ALREADY_IN_PRICE. */
+export function alreadyInPriceLabels(items: string[], lang: string): string[] {
+  return lang === "en" ? items.map((i) => ALREADY_IN_PRICE_EN[i] ?? i) : items;
+}
+
 export interface IncotermMeta {
   code: Incoterm;
   name_es: string;
@@ -84,6 +103,8 @@ export interface IncotermMeta {
   scope_note_en: string;
   seller_es: string;
   buyer_es: string;
+  seller_en: string;
+  buyer_en: string;
 }
 
 const SEA_NOTE_ES = "Corresponde a transporte marítimo o fluvial.";
@@ -101,6 +122,8 @@ export const INCOTERM_META: Record<Incoterm, IncotermMeta> = {
       "Pone la mercadería a disposición en su local; no la carga ni la despacha para exportación.",
     buyer_es:
       "Asume todo desde el local del vendedor: pre-embarque, transporte internacional y seguro.",
+    seller_en: "Makes the goods available at its premises; does not load them or clear them for export.",
+    buyer_en: "Covers everything from the seller's premises: pre-shipment, international transport and insurance.",
   },
   FCA: {
     code: "FCA",
@@ -113,6 +136,8 @@ export const INCOTERM_META: Record<Incoterm, IncotermMeta> = {
       "Entrega la mercadería despachada para exportación al transportista designado por el comprador, en el lugar convenido.",
     buyer_es:
       "Asume el flete internacional y el seguro; según el lugar convenido, también costos de origen a su cargo.",
+    seller_en: "Delivers the goods, cleared for export, to the carrier named by the buyer at the agreed place.",
+    buyer_en: "Covers international freight and insurance; depending on the agreed place, also some origin costs.",
   },
   FOB: {
     code: "FOB",
@@ -124,6 +149,8 @@ export const INCOTERM_META: Record<Incoterm, IncotermMeta> = {
     seller_es:
       "Entrega la mercadería cargada a bordo del buque en el puerto de embarque; incluye despacho de exportación y gastos portuarios de origen.",
     buyer_es: "Asume el flete internacional y el seguro.",
+    seller_en: "Delivers the goods loaded on board the vessel at the port of shipment; includes export clearance and origin port charges.",
+    buyer_en: "Covers international freight and insurance.",
   },
   CFR: {
     code: "CFR",
@@ -134,6 +161,8 @@ export const INCOTERM_META: Record<Incoterm, IncotermMeta> = {
     scope_note_en: SEA_NOTE_EN,
     seller_es: "Como FOB y además paga el flete internacional hasta el puerto de destino.",
     buyer_es: "Asume el seguro internacional.",
+    seller_en: "Same as FOB, and also pays international freight to the port of destination.",
+    buyer_en: "Covers international insurance.",
   },
   CIF: {
     code: "CIF",
@@ -145,5 +174,7 @@ export const INCOTERM_META: Record<Incoterm, IncotermMeta> = {
     seller_es:
       "Como CFR y además contrata el seguro internacional hasta el puerto de destino.",
     buyer_es: "Asume los costos a partir de la llegada al puerto de destino.",
+    seller_en: "Same as CFR, and also takes out international insurance to the port of destination.",
+    buyer_en: "Covers costs from arrival at the port of destination.",
   },
 };

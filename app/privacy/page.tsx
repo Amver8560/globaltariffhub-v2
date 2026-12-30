@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageLang from "@/components/PageLang";
 
 export const metadata = {
   title: "Privacy Policy",
@@ -6,7 +7,8 @@ export const metadata = {
 
 export default function Privacy() {
   return (
-    <div style={{ backgroundColor: "#0B1B33", minHeight: "100vh", color: "#FFFFFF", fontFamily: "Arial, Helvetica, sans-serif" }}>
+    <div lang="en" style={{ backgroundColor: "#0B1B33", minHeight: "100vh", color: "#FFFFFF", fontFamily: "Arial, Helvetica, sans-serif" }}>
+      <PageLang lang="en" />
 
       {/* Navbar */}
       <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 40px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
@@ -26,7 +28,7 @@ export default function Privacy() {
             Legal
           </span>
           <h1 style={{ fontSize: 36, fontWeight: 800, marginTop: 20, marginBottom: 8 }}>Privacy Policy</h1>
-          <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13 }}>Last updated: June 2026</p>
+          <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13 }}>Last updated: December 2026</p>
         </div>
 
         {[
@@ -36,19 +38,19 @@ export default function Privacy() {
           },
           {
             title: "2. What data we collect",
-            body: "We collect only the email address you voluntarily provide in the early-access registration form. We do not collect browsing data, tracking cookies, or any additional personal information at this stage of the platform."
+            body: "We collect: (a) account data: name, email and password (the password is handled by our authentication provider; GTH cannot see it); (b) a record of your consents: which documents you accepted, their version and the date; (c) account usage: your plan and the number of queries made under free access; (d) sign-up source: the link or campaign that brought you here, if any; (e) what you enter in the modules: descriptions, codes, product images and operation data. We use cookies needed to keep you signed in, store your chosen language in your browser and measure visits in aggregate with Vercel Analytics. We do not use advertising cookies."
           },
           {
             title: "3. How we use your data",
-            body: "Your email is used solely to: (a) send you a registration confirmation email, (b) notify you when the platform becomes available, (c) send you updates about tariff news and the service launch. We do not sell or share your email with third parties."
+            body: "We use your data to: (a) create and manage your account; (b) process your queries and show you the results; (c) apply your plan's limits; (d) send you emails about your account and, only if you authorized it, news about GTH and the Library (you can turn them off from your dashboard or from the link in each email); (e) keep a record of consents; (f) understand overall use of the site and improve it. We do not sell your data."
           },
           {
             title: "4. Third-party services",
-            body: "GTH uses the following third-party providers that may process your data: (a) Supabase (supabase.com) — user account management and authentication; your login credentials are stored on their infrastructure. (b) Anthropic (anthropic.com) — the AI engine that processes the queries you submit through the platform's modules; queries may include product descriptions or images you upload. (c) Resend (resend.com) — delivery of confirmation emails and notifications. Each provider operates under its own privacy policy. GTH does not sell or share your data with third parties for advertising purposes."
+            body: "GTH uses providers that process data on our behalf: (a) Supabase (supabase.com) — accounts, authentication and database; (b) Anthropic (anthropic.com) — artificial intelligence that processes what you enter in the modules, including descriptions and images; (c) Resend (resend.com) — email delivery; (d) Vercel (vercel.com) — website hosting and visit measurement. These providers may process data outside your country. To obtain tariffs we query public sources (WTO, WITS / UNCTAD TRAINS, BrasilAPI), sending only codes and countries, not your personal data. Each provider operates under its own privacy policy. Please avoid including personal data or confidential information in descriptions and images."
           },
           {
             title: "5. Data retention",
-            body: "We retain your email for as long as the service is active or until you request deletion. You may request removal at any time by writing to globaltariffhub@gmail.com with the subject line 'Unsubscribe'."
+            body: "We keep your account and consent data while the account is active or until you request its deletion, except for what we must retain by law. GTH does not store in its database the descriptions or images you enter in the modules: they are sent to the artificial intelligence provider to answer the query. You can request deletion of your account by writing to globaltariffhub@gmail.com."
           },
           {
             title: "6. Your rights",

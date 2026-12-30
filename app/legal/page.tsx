@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageLang from "@/components/PageLang";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
 
 export default function Legal() {
   return (
-    <div style={{ backgroundColor: "#0B1B33", minHeight: "100vh", color: "#FFFFFF", fontFamily: "'Helvetica Neue', Arial, sans-serif" }}>
+    <div lang="en" style={{ backgroundColor: "#0B1B33", minHeight: "100vh", color: "#FFFFFF", fontFamily: "'Helvetica Neue', Arial, sans-serif" }}>
+      <PageLang lang="en" />
 
       {/* Navbar */}
       <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 40px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
@@ -29,7 +31,7 @@ export default function Legal() {
         <div style={{ marginBottom: 48 }}>
           <span style={{ background: "rgba(227,179,65,0.15)", border: "1px solid rgba(227,179,65,0.4)", borderRadius: 20, padding: "5px 16px", color: "#E3B341", fontSize: 12, fontWeight: 600 }}>Legal</span>
           <h1 style={{ fontSize: 34, fontWeight: 800, marginTop: 20, marginBottom: 8, letterSpacing: -0.5 }}>Legal Notice</h1>
-          <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13 }}>Last updated: June 2026</p>
+          <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13 }}>Last updated: December 2026</p>
         </div>
 
         {/* Primary notice */}
@@ -63,7 +65,7 @@ export default function Legal() {
           {
             icon: "🌐",
             title: "Reference sources",
-            body: "GTH draws on data from the following public sources: WTO API (World Trade Organization), BrasilAPI / Siscomex (Brazilian Receita Federal), and TARIC (European Commission). These sources are subject to regulatory changes that may not be immediately reflected on the platform. GTH acts as a research intermediary and does not redistribute complete databases or guarantee that data is current at the exact moment of any given query.",
+            body: "GTH draws on data from the following public sources: WTO API (World Trade Organization), WITS / UNCTAD TRAINS (World Bank and UNCTAD), BrasilAPI / Siscomex (Brazilian Receita Federal), and TARIC (European Commission). These sources are subject to regulatory changes that may not be immediately reflected on the platform. GTH acts as a research intermediary and does not redistribute complete databases or guarantee that data is current at the exact moment of any given query.",
           },
           {
             icon: "🤖",
@@ -107,7 +109,7 @@ export default function Legal() {
           </p>
 
           <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.85 }}>
-            Tariff data is sourced from public reference databases (WTO, Siscomex, TARIC EU) and cited with appropriate attribution. GTH claims no rights over such data and does not guarantee its accuracy or currency at the time of any query.
+            Tariff data is sourced from public reference databases (WTO, WITS / UNCTAD TRAINS, Siscomex, TARIC EU) and cited with appropriate attribution. GTH claims no rights over such data and does not guarantee its accuracy or currency at the time of any query.
           </p>
         </div>
 

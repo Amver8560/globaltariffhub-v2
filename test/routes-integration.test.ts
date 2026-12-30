@@ -49,7 +49,7 @@ vi.mock("@anthropic-ai/sdk", () => {
 
 // Fuentes de enriquecimiento — no se alcanzan en los caminos de fallo.
 vi.mock("@/lib/wtoApi", () => ({ getWTOMFNRate: vi.fn(), normalizeHS6: (s: string) => s.replace(/\D/g, "").slice(0, 6) }));
-vi.mock("@/lib/ncmApi", () => ({ getNCMCode: vi.fn(), normalizeNCM8: (s: string) => s.replace(/\D/g, "").slice(0, 8) }));
+vi.mock("@/lib/ncmApi", () => ({ getNCMCode: vi.fn(), ncmLineExists: vi.fn(async () => null), normalizeNCM8: (s: string) => s.replace(/\D/g, "").slice(0, 8) }));
 vi.mock("@/lib/taricApi", () => ({ getTARICRate: vi.fn(), hs6ToTaric: (s: string) => s.padEnd(10, "0") }));
 vi.mock("@/lib/witsApi", () => ({ getWitsRates: vi.fn(async () => ({ mfn_rate: null, pref_rate: null, year: null, source: "none" })) }));
 
