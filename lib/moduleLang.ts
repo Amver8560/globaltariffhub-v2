@@ -13,7 +13,7 @@ function applyLang(l: Lang) {
   try { localStorage.setItem(KEY, l); } catch { /* almacenamiento bloqueado */ }
 }
 
-export function useLang(defaultLang: Lang = "es"): [Lang, (l: Lang) => void] {
+export function useModuleLang(defaultLang: Lang = "es"): [Lang, (l: Lang) => void] {
   const [lang, setState] = useState<Lang>(defaultLang);
 
   useEffect(() => {

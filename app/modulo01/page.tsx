@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
-import { useLang, type Lang } from "@/lib/useLang";
+import { useModuleLang, type Lang } from "@/lib/moduleLang";
 import { countryLabel } from "@/lib/countryNames";
 import { exportSearchPDF } from "@/lib/exportPDF";
 import LegalDisclaimer from "@/components/LegalDisclaimer";
@@ -157,7 +157,7 @@ interface SearchResponse {
 }
 
 export default function Modulo01({ defaultLang = "es" }: { defaultLang?: Lang }) {
-  const [lang, setLang] = useLang(defaultLang);
+  const [lang, setLang] = useModuleLang(defaultLang);
   const [operation, setOperation] = useState<Operation | null>(null);
   const [tab, setTab] = useState<Tab>("image");
   const [origin, setOrigin] = useState("");

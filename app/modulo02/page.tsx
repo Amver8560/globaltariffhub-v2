@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { useLang, type Lang } from "@/lib/useLang";
+import { useModuleLang, type Lang } from "@/lib/moduleLang";
 import { countryLabel } from "@/lib/countryNames";
 import { exportCertificatePDF } from "@/lib/exportPDF";
 import LegalDisclaimer from "@/components/LegalDisclaimer";
@@ -157,7 +157,7 @@ const t = {
 
 function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
   const searchParams = useSearchParams();
-  const [lang, setLang] = useLang(defaultLang);
+  const [lang, setLang] = useModuleLang(defaultLang);
   const [origin, setOrigin] = useState("");
   const [destination, setDestination] = useState("");
   const [tariffCode, setTariffCode] = useState("");

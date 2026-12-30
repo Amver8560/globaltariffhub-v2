@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLang, type Lang } from "@/lib/useLang";
+import { useModuleLang, type Lang } from "@/lib/moduleLang";
 
 
 const t = {
@@ -89,7 +89,7 @@ const MODULES = {
 };
 
 export default function ModulosPage() {
-  const [lang, setLang] = useLang("es");
+  const [lang, setLang] = useModuleLang("es");
   const c = t[lang];
   const mods = MODULES[lang];
 

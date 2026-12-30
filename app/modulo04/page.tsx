@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { useLang, type Lang } from "@/lib/useLang";
+import { useModuleLang, type Lang } from "@/lib/moduleLang";
 import { countryLabel } from "@/lib/countryNames";
 import LegalDisclaimer from "@/components/LegalDisclaimer";
 import { exportViabilityPDF } from "@/lib/exportPDF";
@@ -196,7 +196,7 @@ const t = {
 
 function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
   const searchParams = useSearchParams();
-  const [lang, setLang] = useLang(defaultLang);
+  const [lang, setLang] = useModuleLang(defaultLang);
   const c = t[lang];
   const fx = useFxCurrency("USD");
 
