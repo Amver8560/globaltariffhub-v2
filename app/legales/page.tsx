@@ -14,12 +14,12 @@ export default function Legales() {
       <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 40px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#FFFFFF" }}>
           <div style={{ width: 34, height: 34, borderRadius: 7, background: "linear-gradient(135deg, #3B7BF6, #13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 11, color: "#E3B341", border: "1px solid rgba(227,179,65,0.5)" }}>GTH</div>
-          <span style={{ fontWeight: 700, fontSize: 16 }}>Global Tariff Hub</span>
+          <span style={{ fontWeight: 700, fontSize: 17 }}>Global Tariff Hub</span>
         </Link>
         <div style={{ display: "flex", gap: 24 }}>
-          <Link href="/terminos" style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, textDecoration: "none" }}>Términos de Uso</Link>
-          <Link href="/privacidad" style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, textDecoration: "none" }}>Privacidad</Link>
-          <Link href="/legal" style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, textDecoration: "none" }}>View in English</Link>
+          <Link href="/terminos" style={{ color: "rgba(255,255,255,0.74)", fontSize: 15, textDecoration: "none" }}>Términos de Uso</Link>
+          <Link href="/privacidad" style={{ color: "rgba(255,255,255,0.74)", fontSize: 15, textDecoration: "none" }}>Privacidad</Link>
+          <Link href="/legal" style={{ color: "rgba(255,255,255,0.74)", fontSize: 15, textDecoration: "none" }}>View in English</Link>
         </div>
       </nav>
 
@@ -27,23 +27,23 @@ export default function Legales() {
 
         {/* Header */}
         <div style={{ marginBottom: 48 }}>
-          <span style={{ background: "rgba(227,179,65,0.15)", border: "1px solid rgba(227,179,65,0.4)", borderRadius: 20, padding: "5px 16px", color: "#E3B341", fontSize: 12, fontWeight: 600 }}>Legal</span>
+          <span style={{ background: "rgba(227,179,65,0.15)", border: "1px solid rgba(227,179,65,0.4)", borderRadius: 20, padding: "5px 16px", color: "#E3B341", fontSize: 14, fontWeight: 600 }}>Legal</span>
           <h1 style={{ fontSize: 34, fontWeight: 800, marginTop: 20, marginBottom: 8, letterSpacing: -0.5 }}>Aviso Legal</h1>
-          <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13 }}>Última actualización: diciembre 2026</p>
+          <p style={{ color: "rgba(255,255,255,0.74)", fontSize: 15 }}>Última actualización: diciembre 2026</p>
         </div>
 
         {/* Aviso principal — destacado */}
         <div style={{ background: "linear-gradient(135deg, rgba(239,68,68,0.08), rgba(239,68,68,0.04))", border: "1px solid rgba(239,68,68,0.25)", borderRadius: 14, padding: "28px 32px", marginBottom: 20 }}>
-          <p style={{ fontSize: 13, fontWeight: 800, color: "#ef4444", marginBottom: 12, textTransform: "uppercase", letterSpacing: 1 }}>⚠ Aviso importante</p>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.85)", lineHeight: 1.8, fontWeight: 500 }}>
+          <p style={{ fontSize: 15, fontWeight: 800, color: "#ef4444", marginBottom: 12, textTransform: "uppercase", letterSpacing: 1 }}>⚠ Aviso importante</p>
+          <p style={{ fontSize: 17, color: "rgba(255,255,255,0.85)", lineHeight: 1.8, fontWeight: 500 }}>
             <strong style={{ color: "#FFF" }}>Global Tariff Hub</strong> proporciona <strong style={{ color: "#FFF" }}>herramientas de apoyo</strong> para el análisis de comercio internacional. La clasificación arancelaria definitiva, la aplicación de acuerdos comerciales y los requisitos regulatorios deben ser verificados por <strong style={{ color: "#E3B341" }}>profesionales competentes</strong> y/o las autoridades aduaneras correspondientes.
           </p>
         </div>
 
         {/* Aviso IA */}
         <div style={{ background: "rgba(168,85,247,0.06)", border: "1px solid rgba(168,85,247,0.25)", borderRadius: 14, padding: "20px 28px", marginBottom: 40 }}>
-          <p style={{ fontSize: 13, fontWeight: 800, color: "rgba(168,85,247,0.9)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>🤖 Aviso IA</p>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", lineHeight: 1.75 }}>
+          <p style={{ fontSize: 15, fontWeight: 800, color: "rgba(168,85,247,0.9)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>🤖 Aviso IA</p>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", lineHeight: 1.75 }}>
             Los resultados generados mediante <strong style={{ color: "#FFF" }}>inteligencia artificial</strong> son <strong style={{ color: "#FFF" }}>orientativos</strong> y no constituyen asesoramiento legal, tributario o aduanero. El usuario debe verificar toda clasificación arancelaria con un profesional habilitado antes de utilizarla en documentación oficial.
           </p>
         </div>
@@ -84,52 +84,52 @@ export default function Legales() {
           <div key={i} style={{ display: "flex", gap: 20, marginBottom: 32, paddingBottom: 32, borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
             <span style={{ fontSize: 24, marginTop: 2, flexShrink: 0 }}>{section.icon}</span>
             <div>
-              <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 10, color: "#FFFFFF" }}>{section.title}</h2>
-              <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.85, fontSize: 14 }}>{section.body}</p>
+              <h2 style={{ fontSize: 17, fontWeight: 700, marginBottom: 10, color: "#FFFFFF" }}>{section.title}</h2>
+              <p style={{ color: "rgba(255,255,255,0.82)", lineHeight: 1.85, fontSize: 16 }}>{section.body}</p>
             </div>
           </div>
         ))}
 
         {/* Copyright */}
         <div style={{ background: "rgba(19,41,75,0.6)", border: "1px solid rgba(59,123,246,0.2)", borderRadius: 14, padding: "28px 32px", marginTop: 8 }}>
-          <p style={{ fontSize: 13, fontWeight: 800, color: "rgba(255,255,255,0.7)", marginBottom: 16, textTransform: "uppercase", letterSpacing: 1 }}>© Derechos de Autor</p>
+          <p style={{ fontSize: 15, fontWeight: 800, color: "rgba(255,255,255,0.7)", marginBottom: 16, textTransform: "uppercase", letterSpacing: 1 }}>© Derechos de Autor</p>
 
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.85, marginBottom: 16 }}>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.82)", lineHeight: 1.85, marginBottom: 16 }}>
             <strong style={{ color: "#FFF" }}>© {new Date().getFullYear()} Global Tariff Hub.</strong> Todos los derechos reservados.
           </p>
 
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.85, marginBottom: 16 }}>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.82)", lineHeight: 1.85, marginBottom: 16 }}>
             El diseño, código fuente, marca, textos, estructura y contenidos originales de esta plataforma son propiedad de <strong style={{ color: "#FFF" }}>Global Tariff Hub</strong> y están protegidos por la legislación de derechos de autor de la República Oriental del Uruguay y por los tratados internacionales aplicables, incluyendo el <strong style={{ color: "rgba(255,255,255,0.8)" }}>Convenio de Berna</strong> para la Protección de las Obras Literarias y Artísticas y el Acuerdo <strong style={{ color: "rgba(255,255,255,0.8)" }}>TRIPS</strong> de la OMC.
           </p>
 
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.85, marginBottom: 16 }}>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.82)", lineHeight: 1.85, marginBottom: 16 }}>
             La plataforma fue creada y desarrollada originalmente en <strong style={{ color: "rgba(255,255,255,0.8)" }}>junio de 2025</strong>. Queda expresamente prohibida la reproducción total o parcial, distribución, transformación o comunicación pública de los contenidos propios de GTH sin autorización escrita del titular.
           </p>
 
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.85 }}>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.82)", lineHeight: 1.85 }}>
             Los datos arancelarios se obtienen de fuentes de referencia públicas (WTO, WITS / UNCTAD TRAINS, Siscomex, TARIC EU) y se citan con la atribución correspondiente. GTH no reclama derechos sobre dichos datos y no garantiza su vigencia en el momento de la consulta.
           </p>
         </div>
 
         {/* Contacto */}
         <div style={{ marginTop: 32, padding: "20px 28px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12 }}>
-          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", lineHeight: 1.7 }}>
+          <p style={{ fontSize: 15, color: "rgba(255,255,255,0.74)", lineHeight: 1.7 }}>
             Consultas legales: <a href="mailto:globaltariffhub@gmail.com" style={{ color: "#3B7BF6", textDecoration: "none", fontWeight: 600 }}>globaltariffhub@gmail.com</a>
           </p>
         </div>
 
         <div style={{ marginTop: 32, textAlign: "center" }}>
-          <Link href="/" style={{ color: "rgba(255,255,255,0.3)", fontSize: 13, textDecoration: "none" }}>← Volver al inicio</Link>
+          <Link href="/" style={{ color: "rgba(255,255,255,0.68)", fontSize: 15, textDecoration: "none" }}>← Volver al inicio</Link>
         </div>
       </main>
 
       <footer style={{ borderTop: "1px solid rgba(255,255,255,0.06)", padding: "24px 40px", textAlign: "center" }}>
         <div style={{ display: "flex", justifyContent: "center", gap: 24, marginBottom: 12, flexWrap: "wrap" }}>
-          <Link href="/terminos" style={{ fontSize: 12, color: "rgba(255,255,255,0.25)", textDecoration: "none" }}>Términos de Uso</Link>
-          <Link href="/privacidad" style={{ fontSize: 12, color: "rgba(255,255,255,0.25)", textDecoration: "none" }}>Privacidad</Link>
-          <Link href="/legales" style={{ fontSize: 12, color: "rgba(255,255,255,0.25)", textDecoration: "none" }}>Aviso Legal</Link>
+          <Link href="/terminos" style={{ fontSize: 14, color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>Términos de Uso</Link>
+          <Link href="/privacidad" style={{ fontSize: 14, color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>Privacidad</Link>
+          <Link href="/legales" style={{ fontSize: 14, color: "rgba(255,255,255,0.68)", textDecoration: "none" }}>Aviso Legal</Link>
         </div>
-        <p style={{ fontSize: 11, color: "rgba(255,255,255,0.15)" }}>© {new Date().getFullYear()} Global Tariff Hub. Todos los derechos reservados.</p>
+        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.68)" }}>© {new Date().getFullYear()} Global Tariff Hub. Todos los derechos reservados.</p>
       </footer>
     </div>
   );

@@ -33,3 +33,12 @@ body {
     transform: rotate(90deg);
   }
 }
+
+/* Módulos: los resultados y tarjetas entran con un movimiento breve. */
+@media (prefers-reduced-motion: no-preference) {
+  main button, main a { transition: transform 0.18s, background-color 0.18s, border-color 0.18s; }
+  main button:not(:disabled):hover { transform: translateY(-1px); }
+  main .gth-stack > div { animation: gth-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+@keyframes gth-in { from { opacity: 0; transform: translateY(14px); } }
+main :is(input, select, textarea):focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 1px; }

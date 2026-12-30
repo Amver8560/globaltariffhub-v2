@@ -104,10 +104,10 @@ export default function ModulosPage() {
           <span style={{ fontWeight: 700, fontSize: 18 }}>Global Tariff Hub</span>
         </Link>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <Link href={home} style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, textDecoration: "none" }}>{c.back_home}</Link>
+          <Link href={home} style={{ color: "rgba(255,255,255,0.82)", fontSize: 15, textDecoration: "none" }}>{c.back_home}</Link>
           <div style={{ display: "flex", background: "#13294B", borderRadius: 20, padding: 3, border: "1px solid rgba(59,123,246,0.3)" }}>
             {(["es", "en"] as Lang[]).map((l) => (
-              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.5)" }}>{l.toUpperCase()}</button>
+              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 15, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.74)" }}>{l.toUpperCase()}</button>
             ))}
           </div>
         </div>
@@ -117,9 +117,9 @@ export default function ModulosPage() {
 
         {/* Header */}
         <div style={{ textAlign: "center", marginBottom: 44, maxWidth: 640, marginLeft: "auto", marginRight: "auto" }}>
-          <span style={{ fontSize: 11, fontWeight: 800, color: "#E3B341", letterSpacing: 2.5, textTransform: "uppercase" }}>{c.kicker}</span>
+          <span style={{ fontSize: 13, fontWeight: 800, color: "#E3B341", letterSpacing: 2.5, textTransform: "uppercase" }}>{c.kicker}</span>
           <h1 style={{ fontSize: "clamp(26px,4vw,38px)", fontWeight: 800, marginTop: 14, marginBottom: 14, letterSpacing: -0.5 }}>{c.title}</h1>
-          <p style={{ fontSize: 15, color: "rgba(255,255,255,0.55)", lineHeight: 1.7 }}>{c.sub}</p>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.82)", lineHeight: 1.7 }}>{c.sub}</p>
         </div>
 
         {/* Grid de módulos */}
@@ -138,23 +138,23 @@ export default function ModulosPage() {
             >
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <div style={{ width: 52, height: 52, borderRadius: 14, background: m.bg, border: `1.5px solid ${m.border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24 }}>{m.icon}</div>
-                <span style={{ fontSize: 11, fontWeight: 700, color: m.color, background: m.bg, border: `1px solid ${m.border}`, borderRadius: 20, padding: "4px 12px" }}>{m.badge}</span>
+                <span style={{ fontSize: 13, fontWeight: 700, color: m.color, background: m.bg, border: `1px solid ${m.border}`, borderRadius: 20, padding: "4px 12px" }}>{m.badge}</span>
               </div>
               <div>
-                <p style={{ fontSize: 13, fontWeight: 700, color: "#E3B341", marginBottom: 6, lineHeight: 1.4 }}>{m.question}</p>
+                <p style={{ fontSize: 15, fontWeight: 700, color: "#E3B341", marginBottom: 6, lineHeight: 1.4 }}>{m.question}</p>
                 <h2 style={{ fontSize: 17, fontWeight: 700, marginBottom: 8, lineHeight: 1.3 }}>{m.title}</h2>
-                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", lineHeight: 1.7 }}>{m.desc}</p>
+                <p style={{ fontSize: 15, color: "rgba(255,255,255,0.82)", lineHeight: 1.7 }}>{m.desc}</p>
               </div>
               <div style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: 8 }}>
-                <span style={{ fontSize: 11, color: "rgba(255,255,255,0.35)" }}>✓ {c.independent}</span>
-                <span style={{ fontSize: 14, fontWeight: 700, color: m.color }}>{c.open} →</span>
+                <span style={{ fontSize: 13, color: "rgba(255,255,255,0.74)" }}>✓ {c.independent}</span>
+                <span style={{ fontSize: 16, fontWeight: 700, color: m.color }}>{c.open} →</span>
               </div>
             </Link>
           ))}
         </div>
 
         {/* Hint de flujo */}
-        <p style={{ textAlign: "center", fontSize: 13, color: "rgba(255,255,255,0.4)", marginTop: 36, lineHeight: 1.7 }}>{c.flow_hint}</p>
+        <p style={{ textAlign: "center", fontSize: 15, color: "rgba(255,255,255,0.74)", marginTop: 36, lineHeight: 1.7 }}>{c.flow_hint}</p>
       </main>
     </div>
   );

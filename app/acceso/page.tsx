@@ -56,7 +56,7 @@ function AccessForm() {
           width: 48, height: 48, borderRadius: 10,
           background: "linear-gradient(135deg, #3B7BF6, #0B1B33)",
           display: "flex", alignItems: "center", justifyContent: "center",
-          fontWeight: 800, fontSize: 14, color: "#E3B341",
+          fontWeight: 800, fontSize: 16, color: "#E3B341",
           border: "1.5px solid #E3B341",
           margin: "0 auto 24px",
         }}>GTH</div>
@@ -64,7 +64,7 @@ function AccessForm() {
         <h1 style={{ fontSize: 22, fontWeight: 800, color: "#FFFFFF", marginBottom: 8 }}>
           Global Tariff Hub
         </h1>
-        <p style={{ fontSize: 13, color: "rgba(163,178,204,0.6)", marginBottom: 32, lineHeight: 1.6 }}>
+        <p style={{ fontSize: 15, color: "rgba(163,178,204,0.6)", marginBottom: 32, lineHeight: 1.6 }}>
           Sitio en acceso privado.<br />Ingresá la contraseña para continuar.
         </p>
 
@@ -82,14 +82,14 @@ function AccessForm() {
               border: `1.5px solid ${error ? "rgba(239,68,68,0.5)" : "rgba(59,123,246,0.25)"}`,
               background: "#0B1B33",
               color: "#FFFFFF",
-              fontSize: 15,
+              fontSize: 16,
               outline: "none",
               width: "100%",
               boxSizing: "border-box",
             }}
           />
           {error && (
-            <p style={{ fontSize: 12, color: "#ef4444", margin: 0 }}>{error}</p>
+            <p style={{ fontSize: 14, color: "#ef4444", margin: 0 }}>{error}</p>
           )}
           <button
             type="submit"
@@ -102,7 +102,7 @@ function AccessForm() {
                 ? "rgba(59,123,246,0.4)"
                 : "linear-gradient(135deg, #3B7BF6, #2557C7)",
               color: "#FFFFFF",
-              fontSize: 15,
+              fontSize: 16,
               fontWeight: 700,
               cursor: loading ? "not-allowed" : "pointer",
             }}
@@ -111,7 +111,7 @@ function AccessForm() {
           </button>
         </form>
 
-        <p style={{ fontSize: 11, color: "rgba(163,178,204,0.3)", marginTop: 28 }}>
+        <p style={{ fontSize: 13, color: "rgba(163,178,204,0.3)", marginTop: 28 }}>
           From Product to Trade Intelligence™
         </p>
       </div>

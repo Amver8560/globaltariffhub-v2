@@ -14,18 +14,18 @@ export default function Terminos() {
       <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 40px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#FFFFFF" }}>
           <div style={{ width: 34, height: 34, borderRadius: 7, background: "linear-gradient(135deg, #3B7BF6, #13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 11, color: "#E3B341", border: "1px solid rgba(227,179,65,0.5)" }}>GTH</div>
-          <span style={{ fontWeight: 700, fontSize: 16 }}>Global Tariff Hub</span>
+          <span style={{ fontWeight: 700, fontSize: 17 }}>Global Tariff Hub</span>
         </Link>
-        <Link href="/privacidad" style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, textDecoration: "none" }}>Política de Privacidad</Link>
+        <Link href="/privacidad" style={{ color: "rgba(255,255,255,0.74)", fontSize: 15, textDecoration: "none" }}>Política de Privacidad</Link>
       </nav>
 
       {/* Content */}
       <main style={{ maxWidth: 760, margin: "0 auto", padding: "60px 40px 80px" }}>
 
         <div style={{ marginBottom: 40 }}>
-          <span style={{ background: "rgba(227,179,65,0.15)", border: "1px solid rgba(227,179,65,0.4)", borderRadius: 20, padding: "5px 16px", color: "#E3B341", fontSize: 12, fontWeight: 600 }}>Legal</span>
+          <span style={{ background: "rgba(227,179,65,0.15)", border: "1px solid rgba(227,179,65,0.4)", borderRadius: 20, padding: "5px 16px", color: "#E3B341", fontSize: 14, fontWeight: 600 }}>Legal</span>
           <h1 style={{ fontSize: 34, fontWeight: 800, marginTop: 20, marginBottom: 8, letterSpacing: -0.5 }}>Términos de Uso</h1>
-          <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13 }}>Última actualización: diciembre 2026</p>
+          <p style={{ color: "rgba(255,255,255,0.74)", fontSize: 15 }}>Última actualización: diciembre 2026</p>
         </div>
 
         {[
@@ -76,33 +76,33 @@ export default function Terminos() {
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 32, paddingBottom: 32, borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
             <h2 style={{ fontSize: 17, fontWeight: 700, marginBottom: 10, color: "#FFFFFF" }}>{section.title}</h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.85, fontSize: 14 }}>{section.body}</p>
+            <p style={{ color: "rgba(255,255,255,0.82)", lineHeight: 1.85, fontSize: 16 }}>{section.body}</p>
           </div>
         ))}
 
         {/* Aviso herramienta de apoyo */}
         <div style={{ marginTop: 16, padding: "24px 28px", background: "rgba(239,68,68,0.06)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 12, marginBottom: 16 }}>
-          <p style={{ fontSize: 13, color: "rgba(239,68,68,0.8)", fontWeight: 700, marginBottom: 8 }}>⚠ Herramienta de apoyo — no de asesoramiento</p>
-          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", lineHeight: 1.75 }}>
+          <p style={{ fontSize: 15, color: "rgba(239,68,68,0.8)", fontWeight: 700, marginBottom: 8 }}>⚠ Herramienta de apoyo — no de asesoramiento</p>
+          <p style={{ fontSize: 15, color: "rgba(255,255,255,0.82)", lineHeight: 1.75 }}>
             GTH proporciona herramientas de apoyo para el análisis de comercio internacional. La clasificación arancelaria definitiva, la aplicación de acuerdos comerciales y los requisitos regulatorios deben ser verificados por <strong style={{ color: "rgba(255,255,255,0.75)" }}>profesionales competentes</strong> y/o las autoridades aduaneras correspondientes.
           </p>
         </div>
 
         {/* Aviso IA */}
         <div style={{ padding: "20px 28px", background: "rgba(168,85,247,0.05)", border: "1px solid rgba(168,85,247,0.2)", borderRadius: 12 }}>
-          <p style={{ fontSize: 13, color: "rgba(168,85,247,0.85)", fontWeight: 700, marginBottom: 8 }}>🤖 Aviso IA</p>
-          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", lineHeight: 1.75 }}>
+          <p style={{ fontSize: 15, color: "rgba(168,85,247,0.85)", fontWeight: 700, marginBottom: 8 }}>🤖 Aviso IA</p>
+          <p style={{ fontSize: 15, color: "rgba(255,255,255,0.82)", lineHeight: 1.75 }}>
             Los resultados generados mediante inteligencia artificial son <strong style={{ color: "rgba(255,255,255,0.75)" }}>orientativos</strong> y no constituyen asesoramiento legal, tributario o aduanero.
           </p>
         </div>
 
         <div style={{ marginTop: 24, textAlign: "center" }}>
-          <Link href="/" style={{ color: "rgba(255,255,255,0.35)", fontSize: 13, textDecoration: "none" }}>← Volver al inicio</Link>
+          <Link href="/" style={{ color: "rgba(255,255,255,0.74)", fontSize: 15, textDecoration: "none" }}>← Volver al inicio</Link>
         </div>
       </main>
 
       <footer style={{ borderTop: "1px solid rgba(255,255,255,0.06)", padding: "24px 40px", textAlign: "center" }}>
-        <p style={{ fontSize: 11, color: "rgba(255,255,255,0.2)" }}>© 2026 Global Tariff Hub. Todos los derechos reservados.</p>
+        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.68)" }}>© 2026 Global Tariff Hub. Todos los derechos reservados.</p>
       </footer>
     </div>
   );
