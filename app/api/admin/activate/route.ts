@@ -5,13 +5,14 @@
 // ─────────────────────────────────────────────────────────────
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { secretMatches } from "@/lib/secretMatches";
 
 export async function POST(req: NextRequest) {
   try {
     const { email, plan, admin_key } = await req.json();
 
-    // Clave de admin — cambiar por una segura en .env
-    if (admin_key !== process.env.GTH_ADMIN_KEY) {
+    // Sin GTH_ADMIN_KEY configurada se rechaza todo pedido
+    if (!secretMatches(admin_key, process.env.GTH_ADMIN_KEY)) {
       return NextResponse.json({ error: "No autorizado" }, { status: 401 });
     }
 

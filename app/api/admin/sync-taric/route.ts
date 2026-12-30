@@ -6,6 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 import { NextRequest, NextResponse } from "next/server";
 import { syncTARICToSupabase } from "@/lib/taricSync";
+import { secretMatches } from "@/lib/secretMatches";
 
 export const maxDuration = 300; // 5 minutos — la sincronización puede tardar
 
@@ -14,7 +15,7 @@ export async function POST(req: NextRequest) {
   const adminKey = req.headers.get("x-admin-key") ||
     (await req.json().catch(() => ({}))).admin_key;
 
-  if (adminKey !== process.env.GTH_ADMIN_KEY) {
+  if (!secretMatches(adminKey, process.env.GTH_ADMIN_KEY)) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
 
@@ -29,7 +30,8 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   // Verificar que viene de Vercel Cron
   const authHeader = req.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  const cronSecret = process.env.CRON_SECRET;
+  if (!cronSecret?.trim() || !secretMatches(authHeader, `Bearer ${cronSecret}`)) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
 
