@@ -270,9 +270,9 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
     }
   };
 
-  const inputStyle = { width: "100%", padding: "11px 14px", borderRadius: 8, border: "1px solid rgba(59,123,246,0.3)", background: "#0B1B33", color: "#FFFFFF", fontSize: 14, outline: "none", boxSizing: "border-box" as const };
+  const inputStyle = { width: "100%", padding: "11px 14px", borderRadius: 8, border: "1px solid rgba(59,123,246,0.3)", background: "#0B1B33", color: "#FFFFFF", fontSize: 16, outline: "none", boxSizing: "border-box" as const };
   const selectStyle = { ...inputStyle, cursor: "pointer" };
-  const labelStyle = { fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 6, display: "block" as const };
+  const labelStyle = { fontSize: 14, color: "rgba(255,255,255,0.74)", marginBottom: 6, display: "block" as const };
 
   return (
     <div style={{ backgroundColor: "#0B1B33", minHeight: "100vh", color: "#FFFFFF", fontFamily: "Arial, Helvetica, sans-serif" }}>
@@ -284,11 +284,11 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
           <span style={{ fontWeight: 700, fontSize: 18 }}>Global Tariff Hub</span>
         </Link>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <Link href="/modulos" style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, textDecoration: "none" }}>{c.all_modules}</Link>
-          <Link href="/modulo01" style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, textDecoration: "none" }}>{c.back_search}</Link>
+          <Link href="/modulos" style={{ color: "rgba(255,255,255,0.82)", fontSize: 15, textDecoration: "none" }}>{c.all_modules}</Link>
+          <Link href="/modulo01" style={{ color: "rgba(255,255,255,0.82)", fontSize: 15, textDecoration: "none" }}>{c.back_search}</Link>
           <div style={{ display: "flex", background: "#13294B", borderRadius: 20, padding: 3, border: "1px solid rgba(59,123,246,0.3)" }}>
             {(["es", "en"] as Lang[]).map((l) => (
-              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.5)" }}>{l.toUpperCase()}</button>
+              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 15, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.74)" }}>{l.toUpperCase()}</button>
             ))}
           </div>
         </div>
@@ -298,21 +298,21 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
 
         {/* Header */}
         <div style={{ marginBottom: 24, textAlign: "center" }}>
-          <span style={{ background: "rgba(47,179,128,0.15)", border: "1px solid rgba(47,179,128,0.4)", borderRadius: 20, padding: "5px 16px", color: "#2FB380", fontSize: 12, fontWeight: 600 }}>{lang === "es" ? "Módulo 02" : "Module 02"}</span>
+          <span style={{ background: "rgba(47,179,128,0.15)", border: "1px solid rgba(47,179,128,0.4)", borderRadius: 20, padding: "5px 16px", color: "#2FB380", fontSize: 14, fontWeight: 600 }}>{lang === "es" ? "Módulo 02" : "Module 02"}</span>
           <h1 style={{ fontSize: 30, fontWeight: 800, marginTop: 14, marginBottom: 8 }}>{c.title}</h1>
-          <p style={{ color: "rgba(255,255,255,0.55)", fontSize: 14, fontWeight: 400, lineHeight: 1.6, maxWidth: 620, margin: "0 auto" }}>{c.subtitle}</p>
+          <p style={{ color: "rgba(255,255,255,0.82)", fontSize: 16, fontWeight: 400, lineHeight: 1.6, maxWidth: 620, margin: "0 auto" }}>{c.subtitle}</p>
         </div>
 
         {/* Disclaimer banner — aviso legal en segundo plano */}
         <div style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "10px 16px", marginBottom: 28, textAlign: "center" }}>
-          <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", fontWeight: 400, lineHeight: 1.6 }}>{c.disclaimer_banner}</p>
+          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.74)", fontWeight: 400, lineHeight: 1.6 }}>{c.disclaimer_banner}</p>
         </div>
 
         {/* Pregunta previa: ¿tenés certificado de origen? */}
         {hasCert === null ? (
           <div style={{ background: "#13294B", borderRadius: 16, padding: 28, border: "1px solid rgba(59,123,246,0.2)", marginBottom: 24 }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 6 }}>{c.precheck_title}</h2>
-            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 20 }}>{c.precheck_sub}</p>
+            <p style={{ fontSize: 15, color: "rgba(255,255,255,0.74)", marginBottom: 20 }}>{c.precheck_sub}</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 12 }}>
               {[
                 { key: "si" as const, label: c.precheck_yes, icon: "✅" },
@@ -322,7 +322,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
                 <button
                   key={opt.key}
                   onClick={() => setHasCert(opt.key)}
-                  style={{ padding: "16px 14px", borderRadius: 12, border: "1px solid rgba(59,123,246,0.35)", background: "rgba(59,123,246,0.08)", color: "#FFFFFF", fontSize: 14, fontWeight: 600, cursor: "pointer", textAlign: "center", lineHeight: 1.4 }}
+                  style={{ padding: "16px 14px", borderRadius: 12, border: "1px solid rgba(59,123,246,0.35)", background: "rgba(59,123,246,0.08)", color: "#FFFFFF", fontSize: 16, fontWeight: 600, cursor: "pointer", textAlign: "center", lineHeight: 1.4 }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(59,123,246,0.2)"; }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(59,123,246,0.08)"; }}
                 >
@@ -336,17 +336,17 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
           <>
             {/* Resumen de la respuesta previa */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "10px 16px", marginBottom: 20 }}>
-              <span style={{ fontSize: 13, color: "rgba(255,255,255,0.7)" }}>
+              <span style={{ fontSize: 15, color: "rgba(255,255,255,0.7)" }}>
                 {hasCert === "si" ? `✅ ${c.precheck_answer_yes}` : hasCert === "no" ? `🚫 ${c.precheck_answer_no}` : `❓ ${c.precheck_answer_unknown}`}
               </span>
-              <button onClick={() => setHasCert(null)} style={{ background: "none", border: "none", color: "#9CC0FF", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{c.precheck_change}</button>
+              <button onClick={() => setHasCert(null)} style={{ background: "none", border: "none", color: "#9CC0FF", fontSize: 14, fontWeight: 700, cursor: "pointer" }}>{c.precheck_change}</button>
             </div>
 
             {/* Explicación para quien no sabe qué es */}
             {hasCert === "nose" && (
               <div style={{ background: "rgba(227,179,65,0.08)", border: "1px solid rgba(227,179,65,0.25)", borderRadius: 12, padding: "18px 20px", marginBottom: 20 }}>
-                <p style={{ fontSize: 14, fontWeight: 700, color: "#E3B341", marginBottom: 8 }}>{c.explain_title}</p>
-                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", lineHeight: 1.7 }}>{c.explain_body}</p>
+                <p style={{ fontSize: 16, fontWeight: 700, color: "#E3B341", marginBottom: 8 }}>{c.explain_title}</p>
+                <p style={{ fontSize: 15, color: "rgba(255,255,255,0.7)", lineHeight: 1.7 }}>{c.explain_body}</p>
               </div>
             )}
 
@@ -355,16 +355,16 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
           <div style={{ background: "rgba(59,123,246,0.08)", border: "1px solid rgba(59,123,246,0.25)", borderRadius: 10, padding: "14px 18px", marginBottom: 20, display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
             <span style={{ fontSize: 20 }}>💡</span>
             <div style={{ flex: 1 }}>
-              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.8)", fontWeight: 600, marginBottom: 3 }}>
+              <p style={{ fontSize: 15, color: "rgba(255,255,255,0.8)", fontWeight: 600, marginBottom: 3 }}>
                 {lang === "es" ? "Podés usar este módulo en forma independiente" : "You can use this module independently"}
               </p>
-              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>
+              <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)" }}>
                 {lang === "es"
                   ? "Completá los campos manualmente. Si necesitás buscar tu código arancelario primero, usá el Módulo 01."
                   : "Fill in the fields manually. If you need to look up your tariff code first, use Module 01."}
               </p>
             </div>
-            <Link href="/modulo01" style={{ padding: "8px 16px", borderRadius: 8, background: "rgba(59,123,246,0.25)", border: "1px solid rgba(59,123,246,0.5)", color: "#9CC0FF", fontSize: 12, fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>
+            <Link href="/modulo01" style={{ padding: "8px 16px", borderRadius: 8, background: "rgba(59,123,246,0.25)", border: "1px solid rgba(59,123,246,0.5)", color: "#9CC0FF", fontSize: 14, fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>
               🔍 {lang === "es" ? "Buscar código →" : "Search code →"}
             </Link>
           </div>
@@ -372,7 +372,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
 
         {/* Formulario */}
         <div style={{ background: "#13294B", borderRadius: 16, padding: 28, border: "1px solid rgba(59,123,246,0.2)", marginBottom: 24 }}>
-          <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 20, color: "rgba(255,255,255,0.8)" }}>{c.step1}</h2>
+          <h2 style={{ fontSize: 17, fontWeight: 700, marginBottom: 20, color: "rgba(255,255,255,0.8)" }}>{c.step1}</h2>
 
           <div className="gth-stack" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
             <div>
@@ -395,20 +395,20 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
           {origin && destination && origin !== destination && (
             convenio ? (
               <div style={{ background: "rgba(47,179,128,0.08)", border: "1px solid rgba(47,179,128,0.3)", borderRadius: 10, padding: "12px 16px", marginBottom: 16 }}>
-                <p style={{ fontSize: 12, fontWeight: 700, color: "#2FB380", marginBottom: 3 }}>✓ {c.agreement_detected}: {convenio.name}</p>
-                <p style={{ fontSize: 12, color: "rgba(255,255,255,0.55)", lineHeight: 1.6 }}>{convenio.scope}</p>
+                <p style={{ fontSize: 14, fontWeight: 700, color: "#2FB380", marginBottom: 3 }}>✓ {c.agreement_detected}: {convenio.name}</p>
+                <p style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", lineHeight: 1.6 }}>{convenio.scope}</p>
               </div>
             ) : (
               <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 10, padding: "12px 16px", marginBottom: 16 }}>
-                <p style={{ fontSize: 12, fontWeight: 700, color: "rgba(255,255,255,0.7)", marginBottom: 3 }}>{c.agreement_none_title}</p>
-                <p style={{ fontSize: 12, color: "rgba(255,255,255,0.55)", lineHeight: 1.6 }}>{c.agreement_none_msg}</p>
+                <p style={{ fontSize: 14, fontWeight: 700, color: "rgba(255,255,255,0.7)", marginBottom: 3 }}>{c.agreement_none_title}</p>
+                <p style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", lineHeight: 1.6 }}>{c.agreement_none_msg}</p>
               </div>
             )
           )}
 
           {noDeal ? (
             <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 12, padding: "20px 22px" }}>
-              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.7 }}>
+              <p style={{ fontSize: 15, color: "rgba(255,255,255,0.82)", lineHeight: 1.7 }}>
                 {lang === "es"
                   ? "Sin un acuerdo aplicable no hay ahorro arancelario para analizar. Para estimar el costo de la operación, usá el Módulo 03."
                   : "Without an applicable agreement there is no tariff saving to analyze. To estimate the cost of the operation, use Module 03."}
@@ -420,7 +420,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
               )}
               <Link
                 href={`/modulo03${buildOpQuery({ origin, destination, tariff_code: tariffCode, system: tariffSystem, fob_value: fobValue, quantity, base_rate: rateInfo?.base_rate != null ? String(rateInfo.base_rate).replace("%", "") : "", base_rate_status: rateInfo?.base_rate_status ?? "" })}`}
-                style={{ display: "inline-block", marginTop: 16, padding: "10px 18px", borderRadius: 8, background: "rgba(59,123,246,0.15)", border: "1px solid rgba(59,123,246,0.3)", color: "#3B7BF6", fontSize: 13, fontWeight: 700, textDecoration: "none" }}>
+                style={{ display: "inline-block", marginTop: 16, padding: "10px 18px", borderRadius: 8, background: "rgba(59,123,246,0.15)", border: "1px solid rgba(59,123,246,0.3)", color: "#3B7BF6", fontSize: 15, fontWeight: 700, textDecoration: "none" }}>
                 📦 {lang === "es" ? "Ir al Módulo 03 →" : "Go to Module 03 →"}
               </Link>
             </div>
@@ -447,7 +447,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
             <label style={labelStyle}>{lang === "es" ? "Código arancelario (HS / NCM / TARIC)" : "Tariff code (HS / NCM / TARIC)"}</label>
             <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
               {["HS", "NCM", "TARIC"].map((s) => (
-                <button key={s} onClick={() => setTariffSystem(s)} style={{ padding: "6px 14px", borderRadius: 8, border: `1px solid ${tariffSystem === s ? "#3B7BF6" : "rgba(255,255,255,0.15)"}`, background: tariffSystem === s ? "rgba(59,123,246,0.25)" : "transparent", color: tariffSystem === s ? "#FFF" : "rgba(255,255,255,0.5)", fontWeight: 700, fontSize: 12, cursor: "pointer" }}>{s}</button>
+                <button key={s} onClick={() => setTariffSystem(s)} style={{ padding: "6px 14px", borderRadius: 8, border: `1px solid ${tariffSystem === s ? "#3B7BF6" : "rgba(255,255,255,0.15)"}`, background: tariffSystem === s ? "rgba(59,123,246,0.25)" : "transparent", color: tariffSystem === s ? "#FFF" : "rgba(255,255,255,0.74)", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>{s}</button>
               ))}
             </div>
             <div style={{ display: "flex", gap: 8 }}>
@@ -461,23 +461,23 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
               <button
                 onClick={() => fetchTariffRate(tariffCode, tariffSystem, origin, destination)}
                 disabled={rateLoading || !tariffCode}
-                style={{ padding: "10px 16px", borderRadius: 8, border: "none", background: rateLoading || !tariffCode ? "rgba(59,123,246,0.2)" : "rgba(59,123,246,0.8)", color: "#FFF", fontSize: 13, fontWeight: 700, cursor: rateLoading || !tariffCode ? "not-allowed" : "pointer", whiteSpace: "nowrap" }}
+                style={{ padding: "10px 16px", borderRadius: 8, border: "none", background: rateLoading || !tariffCode ? "rgba(59,123,246,0.2)" : "rgba(59,123,246,0.8)", color: "#FFF", fontSize: 15, fontWeight: 700, cursor: rateLoading || !tariffCode ? "not-allowed" : "pointer", whiteSpace: "nowrap" }}
               >
                 {rateLoading ? "⏳" : lang === "es" ? "🔍 Buscar arancel" : "🔍 Look up tariff"}
               </button>
             </div>
             {rateInfo && (
               <div style={{ marginTop: 10, padding: "12px 14px", background: "rgba(59,123,246,0.08)", border: "1px solid rgba(59,123,246,0.25)", borderRadius: 8 }}>
-                {rateInfo.description && <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 8 }}>{rateInfo.description}</p>}
+                {rateInfo.description && <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginBottom: 8 }}>{rateInfo.description}</p>}
                 {rateInfo.tariff?.general && <TariffValue datum={rateInfo.tariff.general} lang={lang} label={lang === "es" ? "Tasa arancelaria" : "Tariff rate"} />}
                 {rateInfo.tariff?.preferential && rateInfo.tariff.preferential.value != null && (
                   <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
                     <TariffValue datum={rateInfo.tariff.preferential} lang={lang} label={lang === "es" ? "Tasa preferencial" : "Preferential rate"} />
                   </div>
                 )}
-                {rateInfo.agreement && rateInfo.agreement !== "null" && <p style={{ fontSize: 12, color: "#E3B341", marginTop: 8, marginBottom: 0 }}>📋 {rateInfo.agreement}</p>}
+                {rateInfo.agreement && rateInfo.agreement !== "null" && <p style={{ fontSize: 14, color: "#E3B341", marginTop: 8, marginBottom: 0 }}>📋 {rateInfo.agreement}</p>}
                 {rateInfo.agreement_note && rateInfo.agreement_note !== "null" && (
-                  <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 6, marginBottom: 0 }}>{rateInfo.agreement_note}</p>
+                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.74)", marginTop: 6, marginBottom: 0 }}>{rateInfo.agreement_note}</p>
                 )}
               </div>
             )}
@@ -498,10 +498,10 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
             </select>
           </div>
 
-          {error && <p style={{ color: "#ef4444", fontSize: 13, marginBottom: 12 }}>{error}</p>}
+          {error && <p style={{ color: "#ef4444", fontSize: 15, marginBottom: 12 }}>{error}</p>}
           {apiError && <ApiErrorBox view={apiError} lang={lang} onRetry={handleSimulate} retrying={loading} />}
 
-          <button onClick={handleSimulate} disabled={loading || !fobValue} style={{ width: "100%", padding: "14px", borderRadius: 10, border: "none", background: loading || !fobValue ? "rgba(47,179,128,0.3)" : "linear-gradient(135deg, #24956A, #1E7A57)", color: "#FFFFFF", fontSize: 16, fontWeight: 700, cursor: loading || !fobValue ? "not-allowed" : "pointer" }}>
+          <button onClick={handleSimulate} disabled={loading || !fobValue} style={{ width: "100%", padding: "14px", borderRadius: 10, border: "none", background: loading || !fobValue ? "rgba(47,179,128,0.3)" : "linear-gradient(135deg, #24956A, #1E7A57)", color: "#FFFFFF", fontSize: 17, fontWeight: 700, cursor: loading || !fobValue ? "not-allowed" : "pointer" }}>
             {loading ? c.btn_simulating : c.btn_simulate}
           </button>
           </>
@@ -514,13 +514,13 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
             {/* Verificación de acuerdo comercial */}
             {convenio ? (
               <div style={{ background: "rgba(47,179,128,0.08)", border: "1px solid rgba(47,179,128,0.3)", borderRadius: 10, padding: "12px 16px", marginBottom: 16 }}>
-                <p style={{ fontSize: 12, fontWeight: 700, color: "#2FB380", marginBottom: 3 }}>✓ {c.agreement_detected}: {convenio.name}</p>
-                <p style={{ fontSize: 12, color: "rgba(255,255,255,0.55)", lineHeight: 1.6 }}>{convenio.scope}</p>
+                <p style={{ fontSize: 14, fontWeight: 700, color: "#2FB380", marginBottom: 3 }}>✓ {c.agreement_detected}: {convenio.name}</p>
+                <p style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", lineHeight: 1.6 }}>{convenio.scope}</p>
               </div>
             ) : (
               <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 12, padding: "16px 20px", marginBottom: 16 }}>
-                <p style={{ fontSize: 14, fontWeight: 700, color: "rgba(255,255,255,0.78)", marginBottom: 6 }}>{c.agreement_none_title}</p>
-                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.7 }}>{c.agreement_none_msg}</p>
+                <p style={{ fontSize: 16, fontWeight: 700, color: "rgba(255,255,255,0.78)", marginBottom: 6 }}>{c.agreement_none_title}</p>
+                <p style={{ fontSize: 15, color: "rgba(255,255,255,0.82)", lineHeight: 1.7 }}>{c.agreement_none_msg}</p>
               </div>
             )}
 
@@ -529,7 +529,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
             <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
               <button
                 onClick={() => exportCertificatePDF(result, { origin, destination, tariffCode, tariffSystem, fobValue, lang, certCost: hasCertCost ? certCostNum : null })}
-                style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 20px", borderRadius: 8, border: "1px solid rgba(227,179,65,0.4)", background: "rgba(227,179,65,0.1)", color: "#E3B341", fontSize: 13, fontWeight: 700, cursor: "pointer" }}
+                style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 20px", borderRadius: 8, border: "1px solid rgba(227,179,65,0.4)", background: "rgba(227,179,65,0.1)", color: "#E3B341", fontSize: 15, fontWeight: 700, cursor: "pointer" }}
               >
                 📄 {lang === "es" ? "Exportar informe de análisis (PDF)" : "Export analysis report (PDF)"}
               </button>
@@ -541,7 +541,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 20 }}>
                 <h2 style={{ fontSize: 18, fontWeight: 700 }}>{c.result_title}</h2>
                 {result.tariff_basis === "referential" && !result.tariff_not_determined && (
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "#E3B341", background: "rgba(227,179,65,0.12)", border: "1px solid rgba(227,179,65,0.35)", borderRadius: 999, padding: "2px 10px" }}>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: "#E3B341", background: "rgba(227,179,65,0.12)", border: "1px solid rgba(227,179,65,0.35)", borderRadius: 999, padding: "2px 10px" }}>
                     {c.referential_badge}
                   </span>
                 )}
@@ -555,14 +555,14 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
 
               {result.tariff_basis === "referential" && !result.tariff_not_determined && (
                 <div style={{ background: "rgba(227,179,65,0.08)", border: "1px solid rgba(227,179,65,0.25)", borderRadius: 10, padding: "10px 14px", marginBottom: 16 }}>
-                  <p style={{ fontSize: 11.5, color: "rgba(255,255,255,0.62)", lineHeight: 1.5, margin: 0 }}>{c.referential_result_note}</p>
+                  <p style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", lineHeight: 1.5, margin: 0 }}>{c.referential_result_note}</p>
                 </div>
               )}
 
               {result.tariff_not_determined ? (
                 <div style={{ background: "#13294B", borderRadius: 12, padding: "20px", border: "1px solid rgba(148,163,184,0.4)" }}>
-                  <p style={{ fontSize: 13, color: "#e2e8f0", lineHeight: 1.6 }}>{result.message}</p>
-                  <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 8 }}>
+                  <p style={{ fontSize: 15, color: "#e2e8f0", lineHeight: 1.6 }}>{result.message}</p>
+                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.74)", marginTop: 8 }}>
                     {lang === "es"
                       ? "Sin una tasa arancelaria no se puede comparar el escenario con y sin certificado. Verificá la posición en el sistema oficial del país importador o con un despachante."
                       : "Without a tariff rate the with/without-certificate scenario can't be compared. Verify the position in the importing country's official system or with a customs broker."}
@@ -572,42 +572,42 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
               <>
               <div className="gth-stack" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
                 <div style={{ background: "rgba(239,68,68,0.1)", borderRadius: 10, padding: "16px", border: "1px solid rgba(239,68,68,0.2)", textAlign: "center" }}>
-                  <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 8 }}>{c.without_cert}</p>
+                  <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginBottom: 8 }}>{c.without_cert}</p>
                   <p style={{ fontSize: 22, fontWeight: 800, color: "#ef4444" }}>{usd(result.tariff_without?.amount ?? 0)}</p>
-                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginTop: 4 }}>{result.tariff_without?.rate}</p>
+                  <p style={{ fontSize: 15, color: "rgba(255,255,255,0.74)", marginTop: 4 }}>{result.tariff_without?.rate}</p>
                 </div>
                 <div style={{ background: "rgba(47,179,128,0.1)", borderRadius: 10, padding: "16px", border: "1px solid rgba(47,179,128,0.3)", textAlign: "center" }}>
-                  <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 8 }}>{c.with_cert} — {result.agreement?.name}</p>
+                  <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginBottom: 8 }}>{c.with_cert} — {result.agreement?.name}</p>
                   <p style={{ fontSize: 22, fontWeight: 800, color: "#2FB380" }}>{usd(result.tariff_with?.amount ?? 0)}</p>
-                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginTop: 4 }}>{result.tariff_with?.rate}</p>
+                  <p style={{ fontSize: 15, color: "rgba(255,255,255,0.74)", marginTop: 4 }}>{result.tariff_with?.rate}</p>
                 </div>
               </div>
 
               {/* Ahorro destacado */}
               <div style={{ background: "linear-gradient(135deg, rgba(47,179,128,0.15), rgba(59,123,246,0.15))", borderRadius: 12, padding: "20px 24px", border: "1px solid rgba(47,179,128,0.3)", marginBottom: 16 }}>
-                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", marginBottom: 6 }}>{c.gross_saving}</p>
+                <p style={{ fontSize: 15, color: "rgba(255,255,255,0.82)", marginBottom: 6 }}>{c.gross_saving}</p>
                 <p style={{ fontSize: 32, fontWeight: 800, color: "#E3B341" }}>{usd(gross)}</p>
 
                 <div style={{ marginTop: 16, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,0.1)" }}>
                   <label htmlFor="cert-cost" style={labelStyle}>{c.cert_cost_input}</label>
                   <input id="cert-cost" type="number" min="0" value={certCost} onChange={(e) => setCertCost(e.target.value)} style={{ ...inputStyle, maxWidth: 220 }} />
-                  <p style={{ fontSize: 11.5, color: "rgba(255,255,255,0.5)", marginTop: 6, lineHeight: 1.5 }}>{c.cert_cost_help}</p>
+                  <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginTop: 6, lineHeight: 1.5 }}>{c.cert_cost_help}</p>
                 </div>
 
                 {netSaving !== null && (
                   <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginTop: 14 }}>
                     <div>
-                      <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", marginBottom: 4 }}>{c.net_saving}</p>
+                      <p style={{ fontSize: 15, color: "rgba(255,255,255,0.82)", marginBottom: 4 }}>{c.net_saving}</p>
                       <p style={{ fontSize: 24, fontWeight: 800, color: netSaving >= 0 ? "#E3B341" : "#ef4444" }}>{usd(netSaving)}</p>
                     </div>
                     <div>
-                      <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", marginBottom: 4 }}>{c.roi}</p>
+                      <p style={{ fontSize: 15, color: "rgba(255,255,255,0.82)", marginBottom: 4 }}>{c.roi}</p>
                       <p style={{ fontSize: 24, fontWeight: 800, color: "#E3B341" }}>{roi!.toLocaleString(lang === "es" ? "es-AR" : "en-US")}%</p>
                     </div>
                   </div>
                 )}
                 {result.savings?.recommendation && (
-                  <p style={{ fontSize: 12.5, color: "rgba(255,255,255,0.65)", marginTop: 14, lineHeight: 1.5 }}>{result.savings.recommendation}</p>
+                  <p style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", marginTop: 14, lineHeight: 1.5 }}>{result.savings.recommendation}</p>
                 )}
               </div>
 
@@ -619,18 +619,18 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
                   [c.issuer, result.certificate_cost?.issuer ?? "—"],
                 ].map(([label, value], i) => (
                   <div key={i} style={{ background: "rgba(255,255,255,0.04)", borderRadius: 8, padding: "12px" }}>
-                    <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 4 }}>{label}</p>
-                    <p style={{ fontSize: 13, fontWeight: 600 }}>{value}</p>
+                    <p style={{ fontSize: 13, color: "rgba(255,255,255,0.74)", marginBottom: 4 }}>{label}</p>
+                    <p style={{ fontSize: 15, fontWeight: 600 }}>{value}</p>
                   </div>
                 ))}
               </div>
-              <p style={{ fontSize: 11.5, color: "rgba(255,255,255,0.5)", marginTop: 10, lineHeight: 1.5 }}>{c.ai_note}</p>
+              <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginTop: 10, lineHeight: 1.5 }}>{c.ai_note}</p>
               </>
               ) : (
                 <div style={{ background: "rgba(239,68,68,0.1)", borderRadius: 12, padding: "22px", border: "1px solid rgba(239,68,68,0.25)", textAlign: "center" }}>
-                  <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 8 }}>{c.general_tariff}</p>
+                  <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginBottom: 8 }}>{c.general_tariff}</p>
                   <p style={{ fontSize: 28, fontWeight: 800, color: "#ef4444" }}>{usd(result.tariff_without?.amount ?? 0)}</p>
-                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginTop: 4 }}>{result.tariff_without?.rate}</p>
+                  <p style={{ fontSize: 15, color: "rgba(255,255,255,0.74)", marginTop: 4 }}>{result.tariff_without?.rate}</p>
                 </div>
               )}
             </div>
@@ -641,23 +641,23 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
               <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 16 }}>{c.requirements_title}</h2>
 
               <div style={{ background: "rgba(227,179,65,0.08)", borderRadius: 10, padding: "14px 16px", marginBottom: 16, border: "1px solid rgba(227,179,65,0.2)" }}>
-                <p style={{ fontSize: 12, color: "#E3B341", fontWeight: 700, marginBottom: 4 }}>{c.origin_rule}</p>
-                <p style={{ fontSize: 14, color: "rgba(255,255,255,0.8)" }}>{result.requirements?.origin_rule}</p>
+                <p style={{ fontSize: 14, color: "#E3B341", fontWeight: 700, marginBottom: 4 }}>{c.origin_rule}</p>
+                <p style={{ fontSize: 16, color: "rgba(255,255,255,0.8)" }}>{result.requirements?.origin_rule}</p>
               </div>
 
-              <p style={{ fontSize: 13, fontWeight: 700, marginBottom: 10, color: "rgba(255,255,255,0.7)" }}>{c.documents}</p>
+              <p style={{ fontSize: 15, fontWeight: 700, marginBottom: 10, color: "rgba(255,255,255,0.7)" }}>{c.documents}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 20 }}>
                 {result.requirements?.documents?.map((doc: any, i: number) => (
                   <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "10px 14px", background: "rgba(255,255,255,0.03)", borderRadius: 8, border: `1px solid ${doc.mandatory ? "rgba(59,123,246,0.2)" : "rgba(255,255,255,0.07)"}` }}>
-                    <span style={{ fontSize: 16, marginTop: 1 }}>{doc.mandatory ? "✅" : "📋"}</span>
+                    <span style={{ fontSize: 17, marginTop: 1 }}>{doc.mandatory ? "✅" : "📋"}</span>
                     <div style={{ flex: 1 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                        <span style={{ fontSize: 14, fontWeight: 600 }}>{doc.name}</span>
-                        <span style={{ fontSize: 10, padding: "2px 8px", borderRadius: 10, background: doc.mandatory ? "rgba(59,123,246,0.2)" : "rgba(255,255,255,0.08)", color: doc.mandatory ? "#3B7BF6" : "rgba(255,255,255,0.4)" }}>
+                        <span style={{ fontSize: 16, fontWeight: 600 }}>{doc.name}</span>
+                        <span style={{ fontSize: 13, padding: "2px 8px", borderRadius: 10, background: doc.mandatory ? "rgba(59,123,246,0.2)" : "rgba(255,255,255,0.08)", color: doc.mandatory ? "#3B7BF6" : "rgba(255,255,255,0.74)" }}>
                           {doc.mandatory ? c.mandatory : c.optional}
                         </span>
                       </div>
-                      {doc.notes && <p style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 3 }}>{doc.notes}</p>}
+                      {doc.notes && <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginTop: 3 }}>{doc.notes}</p>}
                     </div>
                   </div>
                 ))}
@@ -665,8 +665,8 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
 
               {result.requirements?.where_to_get && (
                 <div style={{ background: "rgba(59,123,246,0.08)", borderRadius: 10, padding: "14px 16px", border: "1px solid rgba(59,123,246,0.2)" }}>
-                  <p style={{ fontSize: 12, color: "#3B7BF6", fontWeight: 700, marginBottom: 4 }}>{c.where}</p>
-                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.7)" }}>{result.requirements?.issuing_entity}</p>
+                  <p style={{ fontSize: 14, color: "#3B7BF6", fontWeight: 700, marginBottom: 4 }}>{c.where}</p>
+                  <p style={{ fontSize: 15, color: "rgba(255,255,255,0.7)" }}>{result.requirements?.issuing_entity}</p>
                 </div>
               )}
             </div>
@@ -688,7 +688,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
                     pref_rate_status: p ? p.status : "",
                   });
                 })()}`}
-                style={{ display: "inline-block", padding: "14px 28px", borderRadius: 10, background: "linear-gradient(135deg, #3B7BF6, #2557C7)", color: "#FFFFFF", fontSize: 15, fontWeight: 700, textDecoration: "none" }}>
+                style={{ display: "inline-block", padding: "14px 28px", borderRadius: 10, background: "linear-gradient(135deg, #3B7BF6, #2557C7)", color: "#FFFFFF", fontSize: 16, fontWeight: 700, textDecoration: "none" }}>
                 {c.calc_cif}
               </Link>
             </div>
@@ -701,7 +701,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
       </main>
 
       <footer style={{ borderTop: "1px solid rgba(255,255,255,0.06)", padding: "20px 40px", textAlign: "center" }}>
-        <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", lineHeight: 1.6 }}>© {new Date().getFullYear()} Global Tariff Hub — {lang === "es" ? "Análisis de referencia. No emite documentos oficiales." : "Reference analysis. Does not issue official documents."}</p>
+        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.74)", lineHeight: 1.6 }}>© {new Date().getFullYear()} Global Tariff Hub — {lang === "es" ? "Análisis de referencia. No emite documentos oficiales." : "Reference analysis. Does not issue official documents."}</p>
       </footer>
     </div>
   );

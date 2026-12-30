@@ -75,7 +75,7 @@ function LoginInner() {
   const inputStyle: React.CSSProperties = {
     width: "100%", padding: "12px 16px", borderRadius: 10,
     border: "1px solid rgba(59,123,246,0.3)", background: "#13294B",
-    color: "#FFF", fontSize: 14, boxSizing: "border-box",
+    color: "#FFF", fontSize: 16, boxSizing: "border-box",
   };
 
   return (
@@ -84,16 +84,16 @@ function LoginInner() {
       {/* Logo */}
       <Link href={home} style={{ textDecoration: "none", color: "#FFF", marginBottom: 40, display: "flex", alignItems: "center", gap: 10 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg,#3B7BF6,#13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 12, color: "#E3B341", border: "1px solid #E3B341" }}>GTH</div>
-        <span style={{ fontWeight: 700, fontSize: 16 }}>Global Tariff Hub</span>
+        <span style={{ fontWeight: 700, fontSize: 17 }}>Global Tariff Hub</span>
       </Link>
 
       <div style={{ width: "100%", maxWidth: 400, background: "#13294B", borderRadius: 16, padding: 36, border: "1px solid rgba(59,123,246,0.2)" }}>
         <h1 style={{ fontSize: 22, fontWeight: 800, marginBottom: 6, textAlign: "center" }}>{tr("Iniciar sesión", "Sign in")}</h1>
-        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", textAlign: "center", marginBottom: 28 }}>{tr("Accedé a tus módulos de análisis", "Access your analysis modules")}</p>
+        <p style={{ fontSize: 15, color: "rgba(255,255,255,0.74)", textAlign: "center", marginBottom: 28 }}>{tr("Accedé a tus módulos de análisis", "Access your analysis modules")}</p>
 
         <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div>
-            <label style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", display: "block", marginBottom: 6 }}>Email</label>
+            <label style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", display: "block", marginBottom: 6 }}>Email</label>
             <input
               type="email"
               value={email}
@@ -105,7 +105,7 @@ function LoginInner() {
           </div>
 
           <div>
-            <label style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", display: "block", marginBottom: 6 }}>{tr("Contraseña", "Password")}</label>
+            <label style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", display: "block", marginBottom: 6 }}>{tr("Contraseña", "Password")}</label>
             <PasswordInput
               uiLang={lang}
               value={password}
@@ -117,35 +117,35 @@ function LoginInner() {
           </div>
 
           {error && (
-            <p style={{ fontSize: 13, color: "#ef4444", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "10px 14px" }}>{error}</p>
+            <p style={{ fontSize: 15, color: "#ef4444", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "10px 14px" }}>{error}</p>
           )}
 
           {needsConfirm && (
-            <button type="button" onClick={handleResend} style={{ fontSize: 12, color: "#9CC0FF", background: "none", border: "1px solid rgba(59,123,246,0.3)", borderRadius: 8, padding: "8px 12px", cursor: "pointer" }}>
+            <button type="button" onClick={handleResend} style={{ fontSize: 14, color: "#9CC0FF", background: "none", border: "1px solid rgba(59,123,246,0.3)", borderRadius: 8, padding: "8px 12px", cursor: "pointer" }}>
               {tr("Reenviar email de confirmación", "Resend confirmation email")}
             </button>
           )}
           {resendMsg && (
-            <p style={{ fontSize: 12, color: "rgba(255,255,255,0.55)" }}>{resendMsg}</p>
+            <p style={{ fontSize: 14, color: "rgba(255,255,255,0.82)" }}>{resendMsg}</p>
           )}
 
           <button
             type="submit"
             disabled={loading}
-            style={{ width: "100%", padding: "14px", borderRadius: 10, border: "none", background: loading ? "rgba(59,123,246,0.4)" : "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 15, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", marginTop: 4 }}
+            style={{ width: "100%", padding: "14px", borderRadius: 10, border: "none", background: loading ? "rgba(59,123,246,0.4)" : "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 16, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", marginTop: 4 }}
           >
             {loading ? tr("Ingresando...", "Signing in...") : tr("Ingresar", "Sign in")}
           </button>
         </form>
 
         <div style={{ marginTop: 16, textAlign: "center" }}>
-          <Link href={withLang("/recuperar")} style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>
+          <Link href={withLang("/recuperar")} style={{ fontSize: 15, color: "rgba(255,255,255,0.74)", textDecoration: "none" }}>
             {tr("¿Olvidaste tu contraseña?", "Forgot your password?")}
           </Link>
         </div>
 
         <div style={{ marginTop: 16, textAlign: "center", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 16 }}>
-          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)" }}>
+          <p style={{ fontSize: 15, color: "rgba(255,255,255,0.74)" }}>
             {tr("¿No tenés cuenta?", "Don't have an account?")}{" "}
             <Link href={withLang("/register")} style={{ color: "#E3B341", fontWeight: 700, textDecoration: "none" }}>
               {tr("Registrate gratis", "Sign up free")}

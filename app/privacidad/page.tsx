@@ -11,22 +11,22 @@ export default function Privacidad() {
       {/* Navbar */}
       <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 40px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#FFFFFF" }}>
-          <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg, #3B7BF6, #13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, color: "#E3B341", border: "1px solid #E3B341" }}>
+          <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg, #3B7BF6, #13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 16, color: "#E3B341", border: "1px solid #E3B341" }}>
             GTH
           </div>
           <span style={{ fontWeight: 700, fontSize: 18, letterSpacing: 1 }}>Global Tariff Hub</span>
         </Link>
-        <Link href="/privacy" style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, textDecoration: "none" }}>View in English</Link>
+        <Link href="/privacy" style={{ color: "rgba(255,255,255,0.74)", fontSize: 15, textDecoration: "none" }}>View in English</Link>
       </nav>
 
       {/* Content */}
       <main style={{ maxWidth: 760, margin: "0 auto", padding: "60px 40px 80px" }}>
         <div style={{ marginBottom: 40 }}>
-          <span style={{ background: "rgba(227,179,65,0.15)", border: "1px solid #E3B341", borderRadius: 20, padding: "5px 16px", color: "#E3B341", fontSize: 12, fontWeight: 600 }}>
+          <span style={{ background: "rgba(227,179,65,0.15)", border: "1px solid #E3B341", borderRadius: 20, padding: "5px 16px", color: "#E3B341", fontSize: 14, fontWeight: 600 }}>
             Legal
           </span>
           <h1 style={{ fontSize: 36, fontWeight: 800, marginTop: 20, marginBottom: 8 }}>Política de Privacidad</h1>
-          <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13 }}>Última actualización: diciembre 2026</p>
+          <p style={{ color: "rgba(255,255,255,0.74)", fontSize: 15 }}>Última actualización: diciembre 2026</p>
         </div>
 
         {[
@@ -65,12 +65,12 @@ export default function Privacidad() {
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 32 }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 10, color: "#FFFFFF" }}>{section.title}</h2>
-            <p style={{ color: "rgba(255,255,255,0.65)", lineHeight: 1.8, fontSize: 15 }}>{section.body}</p>
+            <p style={{ color: "rgba(255,255,255,0.82)", lineHeight: 1.8, fontSize: 16 }}>{section.body}</p>
           </div>
         ))}
 
         <div style={{ marginTop: 48, padding: "24px", background: "#13294B", borderRadius: 12, border: "1px solid rgba(59,123,246,0.2)" }}>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.7 }}>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.82)", lineHeight: 1.7 }}>
             ¿Tenés preguntas sobre esta política? Escribinos a{" "}
             <a href="mailto:globaltariffhub@gmail.com" style={{ color: "#3B7BF6" }}>globaltariffhub@gmail.com</a>
           </p>
@@ -78,7 +78,7 @@ export default function Privacidad() {
       </main>
 
       <footer style={{ borderTop: "1px solid rgba(255,255,255,0.08)", padding: "24px 40px", textAlign: "center" }}>
-        <p style={{ fontSize: 12, color: "rgba(255,255,255,0.3)" }}>© 2026 Global Tariff Hub. Todos los derechos reservados.</p>
+        <p style={{ fontSize: 14, color: "rgba(255,255,255,0.68)" }}>© 2026 Global Tariff Hub. Todos los derechos reservados.</p>
       </footer>
     </div>
   );

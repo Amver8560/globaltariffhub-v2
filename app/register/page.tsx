@@ -106,7 +106,7 @@ function RegisterInner() {
   const inputStyle: React.CSSProperties = {
     width: "100%", padding: "12px 16px", borderRadius: 10,
     border: "1px solid rgba(59,123,246,0.3)", background: "#13294B",
-    color: "#FFF", fontSize: 14, boxSizing: "border-box",
+    color: "#FFF", fontSize: 16, boxSizing: "border-box",
   };
 
   if (success) {
@@ -115,18 +115,18 @@ function RegisterInner() {
         <div style={{ width: "100%", maxWidth: 420, background: "#13294B", borderRadius: 16, padding: 40, border: "1px solid rgba(47,179,128,0.3)", textAlign: "center" }}>
           <p style={{ fontSize: 48, marginBottom: 16 }}>✅</p>
           <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 10 }}>{tr("¡Cuenta creada!", "Account created!")}</h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.6, marginBottom: 20 }}>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.82)", lineHeight: 1.6, marginBottom: 20 }}>
             {tr("Te enviamos un email de confirmación a", "We sent a confirmation email to")}{" "}<strong style={{ color: "#E3B341" }}>{email}</strong>.<br />
             {tr("Confirmá tu cuenta para acceder a tus 3 consultas gratis.", "Confirm your account to use your 3 free queries.")}
           </p>
-          <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginBottom: 16 }}>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginBottom: 16 }}>
             {tr("Si no llega en unos minutos, revisá la carpeta de spam.", "If it doesn't arrive in a few minutes, check your spam folder.")}
           </p>
-          <button type="button" onClick={handleResend} style={{ fontSize: 12, color: "#9CC0FF", background: "none", border: "1px solid rgba(59,123,246,0.3)", borderRadius: 8, padding: "8px 14px", cursor: "pointer", marginBottom: 8 }}>
+          <button type="button" onClick={handleResend} style={{ fontSize: 14, color: "#9CC0FF", background: "none", border: "1px solid rgba(59,123,246,0.3)", borderRadius: 8, padding: "8px 14px", cursor: "pointer", marginBottom: 8 }}>
             {tr("Reenviar email de confirmación", "Resend confirmation email")}
           </button>
-          {resendMsg && <p style={{ fontSize: 12, color: "rgba(255,255,255,0.55)", marginBottom: 12 }}>{resendMsg}</p>}
-          <Link href={withLang("/login")} style={{ display: "block", padding: "14px", borderRadius: 10, background: "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 15, fontWeight: 700, textDecoration: "none", marginTop: 12 }}>
+          {resendMsg && <p style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", marginBottom: 12 }}>{resendMsg}</p>}
+          <Link href={withLang("/login")} style={{ display: "block", padding: "14px", borderRadius: 10, background: "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 16, fontWeight: 700, textDecoration: "none", marginTop: 12 }}>
             {tr("Ir al login", "Go to sign in")}
           </Link>
         </div>
@@ -140,23 +140,23 @@ function RegisterInner() {
       {/* Logo */}
       <Link href={home} style={{ textDecoration: "none", color: "#FFF", marginBottom: 32, display: "flex", alignItems: "center", gap: 10 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg,#3B7BF6,#13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 12, color: "#E3B341", border: "1px solid #E3B341" }}>GTH</div>
-        <span style={{ fontWeight: 700, fontSize: 16 }}>Global Tariff Hub</span>
+        <span style={{ fontWeight: 700, fontSize: 17 }}>Global Tariff Hub</span>
       </Link>
 
       <div style={{ width: "100%", maxWidth: 400, background: "#13294B", borderRadius: 16, padding: 36, border: "1px solid rgba(59,123,246,0.2)" }}>
         <h1 style={{ fontSize: 22, fontWeight: 800, marginBottom: 6, textAlign: "center" }}>{tr("Crear cuenta gratis", "Create a free account")}</h1>
-        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", textAlign: "center", marginBottom: 8 }}>{tr("3 consultas gratis · Sin tarjeta de crédito", "3 free queries · No credit card")}</p>
+        <p style={{ fontSize: 15, color: "rgba(255,255,255,0.74)", textAlign: "center", marginBottom: 8 }}>{tr("3 consultas gratis · Sin tarjeta de crédito", "3 free queries · No credit card")}</p>
 
         {/* Badges */}
         <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 28, flexWrap: "wrap" }}>
           {[tr("📦 Módulo Viabilidad", "📦 Viability module"), tr("🌐 Español / inglés", "🌐 Spanish / English"), tr("📄 Exportar PDF", "📄 PDF export")].map((b) => (
-            <span key={b} style={{ fontSize: 10, background: "rgba(59,123,246,0.12)", border: "1px solid rgba(59,123,246,0.25)", borderRadius: 20, padding: "3px 10px", color: "rgba(255,255,255,0.6)" }}>{b}</span>
+            <span key={b} style={{ fontSize: 13, background: "rgba(59,123,246,0.12)", border: "1px solid rgba(59,123,246,0.25)", borderRadius: 20, padding: "3px 10px", color: "rgba(255,255,255,0.82)" }}>{b}</span>
           ))}
         </div>
 
         <form onSubmit={handleRegister} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div>
-            <label style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", display: "block", marginBottom: 6 }}>{tr("Nombre completo", "Full name")}</label>
+            <label style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", display: "block", marginBottom: 6 }}>{tr("Nombre completo", "Full name")}</label>
             <input
               type="text"
               value={name}
@@ -168,7 +168,7 @@ function RegisterInner() {
           </div>
 
           <div>
-            <label style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", display: "block", marginBottom: 6 }}>Email</label>
+            <label style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", display: "block", marginBottom: 6 }}>Email</label>
             <input
               type="email"
               value={email}
@@ -180,7 +180,7 @@ function RegisterInner() {
           </div>
 
           <div>
-            <label style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", display: "block", marginBottom: 6 }}>{tr("Contraseña", "Password")} <span style={{ color: "rgba(255,255,255,0.3)" }}>{tr("(mín. 8 caracteres)", "(min. 8 characters)")}</span></label>
+            <label style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", display: "block", marginBottom: 6 }}>{tr("Contraseña", "Password")} <span style={{ color: "rgba(255,255,255,0.68)" }}>{tr("(mín. 8 caracteres)", "(min. 8 characters)")}</span></label>
             <PasswordInput
               uiLang={lang}
               value={password}
@@ -193,7 +193,7 @@ function RegisterInner() {
           </div>
 
           {error && (
-            <div style={{ fontSize: 13, color: "#ef4444", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "10px 14px" }}>
+            <div style={{ fontSize: 15, color: "#ef4444", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "10px 14px" }}>
               <p style={{ margin: 0 }}>{error}</p>
               {(error.includes("Ya existe") || error.includes("already exists")) && (
                 <p style={{ margin: "8px 0 0", display: "flex", gap: 14 }}>
@@ -206,7 +206,7 @@ function RegisterInner() {
 
           {/* Checkboxes legales obligatorios */}
           <div style={{ display: "flex", flexDirection: "column", gap: 12, padding: "16px", background: "rgba(59,123,246,0.06)", border: "1px solid rgba(59,123,246,0.2)", borderRadius: 10 }}>
-            <p style={{ fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 4 }}>{tr("Aceptación obligatoria", "Required")}</p>
+            <p style={{ fontSize: 13, fontWeight: 700, color: "rgba(255,255,255,0.74)", textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 4 }}>{tr("Aceptación obligatoria", "Required")}</p>
 
             {[
               {
@@ -232,7 +232,7 @@ function RegisterInner() {
                   onChange={(e) => setter(e.target.checked)}
                   style={{ marginTop: 2, width: 16, height: 16, accentColor: "#3B7BF6", flexShrink: 0, cursor: "pointer" }}
                 />
-                <span style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", lineHeight: 1.5 }}>{label}</span>
+                <span style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", lineHeight: 1.5 }}>{label}</span>
               </label>
             ))}
           </div>
@@ -245,7 +245,7 @@ function RegisterInner() {
               onChange={(e) => setAcceptMarketing(e.target.checked)}
               style={{ marginTop: 2, width: 16, height: 16, accentColor: "#3B7BF6", flexShrink: 0, cursor: "pointer" }}
             />
-            <span style={{ fontSize: 12, color: "rgba(255,255,255,0.55)", lineHeight: 1.5 }}>
+            <span style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", lineHeight: 1.5 }}>
               {tr(MARKETING_CONSENT_TEXT, MARKETING_CONSENT_TEXT_EN)}
             </span>
           </label>
@@ -253,14 +253,14 @@ function RegisterInner() {
           <button
             type="submit"
             disabled={loading || !allAccepted}
-            style={{ width: "100%", padding: "14px", borderRadius: 10, border: "none", background: (loading || !allAccepted) ? "rgba(59,123,246,0.25)" : "linear-gradient(135deg,#3B7BF6,#2557C7)", color: (loading || !allAccepted) ? "rgba(255,255,255,0.4)" : "#FFF", fontSize: 15, fontWeight: 700, cursor: (loading || !allAccepted) ? "not-allowed" : "pointer", marginTop: 4, transition: "all 0.2s" }}
+            style={{ width: "100%", padding: "14px", borderRadius: 10, border: "none", background: (loading || !allAccepted) ? "rgba(59,123,246,0.25)" : "linear-gradient(135deg,#3B7BF6,#2557C7)", color: (loading || !allAccepted) ? "rgba(255,255,255,0.4)" : "#FFF", fontSize: 16, fontWeight: 700, cursor: (loading || !allAccepted) ? "not-allowed" : "pointer", marginTop: 4, transition: "all 0.2s" }}
           >
             {loading ? tr("Creando cuenta...", "Creating account...") : !allAccepted ? tr("Aceptá los términos para continuar", "Accept the terms to continue") : tr("Crear cuenta gratis →", "Create free account →")}
           </button>
         </form>
 
         <div style={{ marginTop: 20, textAlign: "center" }}>
-          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)" }}>
+          <p style={{ fontSize: 15, color: "rgba(255,255,255,0.74)" }}>
             {tr("¿Ya tenés cuenta?", "Already have an account?")}{" "}
             <Link href={withLang("/login")} style={{ color: "#E3B341", fontWeight: 700, textDecoration: "none" }}>
               {tr("Iniciar sesión", "Sign in")}

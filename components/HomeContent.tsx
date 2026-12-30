@@ -1,6 +1,8 @@
+import type React from "react";
 import Link from "next/link";
 import { PUBLIC_ACCESS_MODE } from "@/lib/accessMode";
 import AccountNav from "@/components/AccountNav";
+import HomeMotion from "@/components/HomeMotion";
 import PageLang from "@/components/PageLang";
 
 // ─────────────────────────────────────────────────────────────
@@ -39,8 +41,8 @@ const T = {
     nav_cta: "Crear cuenta →",
     nav_panel: "Ir a mi panel →",
 
-    hero_eyebrow_open: "ACCESO ANTICIPADO · GRATIS POR TIEMPO LIMITADO",
-    hero_eyebrow_closed: "PRÓXIMO LANZAMIENTO",
+    hero_eyebrow_open: "Acceso anticipado · Gratis por tiempo limitado",
+    hero_eyebrow_closed: "Próximo lanzamiento",
     h1: "Explorá una operación de comercio exterior desde tu producto.",
     hero_sub:
       "Aunque no sepas por dónde empezar, Global Tariff Hub te acompaña a descubrir qué necesitás saber para comprender y evaluar una importación o exportación.",
@@ -245,7 +247,7 @@ const T = {
       ["#como-funciona", "How it works"],
       ["#modulos", "Modules"],
       ["#para-quien", "Who it's for"],
-      ["/biblioteca", "Library (in Spanish)"],
+      ["/biblioteca", "Library"],
       ["#fuentes", "Sources"],
       ["#mision", "Our mission"],
     ] as [string, string][],
@@ -253,8 +255,8 @@ const T = {
     nav_cta: "Create account →",
     nav_panel: "Go to my dashboard →",
 
-    hero_eyebrow_open: "EARLY ACCESS · FREE FOR A LIMITED TIME",
-    hero_eyebrow_closed: "UPCOMING LAUNCH",
+    hero_eyebrow_open: "Early access · Free for a limited time",
+    hero_eyebrow_closed: "Upcoming launch",
     h1: "Explore an international trade operation, starting from your product.",
     hero_sub:
       "Even if you don't know where to start, Global Tariff Hub helps you discover what you need to know to understand and evaluate an import or export.",
@@ -479,6 +481,14 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
           ))}
         </nav>
 
+        <details className="gth-menu">
+          <summary>{lang === "es" ? "Menú" : "Menu"}</summary>
+          <nav aria-label={lang === "es" ? "Menú" : "Menu"}>
+            {t.nav.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+            <Link href={loc("/login")} className="gth-menu-login">{t.nav_login}</Link>
+          </nav>
+        </details>
+
         <div className="gth-nav-actions">
           <div className="gth-lang">
             <Link href="/" aria-current={lang === "es" ? "page" : undefined} className={lang === "es" ? "on" : ""}>ES</Link>
@@ -491,208 +501,181 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
       <main>
         {/* ── Hero ────────────────────────────── */}
         <section className="gth-hero">
+          <div className="gth-hero-bg" aria-hidden="true">
+            <img src="/hero-globe.png" alt="" width={1100} height={628} loading="eager" />
+            <svg viewBox="0 0 1100 628" className="gth-routes">
+              <path className="gth-route" d="M455 250 Q650 40 905 175" />
+              <path className="gth-route gold" d="M590 160 Q800 20 1025 262" />
+              <path className="gth-route" d="M520 270 Q720 330 865 232" />
+              <circle r="5"><animateMotion dur="7s" repeatCount="indefinite" path="M455 250 Q650 40 905 175" /></circle>
+              <circle r="5" className="gold"><animateMotion dur="9s" repeatCount="indefinite" path="M590 160 Q800 20 1025 262" /></circle>
+              <circle r="4"><animateMotion dur="6s" repeatCount="indefinite" path="M520 270 Q720 330 865 232" /></circle>
+            </svg>
+          </div>
           <div className="gth-hero-text">
-            <p className="gth-eyebrow">{open ? t.hero_eyebrow_open : t.hero_eyebrow_closed}</p>
+            <p className="gth-hero-tag">{open ? t.hero_eyebrow_open : t.hero_eyebrow_closed}</p>
             <h1 className="gth-h1">{t.h1}</h1>
             <p className="gth-hero-sub">{open ? t.hero_sub : t.hero_support_closed}</p>
-            {open && <p className="gth-hero-support">{t.hero_support}</p>}
-            <p className="gth-signature">{t.signature}</p>
-
             <div className="gth-hero-ctas">
-              <Link href={loc("/register")} className="gth-btn gth-btn-primary">{open ? t.cta_primary_open : t.cta_primary_closed}</Link>
-              <a href="#como-funciona" className="gth-btn gth-btn-ghost">{t.cta_secondary}</a>
+              <Link href={loc("/register")} className="gth-btn gth-btn-gold gth-btn-lg">{open ? t.cta_primary_open : t.cta_primary_closed}</Link>
+              <a href="#como-funciona" className="gth-btn gth-btn-ghost gth-btn-lg">{t.cta_secondary}</a>
             </div>
             <p className="gth-microcopy">{open ? t.cta_microcopy_open : t.cta_microcopy_closed}</p>
           </div>
-
-          <div className="gth-hero-img">
-            <img
-              src="/hero-globe.png"
-              alt={lang === "es"
-                ? "Plataforma Global Tariff Hub para analizar operaciones de comercio exterior"
-                : "Global Tariff Hub platform for analyzing foreign trade operations"}
-              width={560}
-              height={560}
-              loading="eager"
-            />
-          </div>
         </section>
 
-        {/* ── Cuatro pasos ────────────────────── */}
-        <section className="gth-steps" aria-label={lang === "es" ? "Cómo empezar" : "How to start"}>
-          {t.steps.map((s, i) => (
-            <div key={i} className="gth-step">
-              <span className="gth-step-num">{String(i + 1).padStart(2, "0")}</span>
-              <p>{s}</p>
-            </div>
-          ))}
+        {/* ── Cuatro pasos: el recorrido ──────── */}
+        <section className="gth-steps" data-r aria-label={lang === "es" ? "Cómo empezar" : "How to start"}>
+          <div className="gth-track" aria-hidden="true">
+            <span className="gth-track-fill" />
+            <svg className="gth-ship" viewBox="0 0 64 40"><path d="M6 26h52l-7 11H14z" fill="#fff" /><path d="M14 14h11v11H14z" fill="#E3B341" /><path d="M27 14h11v11H27zM20 3h11v10H20z" fill="#3B7BF6" /><path d="M42 9h8v16h-8z" fill="#fff" /></svg>
+          </div>
+          <ol>
+            {t.steps.map((s, i) => (
+              <li key={i} style={{ "--i": i } as React.CSSProperties}><p>{s}</p></li>
+            ))}
+          </ol>
+          <HomeMotion
+            pause={lang === "es" ? "Pausar movimiento" : "Pause motion"}
+            play={lang === "es" ? "Activar movimiento" : "Play motion"}
+          />
         </section>
 
         {/* ── Why ─────────────────────────────── */}
-        <section className="gth-section gth-why">
-          <div className="gth-narrow">
-            <h2>{t.why_h2}</h2>
-            <p>{t.why_p1}</p>
-            <p>{t.why_p2}</p>
-            <p className="gth-why-key">{t.why_p3}</p>
+        <section className="gth-section gth-white">
+          <div className="gth-wide gth-split">
+            <h2 className="gth-big" data-r>{t.why_h2}</h2>
+            <div data-r>
+              {open && <p>{t.hero_support}</p>}
+              <p>{t.why_p2}</p>
+              <p className="gth-why-key">{t.why_p3}</p>
+            </div>
           </div>
         </section>
 
         {/* ── Cómo funciona / 7 preguntas ─────── */}
-        <section id="como-funciona" className="gth-section gth-alt">
-          <div className="gth-wide">
-            <p className="gth-eyebrow">{t.how_eyebrow}</p>
-            <h2>{t.how_h2}</h2>
-            <p className="gth-lead">{t.how_intro}</p>
-
-            <div className="gth-qgrid">
+        <section id="como-funciona" className="gth-section gth-sky">
+          <div className="gth-wide gth-split gth-split-q">
+            <div className="gth-sticky" data-r>
+              <h2>{t.how_h2}</h2>
+              <p>{t.how_intro}</p>
+              <p className="gth-note">{t.how_disclaimer}</p>
+            </div>
+            <div className="gth-qs" data-r>
               {t.questions.map(([q, a], i) => (
-                <article key={i} className="gth-qcard">
-                  <h3>{q}</h3>
+                <details key={i} name="gth-preguntas" open={i === 0}>
+                  <summary><h3>{q}</h3></summary>
                   <p>{a}</p>
-                </article>
+                </details>
               ))}
             </div>
-
-            <p className="gth-note">{t.how_disclaimer}</p>
           </div>
         </section>
 
         {/* ── Empezá por un producto ──────────── */}
-        <section className="gth-section">
-          <div className="gth-narrow gth-product">
-            <h2>{t.product_h2}</h2>
+        <section className="gth-section gth-blue">
+          <div className="gth-wide" data-r>
+            <h2 className="gth-big">{t.product_h2}</h2>
             <p>{t.product_p}</p>
           </div>
         </section>
 
         {/* ── Módulos ─────────────────────────── */}
-        <section id="modulos" className="gth-section gth-alt">
+        <section id="modulos" className="gth-section gth-white">
           <div className="gth-wide">
-            <p className="gth-eyebrow">{t.mod_eyebrow}</p>
             <h2>{t.mod_h2}</h2>
             <p className="gth-lead">{t.mod_sub}</p>
 
             <div className="gth-modgrid">
-              {t.modules.map((m) => (
-                <Link key={m.href} href={loc(m.href)} className="gth-modcard" style={{ borderColor: m.color + "55" }}>
-                  <p className="gth-mod-q" style={{ color: m.color }}>{m.question}</p>
-                  <h3>{m.name}</h3>
-                  <p className="gth-mod-copy">{m.copy}</p>
-                  <div className="gth-tags">
-                    {m.tags.map((tag) => (
-                      <span key={tag} style={{ color: m.color, borderColor: m.color + "55" }}>{tag}</span>
-                    ))}
+              {t.modules.map((m, i) => (
+                <Link key={m.href} href={loc(m.href)} className={`gth-modcard gth-mod-${i + 1}`} data-r>
+                  <ModuleArt n={i} />
+                  <div>
+                    <h3>{m.question}</h3>
+                    <p className="gth-mod-name">{m.name}</p>
+                    <p className="gth-mod-copy">{m.copy}</p>
+                    <span className="gth-mod-open">{t.mod_open}</span>
                   </div>
-                  <span className="gth-mod-open" style={{ color: m.color }}>{t.mod_open}</span>
                 </Link>
               ))}
             </div>
 
             <div className="gth-center">
-              <Link href={loc("/modulos")} className="gth-btn gth-btn-ghost gth-btn-gold-outline">{t.mod_cta}</Link>
+              <Link href={loc("/modulos")} className="gth-btn gth-btn-blue gth-btn-lg">{t.mod_cta}</Link>
             </div>
           </div>
         </section>
 
         {/* ── Para quién ──────────────────────── */}
-        <section id="para-quien" className="gth-section">
+        <section id="para-quien" className="gth-section gth-dark">
           <div className="gth-wide">
-            <p className="gth-eyebrow">{t.aud_eyebrow}</p>
-            <h2>{t.aud_h2}</h2>
-
-            <div className="gth-aud-primary">
+            <h2 className="gth-big" data-r>{t.aud_h2}</h2>
+            <div className="gth-aud-primary" data-r>
               {t.aud_primary.map(([label, desc]) => (
-                <div key={label} className="gth-aud-card gth-aud-card--primary">
-                  <h3>{label}</h3>
-                  <p>{desc}</p>
-                </div>
+                <div key={label}><h3>{label}</h3><p>{desc}</p></div>
               ))}
             </div>
-
-            <p className="gth-aud-sub">{t.aud_secondary_title}</p>
-            <div className="gth-aud-secondary">
-              {t.aud_secondary.map(([label, desc]) => (
-                <div key={label} className="gth-aud-card">
-                  <h3>{label}</h3>
-                  <p>{desc}</p>
-                </div>
-              ))}
+            <div className="gth-aud-secondary" data-r>
+              <h3>{t.aud_secondary_title}</h3>
+              <dl>
+                {t.aud_secondary.map(([label, desc]) => (
+                  <div key={label}><dt>{label}</dt><dd>{desc}</dd></div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
 
         {/* ── Datos, fuentes y metodología ────── */}
-        <section id="fuentes" className="gth-section gth-alt">
+        <section id="fuentes" className="gth-section gth-sky">
           <div className="gth-wide">
-            <p className="gth-eyebrow">{t.src_eyebrow}</p>
-            <h2>{t.src_h2}</h2>
-            <p className="gth-lead">{t.src_p1}</p>
-            <p className="gth-lead">{t.src_p2}</p>
-
-            <p className="gth-src-title">{t.src_list_title}</p>
-            <div className="gth-srcgrid">
-              {t.sources.map(([name, desc]) => (
-                <div key={name} className="gth-srccard">
-                  <span className="gth-badge gth-badge-src">{lang === "es" ? "FUENTE IDENTIFICADA" : "IDENTIFIED SOURCE"}</span>
-                  <h3>{name}</h3>
-                  <p>{desc}</p>
-                </div>
-              ))}
-              <div className="gth-srccard gth-srccard--ai">
-                <span className="gth-badge gth-badge-ai">{lang === "es" ? "ANÁLISIS ASISTIDO POR IA" : "AI-ASSISTED ANALYSIS"}</span>
-                <h3>{t.src_ai_title}</h3>
-                <p>{t.src_ai_p}</p>
-              </div>
+            <div className="gth-split" data-r>
+              <h2>{t.src_h2}</h2>
+              <div><p>{t.src_p1}</p><p>{t.src_p2}</p></div>
             </div>
-
+            <dl className="gth-sources" data-r>
+              {t.sources.map(([name, desc]) => (
+                <div key={name}><dt>{name}</dt><dd>{desc}</dd></div>
+              ))}
+              <div className="ai"><dt>{t.src_ai_title}</dt><dd>{t.src_ai_p}</dd></div>
+            </dl>
             <p className="gth-note">{t.src_disclaimer}</p>
           </div>
         </section>
 
-        {/* ── Misión ──────────────────────────── */}
-        <section id="mision" className="gth-section">
-          <div className="gth-narrow">
-            <p className="gth-eyebrow">{t.mission_eyebrow}</p>
-            <h2>{t.mission_h2}</h2>
-            <p className="gth-mission-lead">{t.mission_lead}</p>
-            <p>{t.mission_p1}</p>
-            <p>{t.mission_p2}</p>
-          </div>
-        </section>
-
-        {/* ── Visión ──────────────────────────── */}
-        <section className="gth-section gth-alt">
-          <div className="gth-narrow">
-            <h2>{t.vision_h2}</h2>
-            <p>{t.vision_p}</p>
+        {/* ── Misión y visión ─────────────────── */}
+        <section id="mision" className="gth-section gth-dark">
+          <div className="gth-wide gth-split">
+            <div data-r>
+              <h2>{t.mission_h2}</h2>
+              <p className="gth-mission-lead">{t.mission_lead}</p>
+              <p>{t.mission_p1}</p>
+              <p>{t.mission_p2}</p>
+            </div>
+            <div data-r>
+              <h2>{t.vision_h2}</h2>
+              <p>{t.vision_p}</p>
+              <p className="gth-closing">{t.closing_a} <strong>{t.closing_b}</strong></p>
+            </div>
           </div>
         </section>
 
         {/* ── Biblioteca ──────────────────────── */}
-        <section className="gth-section">
-          <div className="gth-narrow gth-lib">
-            <p className="gth-eyebrow">{t.lib_eyebrow}</p>
-            <h2>{t.lib_h2}</h2>
-            <p>{t.lib_p}</p>
-            <Link href="/biblioteca" className="gth-btn gth-btn-ghost">{t.lib_cta}</Link>
+        <section className="gth-section gth-white gth-lib">
+          <div className="gth-wide gth-lib-row" data-r>
+            <div><h2>{t.lib_h2}</h2><p>{t.lib_p}</p></div>
+            <Link href="/biblioteca" className="gth-btn gth-btn-blue gth-btn-lg">{t.lib_cta}</Link>
           </div>
         </section>
 
         {/* ── CTA acceso anticipado ───────────── */}
-        <section className="gth-section gth-alt">
-          <div className="gth-narrow gth-final">
-            <p className="gth-eyebrow">{open ? t.final_eyebrow_open : t.final_eyebrow_closed}</p>
-            <h2>{t.final_h2}</h2>
+        <section className="gth-section gth-blue gth-final">
+          <div className="gth-wide" data-r>
+            <h2 className="gth-big">{t.final_h2}</h2>
             <p>{open ? t.final_p_open : t.final_p_closed}</p>
-            <Link href={loc("/register")} className="gth-btn gth-btn-gold">{open ? t.final_btn_open : t.final_btn_closed}</Link>
+            <Link href={loc("/register")} className="gth-btn gth-btn-gold gth-btn-lg">{open ? t.final_btn_open : t.final_btn_closed}</Link>
             <p className="gth-microcopy">{open ? t.final_micro_open : t.final_micro_closed}</p>
           </div>
-        </section>
-
-        {/* ── Cierre ──────────────────────────── */}
-        <section className="gth-section gth-closing">
-          <p>{t.closing_a}<br /><strong>{t.closing_b}</strong></p>
         </section>
       </main>
 
@@ -719,150 +702,232 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
   );
 }
 
+/** Dibujo animado de cada módulo: escanear, comparar, sumar, proyectar. */
+function ModuleArt({ n }: { n: number }) {
+  return (
+    <svg className="gth-art" viewBox="0 0 160 120" aria-hidden="true">
+      {n === 0 && (<>
+        {[18, 28, 34, 46, 54, 66, 72, 84, 96, 102, 114, 124, 132].map((x, i) => (
+          <rect key={x} x={x} y="24" width={i % 3 === 0 ? 7 : 4} height="72" fill="currentColor" opacity=".85" />
+        ))}
+        <rect className="a-scan" x="8" y="22" width="144" height="5" rx="2.5" fill="#E3B341" />
+      </>)}
+      {n === 1 && (<>
+        <rect x="34" y="20" width="36" height="80" rx="6" fill="currentColor" opacity=".3" />
+        <rect className="a-shrink" x="90" y="20" width="36" height="80" rx="6" fill="currentColor" />
+        <path d="M20 100h120" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+      </>)}
+      {n === 2 && (<>
+        {[1, 0.75, 0.5, 0.3].map((o, i) => (
+          <rect key={o} className="a-stack" style={{ "--i": i } as React.CSSProperties} x="40" y={80 - i * 21} width="80" height="18" rx="4" fill="currentColor" opacity={o} />
+        ))}
+        <path d="M24 102h112" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+      </>)}
+      {n === 3 && (<>
+        <path d="M22 20v80h118" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".35" />
+        <path className="a-line" pathLength="1" d="M30 88 L58 70 L84 76 L110 46 L134 28" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        <circle className="a-dot" cx="134" cy="28" r="8" fill="#E3B341" />
+      </>)}
+    </svg>
+  );
+}
+
 const CSS = `
-.gth-home{background:${C.bg};color:${C.white};font-family:var(--font-inter),'Helvetica Neue',Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.gth-home{background:#0B1B33;color:#fff;font-family:var(--font-inter),'Helvetica Neue',Arial,sans-serif;font-size:18px;line-height:1.65;min-height:100vh;overflow-x:clip}
 :where(.gth-home) a{color:inherit;text-decoration:none}
-:where(.gth-home) h1,:where(.gth-home) h2,:where(.gth-home) h3{margin:0;letter-spacing:-0.5px}
-:where(.gth-home) p{margin:0}
+:where(.gth-home) :is(h1,h2,h3,p,dl,dd,ol){margin:0;padding:0}
+:where(.gth-home) a:focus-visible,:where(.gth-home) summary:focus-visible,.gth-pause:focus-visible{outline:3px solid #E3B341;outline-offset:3px;border-radius:6px}
+.gth-home section[id]{scroll-margin-top:76px}
 
-.gth-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 48px;border-bottom:1px solid ${C.border};background:rgba(11,27,51,0.97);position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);flex-wrap:wrap}
-.gth-logo{display:flex;align-items:center;gap:10px}
-.gth-logo-mark{width:36px;height:36px;flex-shrink:0;border-radius:9px;background:linear-gradient(135deg,${C.blue},#13294B);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:${C.gold};border:1.5px solid ${C.gold}}
-.gth-logo-name{display:block;font-weight:800;font-size:15px;line-height:1.1}
-.gth-logo-tag{display:block;font-size:10px;color:${C.gold}bb;font-weight:500}
-.gth-nav-links{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:500}
-.gth-nav-links a:hover{color:${C.gold}}
-.gth-nav-actions{display:flex;align-items:center;gap:10px}
-.gth-lang{display:flex;background:rgba(255,255,255,0.06);border-radius:20px;padding:3px;border:1px solid ${C.border}}
-.gth-lang a{padding:3px 10px;border-radius:16px;font-size:11px;font-weight:700;color:${C.textMuted}}
-.gth-lang a.on{background:${C.blue};color:${C.white}}
-.gth-link-muted{font-size:13px;color:${C.textSec}}
-.gth-link-muted:hover{color:${C.white}}
-.gth-btn{display:inline-block;border-radius:8px;font-weight:700;cursor:pointer;transition:opacity .15s}
-.gth-btn:hover{opacity:.9}
-.gth-btn-gold{font-size:12px;color:${C.bg};background:linear-gradient(135deg,${C.gold},#F0CC6E);padding:8px 18px}
-.gth-btn-primary{padding:15px 28px;font-size:14px;background:linear-gradient(135deg,${C.blue},#13294B);color:${C.white};border:none}
-.gth-btn-ghost{padding:15px 26px;font-size:14px;background:transparent;color:${C.blueBright};border:1.5px solid rgba(59,123,246,0.4)}
-.gth-btn-gold-outline{color:${C.gold};border-color:${C.borderGold}}
+.gth-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 48px;background:rgba(11,27,51,.94);position:sticky;top:0;z-index:100;backdrop-filter:blur(14px)}
+.gth-logo{display:flex;align-items:center;gap:12px}
+.gth-logo-mark{width:42px;height:42px;flex-shrink:0;border-radius:11px;background:linear-gradient(135deg,#3B7BF6,#13294B);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#E3B341;border:1.5px solid #E3B341}
+.gth-logo-name{display:block;font-weight:800;font-size:18px;line-height:1.15;white-space:nowrap}
+.gth-logo-tag{display:block;font-size:14px;color:#E3B341}
+.gth-nav-links{display:flex;gap:26px;font-size:16px;font-weight:500;white-space:nowrap}
+.gth-nav-links a{padding:4px 0;background:linear-gradient(#E3B341,#E3B341) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.gth-nav-links a:hover{background-size:100% 2px}
+.gth-menu{display:none;position:relative}
+.gth-menu summary{cursor:pointer;font-weight:700;font-size:16px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.1);list-style:none}
+.gth-menu summary::-webkit-details-marker{display:none}
+.gth-menu nav{position:absolute;right:0;top:calc(100% + 10px);width:230px;background:#fff;color:#0F172A;border-radius:14px;padding:10px;box-shadow:0 22px 44px -12px rgba(0,0,0,.5);display:grid}
+.gth-menu nav a{padding:10px 12px;border-radius:8px;font-size:17px;font-weight:600}
+.gth-menu nav a:hover{background:#EEF5FF}
+.gth-menu-login{display:none}
+.gth-nav-actions{display:flex;align-items:center;gap:16px}
+.gth-lang{display:flex;border-radius:20px;padding:3px;background:rgba(255,255,255,.1)}
+.gth-lang a{padding:4px 12px;border-radius:16px;font-size:15px;font-weight:700;color:#C6D2E6}
+.gth-lang a.on{background:#2557C7;color:#fff}
+.gth-link-muted{font-size:16px;white-space:nowrap}
+.gth-btn{display:inline-block;border-radius:10px;font-weight:700;font-size:16px;padding:10px 18px;white-space:nowrap;transition:transform .2s,background-color .2s}
+.gth-btn:hover{transform:translateY(-2px)}
+.gth-btn:active{transform:none}
+.gth-btn-lg{font-size:18px;padding:16px 28px}
+.gth-btn-gold{background:#E3B341;color:#0B1B33}
+.gth-btn-gold:hover{background:#F0CC6E}
+.gth-btn-blue{background:#2557C7;color:#fff}
+.gth-btn-ghost{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
 
-.gth-eyebrow{font-size:11px;font-weight:800;color:${C.gold};letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.gth-hero{position:relative;overflow:hidden;min-height:min(680px,82vh);display:flex;align-items:center;background:#060E24}
+.gth-hero-bg{position:absolute;right:0;top:0;height:100%;aspect-ratio:1100/628;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 42%);mask-image:linear-gradient(90deg,transparent 4%,#000 42%)}
+.gth-hero-bg img,.gth-routes{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gth-route{fill:none;stroke:#7FB0FF;stroke-width:2;stroke-dasharray:5 9;opacity:.75}
+.gth-route.gold{stroke:#E3B341}
+.gth-routes circle{fill:#fff;filter:drop-shadow(0 0 8px #7FB0FF)}
+.gth-routes circle.gold{filter:drop-shadow(0 0 8px #E3B341)}
+.gth-hero-text{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:64px 48px}
+.gth-hero-text>*{max-width:620px}
+.gth-hero-tag{color:#E3B341;font-weight:700;font-size:16px;margin-bottom:18px}
+.gth-h1{font-size:clamp(36px,4.6vw,60px);font-weight:800;line-height:1.06;letter-spacing:-.025em;text-wrap:balance;margin-bottom:22px}
+.gth-hero-text .gth-hero-sub{font-size:20px;line-height:1.6;color:#E2E9F5;margin-bottom:32px;max-width:540px}
+.gth-hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.gth-microcopy{font-size:16px;color:#C6D2E6;margin-top:18px}
 
-.gth-hero{max-width:1200px;margin:0 auto;padding:64px 48px 52px;display:grid;grid-template-columns:62fr 38fr;gap:52px;align-items:center}
-.gth-h1{font-size:clamp(30px,4vw,52px);font-weight:800;line-height:1.08;margin-bottom:18px}
-.gth-hero-sub{font-size:18px;color:${C.white};font-weight:600;line-height:1.55;margin-bottom:14px}
-.gth-hero-support{font-size:14px;color:${C.textSec};line-height:1.7;margin-bottom:16px}
-.gth-signature{font-size:12px;color:${C.gold}99;font-weight:600;font-style:italic;letter-spacing:.5px;margin-bottom:28px}
-.gth-hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
-.gth-microcopy{font-size:12px;color:${C.textMuted};margin-top:14px}
-.gth-hero-img{display:flex;align-items:center;justify-content:center}
-.gth-hero-img img{width:100%;max-width:520px;height:auto;mix-blend-mode:screen;filter:drop-shadow(0 0 24px rgba(59,123,246,0.4)) brightness(1.05)}
+.gth-steps{position:relative;background:#0B1B33;padding:64px 48px 48px}
+.gth-steps ol{list-style:none;max-width:1144px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.gth-steps li{position:relative;padding-top:34px;font-size:19px;font-weight:600;line-height:1.4}
+.gth-steps li::before{content:"";position:absolute;top:-9px;left:0;width:20px;height:20px;border-radius:50%;background:#E3B341;box-shadow:0 0 0 6px #0B1B33}
+.gth-track{position:absolute;left:max(48px,calc(50% - 572px));right:max(48px,calc(50% - 572px));top:63px;height:3px;background:rgba(255,255,255,.18);border-radius:2px}
+.gth-track-fill{display:block;height:100%;background:#E3B341;transform-origin:left}
+.gth-ship{position:absolute;width:58px;bottom:4px;left:calc(100% - 58px)}
+.gth-pause{display:block;margin:34px auto 0;background:none;border:0;color:#C6D2E6;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 10px}
 
-.gth-steps{max-width:1200px;margin:0 auto;padding:0 48px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.gth-step{background:${C.bgCard};border:1px solid ${C.border};border-radius:12px;padding:18px 16px}
-.gth-step-num{font-size:10px;font-weight:800;color:${C.gold};letter-spacing:1.5px}
-.gth-step p{font-size:12px;color:${C.textSec};font-weight:600;line-height:1.4;margin-top:6px}
+.gth-section{padding:clamp(64px,8vw,112px) 48px}
+.gth-wide{max-width:1144px;margin:0 auto}
+.gth-section h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin-bottom:22px}
+.gth-section h2.gth-big{font-size:clamp(34px,4.6vw,58px);line-height:1.06}
+.gth-section p{margin-bottom:18px;max-width:66ch}
+.gth-white{background:#fff;color:#0F172A}
+.gth-sky{background:#EEF5FF;color:#0F172A}
+.gth-blue{background:#2557C7;color:#fff}
+.gth-dark{background:#0B1B33;color:#E2E9F5}
+.gth-dark h2,.gth-dark h3{color:#fff}
+.gth-section .gth-note{font-size:16px;color:#475569}
+.gth-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
+.gth-split-q{grid-template-columns:5fr 7fr}
+.gth-why-key{font-weight:700;font-size:20px}
+.gth-sticky{position:sticky;top:110px}
 
-.gth-section{padding:72px 48px;border-bottom:1px solid ${C.border}}
-.gth-alt{background:linear-gradient(135deg,rgba(59,123,246,0.06),rgba(11,27,51,0.9))}
-.gth-narrow{max-width:820px;margin:0 auto}
-.gth-wide{max-width:1160px;margin:0 auto}
-.gth-section h2{font-size:clamp(22px,3vw,32px);font-weight:800;margin-bottom:18px}
-:where(.gth-section) p{font-size:16px;color:${C.textSec};line-height:1.8;margin-bottom:14px}
-.gth-lead{max-width:720px}
-.gth-why h2{font-size:clamp(22px,3vw,30px)}
-.gth-why-key{color:${C.white};font-weight:600;border-left:3px solid ${C.borderGold};padding-left:16px;margin-top:8px}
+.gth-qs details{border-bottom:1px solid #B9CCE8}
+.gth-qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0}
+.gth-qs summary::-webkit-details-marker{display:none}
+.gth-qs summary h3{font-size:22px;font-weight:700;line-height:1.3}
+.gth-qs summary::after{content:"";flex:none;width:12px;height:12px;margin-right:6px;border-right:3px solid #2557C7;border-bottom:3px solid #2557C7;transform:rotate(45deg);transition:transform .25s}
+.gth-qs details[open] summary::after{transform:rotate(225deg)}
+.gth-qs summary:hover h3{color:#2557C7}
+.gth-qs details p{padding-bottom:8px}
 
-.gth-qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:32px 0 20px}
-.gth-qcard{background:${C.bgCard};border:1px solid ${C.border};border-radius:12px;padding:22px}
-.gth-qcard h3{font-size:15px;font-weight:700;color:${C.white};margin-bottom:10px;line-height:1.35}
-.gth-qcard p{font-size:13px;line-height:1.7;margin:0}
-.gth-note{font-size:12px;color:${C.textMuted};line-height:1.7;font-style:italic;max-width:820px;margin-top:8px}
+.gth-modgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:40px 0}
+.gth-modcard{display:grid;grid-template-columns:132px 1fr;gap:26px;padding:34px 30px;border-radius:22px;background:var(--bg);color:#0F172A;transition:transform .3s,box-shadow .3s}
+.gth-modcard:hover{transform:translateY(-6px);box-shadow:0 22px 44px -18px rgba(15,23,42,.35)}
+.gth-mod-1{--c:#2557C7;--bg:#E4EEFF}.gth-mod-2{--c:#8A5A00;--bg:#FFF1CC}.gth-mod-3{--c:#17694A;--bg:#DDF5EA}.gth-mod-4{--c:#6236C4;--bg:#EDE6FF}
+.gth-art{width:100%;color:var(--c);align-self:start}
+.gth-modcard h3{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin-bottom:8px}
+.gth-section .gth-mod-name{font-weight:700;font-size:17px;color:var(--c);margin-bottom:10px}
+.gth-section .gth-mod-copy{font-size:17px;line-height:1.55;margin-bottom:14px}
+.gth-mod-open{font-weight:700;color:var(--c)}
+.gth-center{text-align:center}
 
-.gth-product h2{font-size:clamp(20px,2.6vw,28px)}
-.gth-product p{color:${C.white}}
+.gth-aud-primary{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);margin:44px 0 56px}
+.gth-aud-primary h3{font-size:34px;font-weight:800;color:#E3B341;margin-bottom:8px}
+.gth-aud-primary p{font-size:21px;line-height:1.5}
+.gth-aud-secondary h3{font-size:22px;font-weight:700;margin-bottom:12px}
+.gth-aud-secondary dl{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,6vw,88px)}
+.gth-aud-secondary dl div{padding:18px 0;border-top:1px solid rgba(255,255,255,.2)}
+.gth-aud-secondary dt{font-weight:700;font-size:19px;color:#fff}
 
-.gth-modgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:32px 0 24px}
-.gth-modcard{background:${C.bgCard};border:1px solid ${C.border};border-radius:16px;padding:26px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .15s}
-.gth-modcard:hover{transform:translateY(-3px)}
-.gth-mod-q{font-size:13px;font-weight:700}
-.gth-modcard h3{font-size:15px;font-weight:700;color:${C.white};line-height:1.35}
-.gth-mod-copy{font-size:13px;color:${C.textSec};line-height:1.7;margin:0}
-.gth-tags{display:flex;flex-wrap:wrap;gap:6px}
-.gth-tags span{font-size:10px;border:1px solid;border-radius:20px;padding:3px 10px;font-weight:600}
-.gth-mod-open{font-size:12px;font-weight:700;margin-top:auto;padding-top:6px}
-.gth-center{text-align:center;margin-top:20px}
-
-.gth-aud-primary{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0 16px}
-.gth-aud-secondary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
-.gth-aud-card{background:${C.bgCard};border:1px solid ${C.border};border-radius:14px;padding:20px 22px}
-.gth-aud-card h3{font-size:14px;font-weight:700;color:${C.white};margin-bottom:6px}
-.gth-aud-card p{font-size:13px;line-height:1.6;margin:0}
-.gth-aud-card--primary{border-color:${C.borderGold};background:linear-gradient(135deg,rgba(227,179,65,0.08),${C.bgCard})}
-.gth-aud-card--primary h3{font-size:17px;color:${C.gold}}
-.gth-aud-card--primary p{font-size:14px;color:${C.textSec}}
-.gth-aud-sub{font-size:12px;font-weight:700;color:${C.textMuted};text-transform:uppercase;letter-spacing:1px;margin:24px 0 4px}
-
-.gth-src-title{font-size:12px;font-weight:700;color:${C.textMuted};text-transform:uppercase;letter-spacing:1px;margin:28px 0 4px}
-.gth-srcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px}
-.gth-srccard{background:${C.bgCard};border:1px solid ${C.border};border-radius:12px;padding:18px 20px}
-.gth-srccard h3{font-size:13px;font-weight:700;color:${C.white};margin:8px 0 6px}
-.gth-srccard p{font-size:12px;line-height:1.6;margin:0}
-.gth-srccard--ai{border-color:rgba(167,139,250,0.35)}
-.gth-badge{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.8px;padding:3px 8px;border-radius:6px}
-.gth-badge-src{background:rgba(47,179,128,0.14);color:#5FD3A3;border:1px solid rgba(47,179,128,0.3)}
-.gth-badge-ai{background:rgba(167,139,250,0.14);color:#c4b5fd;border:1px solid rgba(167,139,250,0.3)}
-
-.gth-mission-lead{font-size:19px;font-weight:700;color:${C.gold};line-height:1.45;margin-bottom:18px}
-
-.gth-lib{text-align:center}
-.gth-lib h2{margin-bottom:12px}
-.gth-lib .gth-btn{margin-top:12px}
-
-.gth-final{text-align:center}
-.gth-final h2{margin-bottom:12px}
+.gth-sources{margin:36px 0 28px}
+.gth-sources div{display:grid;grid-template-columns:5fr 7fr;gap:clamp(16px,6vw,88px);padding:20px 0;border-top:1px solid #B9CCE8}
+.gth-sources dt{font-weight:800;font-size:21px;line-height:1.3}
+.gth-sources .ai dt{color:#6236C4}
+.gth-section .gth-mission-lead{font-size:24px;font-weight:700;color:#E3B341;line-height:1.35}
+.gth-section .gth-closing{font-size:24px;line-height:1.4;margin-top:40px}
+.gth-closing strong{color:#fff}
+.gth-lib-row{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.gth-lib-row p{margin:0}.gth-lib h2{margin-bottom:10px}
+.gth-blue p{font-size:21px}
+.gth-blue .gth-microcopy{font-size:17px;color:#fff;margin:18px 0 0}
 .gth-final .gth-btn{margin-top:10px}
 
-.gth-closing{text-align:center;border-bottom:none}
-.gth-closing p{font-size:clamp(18px,2.5vw,26px);font-weight:700;color:${C.textSec};line-height:1.6;max-width:720px;margin:0 auto}
-.gth-closing strong{color:${C.white}}
+.gth-footer{padding:48px;background:#060E24}
+.gth-footer>*{max-width:1144px;margin-inline:auto!important}
+.gth-footer-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.gth-footer-links{display:flex;gap:26px;flex-wrap:wrap;font-size:16px}
+.gth-footer-links a:hover{text-decoration:underline}
+.gth-footer-copy,.gth-footer-disclaimer{font-size:15px;color:#C6D2E6}
+.gth-footer-copy{padding:28px 0 8px!important}
 
-.gth-footer{padding:32px 48px 40px;border-top:1px solid rgba(255,255,255,0.08)}
-.gth-footer-top{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
-.gth-footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;color:${C.textMuted}}
-.gth-footer-links a:hover{color:${C.white}}
-.gth-footer-copy{max-width:1160px;margin:20px auto 6px;font-size:11px;color:rgba(255,255,255,0.4)}
-.gth-footer-disclaimer{max-width:1160px;margin:0 auto;font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6}
+/* ── Movimiento: sólo si HomeMotion lo activa ── */
+.gth-routes{display:none}
+.gth-motion .gth-routes{display:block}
+.gth-motion .gth-hero-bg{animation:gDrift 16s ease-in-out infinite alternate}
+.gth-motion .gth-route{animation:gDash 1.6s linear infinite}
+.gth-motion [data-r]:not(.gth-steps){opacity:0;transform:translateY(34px)}
+.gth-motion [data-r].in:not(.gth-steps){opacity:1;transform:none;transition:opacity .7s ease-out,transform .7s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.gth-motion .gth-modcard.in:hover{transform:translateY(-6px);transition-duration:.3s}
+.gth-motion .gth-mod-2.in,.gth-motion .gth-mod-4.in{transition-delay:.12s}
+.gth-motion .gth-steps:not(.in) li,.gth-motion .gth-steps:not(.in) .gth-track-fill,.gth-motion .gth-steps:not(.in) .gth-ship{opacity:0}
+.gth-motion .gth-steps.in .gth-track-fill{animation:gFill 4.5s cubic-bezier(.45,0,.3,1) both}
+.gth-motion .gth-steps.in .gth-ship{animation:gSail 4.5s cubic-bezier(.45,0,.3,1) both}
+.gth-motion .gth-steps.in li{animation:gUp .6s ease-out calc(var(--i)*1s + .1s) both}
+.gth-motion .in .a-scan{animation:gScan 2.8s ease-in-out infinite alternate}
+.gth-motion .in .a-shrink{transform-origin:0 100px;animation:gShrink 4s ease-in-out infinite alternate}
+.gth-motion .in .a-stack{animation:gStack 5s calc(var(--i)*.35s) ease-out infinite both}
+.gth-motion .in .a-line{stroke-dasharray:1;animation:gLine 5s ease-in-out infinite}
+.gth-motion .in .a-dot{animation:gDot 5s ease-in-out infinite;transform-origin:134px 28px}
+.gth-motion .gth-qs details[open] p{animation:gUp .35s ease-out}
+.gth-paused *,.gth-paused *::before{animation-play-state:paused!important}
+.gth-paused .gth-routes circle{display:none}
+@keyframes gDrift{from{transform:scale(1)}to{transform:scale(1.07) translate(-1.5%,1.5%)}}
+@keyframes gDash{to{stroke-dashoffset:-14}}
+@keyframes gUp{from{opacity:0;transform:translateY(16px)}}
+@keyframes gFill{from{transform:scaleX(0)}}
+@keyframes gSail{from{left:0}}
+@keyframes gScan{to{transform:translateY(71px)}}
+@keyframes gShrink{0%,25%{transform:none}75%,100%{transform:scaleY(.22)}}
+@keyframes gStack{0%{opacity:0;transform:translateY(-22px)}14%,100%{transform:none}}
+@keyframes gLine{0%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}
+@keyframes gDot{0%,38%{transform:scale(0)}48%,100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.gth-pause{display:none}}
 
-@media (max-width:1240px){
-  .gth-nav{padding:14px 24px;gap:12px}
-  .gth-nav-links{gap:16px;font-size:12.5px}
-  .gth-nav .gth-logo-tag{display:none}
-}
-@media (max-width:1024px){
-  .gth-nav{padding:14px 24px}
-  .gth-section{padding:56px 24px}
-  .gth-hero{padding:48px 24px 40px}
-}
-@media (max-width:960px){
+@media (max-width:1460px){.gth-nav{padding:14px 28px}.gth-nav-links{gap:20px}.gth-nav .gth-logo-tag{display:none}}
+@media (max-width:1290px){
   .gth-nav-links{display:none}
+  .gth-menu{display:block;margin-left:auto}
 }
-@media (max-width:860px){
-  .gth-hero{grid-template-columns:1fr;gap:28px}
-  .gth-hero-img{order:-1}
-  .gth-hero-img img{max-width:360px}
-  .gth-steps{grid-template-columns:1fr 1fr;padding:0 24px 8px}
-  .gth-aud-primary{grid-template-columns:1fr}
-  .gth-footer-top{flex-direction:column;align-items:flex-start}
+@media (max-width:1200px){
+  .gth-hero-bg{right:-14%}
+  .gth-h1{font-size:clamp(36px,4.3vw,50px)}
+  .gth-hero-text>*{max-width:500px}
+  .gth-hero-text .gth-hero-sub{max-width:440px}
 }
-@media (max-width:520px){
-  .gth-nav{padding:12px 16px}
-  .gth-section{padding:44px 16px}
-  .gth-hero{padding:36px 16px 32px}
-  .gth-steps{grid-template-columns:1fr}
-  .gth-hero-ctas{flex-direction:column}
-  .gth-hero-ctas .gth-btn{text-align:center}
+@media (max-width:900px){
+  .gth-hero-text,.gth-section{padding-inline:24px}
+  .gth-split,.gth-split-q,.gth-modgrid{grid-template-columns:1fr}
+  .gth-sticky{position:static}
+  .gth-steps{padding:32px 24px}
+  .gth-track{display:none}
+  .gth-steps ol{grid-template-columns:1fr;gap:18px}
+  .gth-steps li{padding:0 0 0 38px}
+  .gth-steps li::before{top:4px}
+  .gth-footer{padding:36px 24px}
 }
-@media (max-width:400px){
-  .gth-eyebrow{letter-spacing:1px;line-height:1.4}
+@media (max-width:640px){
+  .gth-nav{padding:10px 16px;gap:10px;flex-wrap:wrap}
+  .gth-nav-actions{gap:10px;width:100%;justify-content:space-between}
+  .gth-nav-actions .gth-btn{padding:9px 14px}
+  .gth-lang a{padding:4px 10px}
+  .gth-nav-actions .gth-link-muted{display:none}
+  .gth-menu-login{display:block}
+  .gth-hero-text>*,.gth-hero-text .gth-hero-sub{max-width:none}
+  .gth-hero{display:block;min-height:0}
+  .gth-hero-bg{position:relative;right:auto;height:auto;width:128%;margin-left:-28%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .gth-hero-text{padding-block:12px 44px}
+  .gth-hero-ctas .gth-btn{width:100%;text-align:center}
+  .gth-modcard{grid-template-columns:1fr;padding:26px 22px}
+  .gth-art{width:120px}
+  .gth-aud-primary,.gth-aud-secondary dl{grid-template-columns:1fr}
+  .gth-sources div{grid-template-columns:1fr;gap:4px}
+  .gth-btn-lg{white-space:normal}
 }
 `;

@@ -122,19 +122,19 @@ export default function ActualizarClavePage() {
   const inputStyle: React.CSSProperties = {
     width: "100%", padding: "12px 16px", borderRadius: 10,
     border: "1px solid rgba(59,123,246,0.3)", background: "#13294B",
-    color: "#FFF", fontSize: 14, boxSizing: "border-box",
+    color: "#FFF", fontSize: 16, boxSizing: "border-box",
   };
 
   return (
     <div style={{ minHeight: "100vh", background: "#0B1B33", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 24 }}>
       <Link href="/" style={{ textDecoration: "none", color: "#FFF", marginBottom: 40, display: "flex", alignItems: "center", gap: 10 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg,#3B7BF6,#13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 12, color: "#E3B341", border: "1px solid #E3B341" }}>GTH</div>
-        <span style={{ fontWeight: 700, fontSize: 16 }}>Global Tariff Hub</span>
+        <span style={{ fontWeight: 700, fontSize: 17 }}>Global Tariff Hub</span>
       </Link>
 
       <div style={{ width: "100%", maxWidth: 400, background: "#13294B", borderRadius: 16, padding: 36, border: "1px solid rgba(59,123,246,0.2)" }}>
         {ready === "checking" && (
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", textAlign: "center" }}>Verificando el enlace…</p>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.74)", textAlign: "center" }}>Verificando el enlace…</p>
         )}
 
         {ready === "invalid" && (
@@ -143,12 +143,12 @@ export default function ActualizarClavePage() {
             <h1 style={{ fontSize: 19, fontWeight: 800, marginBottom: 10 }}>
               {invalidReason === "expired" ? "Enlace vencido o ya utilizado" : "Enlace inválido"}
             </h1>
-            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.7, marginBottom: 24 }}>
+            <p style={{ fontSize: 15, color: "rgba(255,255,255,0.82)", lineHeight: 1.7, marginBottom: 24 }}>
               {invalidReason === "expired"
                 ? "El enlace para restablecer la contraseña dura 1 hora y se usa una sola vez. Pedí uno nuevo y abrilo apenas te llegue."
                 : "No pudimos validar este enlace. Pedí uno nuevo desde “Recuperar contraseña”."}
             </p>
-            <Link href="/recuperar" style={{ display: "block", padding: "13px", borderRadius: 10, background: "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
+            <Link href="/recuperar" style={{ display: "block", padding: "13px", borderRadius: 10, background: "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 16, fontWeight: 700, textDecoration: "none" }}>
               Pedir un nuevo enlace
             </Link>
           </div>
@@ -157,23 +157,23 @@ export default function ActualizarClavePage() {
         {ready === "ok" && !done && (
           <>
             <h1 style={{ fontSize: 22, fontWeight: 800, marginBottom: 6, textAlign: "center" }}>Nueva contraseña</h1>
-            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", textAlign: "center", marginBottom: 28 }}>Elegí una contraseña nueva para tu cuenta.</p>
+            <p style={{ fontSize: 15, color: "rgba(255,255,255,0.74)", textAlign: "center", marginBottom: 28 }}>Elegí una contraseña nueva para tu cuenta.</p>
 
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <div>
-                <label style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", display: "block", marginBottom: 6 }}>Nueva contraseña <span style={{ color: "rgba(255,255,255,0.3)" }}>(mín. 8)</span></label>
+                <label style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", display: "block", marginBottom: 6 }}>Nueva contraseña <span style={{ color: "rgba(255,255,255,0.68)" }}>(mín. 8)</span></label>
                 <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required minLength={8} autoFocus style={inputStyle} />
               </div>
               <div>
-                <label style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", display: "block", marginBottom: 6 }}>Repetir contraseña</label>
+                <label style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", display: "block", marginBottom: 6 }}>Repetir contraseña</label>
                 <PasswordInput value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="••••••••" required minLength={8} style={inputStyle} />
               </div>
 
               {error && (
-                <p style={{ fontSize: 13, color: "#ef4444", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "10px 14px" }}>{error}</p>
+                <p style={{ fontSize: 15, color: "#ef4444", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "10px 14px" }}>{error}</p>
               )}
 
-              <button type="submit" disabled={loading} style={{ width: "100%", padding: "14px", borderRadius: 10, border: "none", background: loading ? "rgba(59,123,246,0.4)" : "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 15, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", marginTop: 4 }}>
+              <button type="submit" disabled={loading} style={{ width: "100%", padding: "14px", borderRadius: 10, border: "none", background: loading ? "rgba(59,123,246,0.4)" : "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 16, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", marginTop: 4 }}>
                 {loading ? "Guardando…" : "Guardar contraseña"}
               </button>
             </form>
@@ -184,7 +184,7 @@ export default function ActualizarClavePage() {
           <div style={{ textAlign: "center" }}>
             <p style={{ fontSize: 44, marginBottom: 14 }}>✅</p>
             <h1 style={{ fontSize: 20, fontWeight: 800, marginBottom: 10 }}>Contraseña actualizada</h1>
-            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.7 }}>Iniciá sesión con tu nueva contraseña. Te llevamos al login…</p>
+            <p style={{ fontSize: 15, color: "rgba(255,255,255,0.82)", lineHeight: 1.7 }}>Iniciá sesión con tu nueva contraseña. Te llevamos al login…</p>
           </div>
         )}
       </div>

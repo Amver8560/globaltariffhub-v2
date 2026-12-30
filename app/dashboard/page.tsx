@@ -83,7 +83,7 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div style={{ minHeight: "100vh", background: "#0B1B33", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 14 }}>Cargando...</p>
+        <p style={{ color: "rgba(255,255,255,0.74)", fontSize: 16 }}>Cargando...</p>
       </div>
     );
   }
@@ -95,14 +95,14 @@ export default function DashboardPage() {
       <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 40px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#FFF" }}>
           <div style={{ width: 32, height: 32, borderRadius: 7, background: "linear-gradient(135deg,#3B7BF6,#13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 12, color: "#E3B341", border: "1px solid #E3B341" }}>GTH</div>
-          <span style={{ fontWeight: 700, fontSize: 15 }}>Global Tariff Hub</span>
+          <span style={{ fontWeight: 700, fontSize: 16 }}>Global Tariff Hub</span>
         </Link>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <span style={{ fontSize: 13, color: "rgba(255,255,255,0.4)" }}>{user?.user_metadata?.full_name || user?.email}</span>
-          <Link href="/actualizar-clave" style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>
+          <span style={{ fontSize: 15, color: "rgba(255,255,255,0.74)" }}>{user?.user_metadata?.full_name || user?.email}</span>
+          <Link href="/actualizar-clave" style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", textDecoration: "none" }}>
             Cambiar contraseña
           </Link>
-          <button onClick={handleLogout} style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", background: "none", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 8, padding: "6px 14px", cursor: "pointer" }}>
+          <button onClick={handleLogout} style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", background: "none", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 8, padding: "6px 14px", cursor: "pointer" }}>
             Salir
           </button>
         </div>
@@ -113,14 +113,14 @@ export default function DashboardPage() {
         {/* Encabezado */}
         <div style={{ marginBottom: 32 }}>
           <h1 style={{ fontSize: 26, fontWeight: 800, marginBottom: 6 }}>Centro de inteligencia arancelaria</h1>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.45)" }}>Elegí un módulo para empezar tu análisis.</p>
+          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.74)" }}>Elegí un módulo para empezar tu análisis.</p>
         </div>
 
         {/* Banner apertura anticipada */}
         {!isPro && (
           <div style={{ background: "linear-gradient(135deg, rgba(227,179,65,0.15), rgba(227,179,65,0.05))", border: "1px solid #E3B341", borderRadius: 14, padding: "20px 24px", marginBottom: 28 }}>
-            <p style={{ fontSize: 13, fontWeight: 800, color: "#E3B341", marginBottom: 4 }}>APERTURA ANTICIPADA</p>
-            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.7)" }}>Tenés 3 consultas gratuitas para recorrer todos los módulos. Cuando abramos los planes te vamos a avisar.</p>
+            <p style={{ fontSize: 15, fontWeight: 800, color: "#E3B341", marginBottom: 4 }}>APERTURA ANTICIPADA</p>
+            <p style={{ fontSize: 15, color: "rgba(255,255,255,0.7)" }}>Tenés 3 consultas gratuitas para recorrer todos los módulos. Cuando abramos los planes te vamos a avisar.</p>
           </div>
         )}
 
@@ -128,38 +128,38 @@ export default function DashboardPage() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 14, marginBottom: 36 }}>
           {/* Créditos */}
           <div style={{ background: "#13294B", borderRadius: 14, padding: 20, border: "1px solid rgba(59,123,246,0.2)" }}>
-            <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.5 }}>Consultas disponibles</p>
+            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.74)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.5 }}>Consultas disponibles</p>
             {isPro ? (
               <>
                 <p style={{ fontSize: 28, fontWeight: 800, color: "#2FB380" }}>∞</p>
-                <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>Plan activo</p>
+                <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginTop: 4 }}>Plan activo</p>
               </>
             ) : (
               <>
-                <p style={{ fontSize: 28, fontWeight: 800, color: creditsLeft > 0 ? "#FFF" : "#ef4444" }}>{creditsLeft}<span style={{ fontSize: 14, color: "rgba(255,255,255,0.3)", fontWeight: 400 }}> / {creditsTotal}</span></p>
-                <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>Consultas gratuitas · apertura 01–04 sep</p>
+                <p style={{ fontSize: 28, fontWeight: 800, color: creditsLeft > 0 ? "#FFF" : "#ef4444" }}>{creditsLeft}<span style={{ fontSize: 16, color: "rgba(255,255,255,0.68)", fontWeight: 400 }}> / {creditsTotal}</span></p>
+                <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginTop: 4 }}>Consultas gratuitas · apertura 01–04 sep</p>
               </>
             )}
           </div>
 
           {/* Plan */}
           <div style={{ background: "#13294B", borderRadius: 14, padding: 20, border: `1px solid ${isPro ? "rgba(47,179,128,0.3)" : "rgba(59,123,246,0.2)"}` }}>
-            <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.5 }}>Plan actual</p>
+            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.74)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.5 }}>Plan actual</p>
             <p style={{ fontSize: 20, fontWeight: 800, color: isPro ? "#2FB380" : "#E3B341" }}>{isPro ? "Pro ✓" : "Gratis"}</p>
-            {!isPro && <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)" }}>Apertura anticipada</p>}
+            {!isPro && <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)" }}>Apertura anticipada</p>}
           </div>
 
           {/* Consultas usadas */}
           <div style={{ background: "#13294B", borderRadius: 14, padding: 20, border: "1px solid rgba(59,123,246,0.2)" }}>
-            <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.5 }}>Consultas realizadas</p>
+            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.74)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.5 }}>Consultas realizadas</p>
             {/* Las consultas del plan Pro no se cuentan (lib/credits.ts): mostrar 0 era engañoso. */}
             <p style={{ fontSize: isPro ? 18 : 28, fontWeight: 800 }}>{isPro ? "Sin límite" : creditsUsed}</p>
-            <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>{isPro ? "En el plan Pro no se contabilizan" : "Total acumulado"}</p>
+            <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginTop: 4 }}>{isPro ? "En el plan Pro no se contabilizan" : "Total acumulado"}</p>
           </div>
         </div>
 
         {/* Módulos */}
-        <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 16, color: "rgba(255,255,255,0.7)" }}>Módulos disponibles</h2>
+        <h2 style={{ fontSize: 17, fontWeight: 700, marginBottom: 16, color: "rgba(255,255,255,0.7)" }}>Módulos disponibles</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16, marginBottom: 40 }}>
           {MODULES.map((mod) => {
             const locked = !isPro && creditsLeft === 0;
@@ -171,11 +171,11 @@ export default function DashboardPage() {
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
                     <span style={{ fontSize: 28 }}>{mod.emoji}</span>
-                    <span style={{ fontSize: 10, fontWeight: 800, background: "rgba(59,123,246,0.2)", border: "1px solid rgba(59,123,246,0.4)", borderRadius: 6, padding: "2px 8px", color: "#9CC0FF" }}>{mod.badge}</span>
+                    <span style={{ fontSize: 13, fontWeight: 800, background: "rgba(59,123,246,0.2)", border: "1px solid rgba(59,123,246,0.4)", borderRadius: 6, padding: "2px 8px", color: "#9CC0FF" }}>{mod.badge}</span>
                   </div>
-                  <p style={{ fontSize: 14, fontWeight: 700, marginBottom: 6 }}>{mod.title}</p>
-                  <p style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", lineHeight: 1.5 }}>{mod.desc}</p>
-                  {locked && <p style={{ fontSize: 11, color: "#ef4444", marginTop: 10, fontWeight: 700 }}>Usaste tus 3 consultas — escribinos para seguir usándolo →</p>}
+                  <p style={{ fontSize: 16, fontWeight: 700, marginBottom: 6 }}>{mod.title}</p>
+                  <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", lineHeight: 1.5 }}>{mod.desc}</p>
+                  {locked && <p style={{ fontSize: 13, color: "#ef4444", marginTop: 10, fontWeight: 700 }}>Usaste tus 3 consultas — escribinos para seguir usándolo →</p>}
                 </Link>
               </div>
             );
@@ -184,9 +184,9 @@ export default function DashboardPage() {
 
         {/* Comunicaciones */}
         <div style={{ background: "#13294B", borderRadius: 14, padding: 20, border: "1px solid rgba(59,123,246,0.2)", marginBottom: 24 }}>
-          <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.5 }}>Comunicaciones</p>
+          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.74)", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.5 }}>Comunicaciones</p>
           <div style={{ display: "flex", gap: 16, alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap" }}>
-            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", lineHeight: 1.6, maxWidth: 520 }}>{MARKETING_CONSENT_TEXT}</p>
+            <p style={{ fontSize: 15, color: "rgba(255,255,255,0.7)", lineHeight: 1.6, maxWidth: 520 }}>{MARKETING_CONSENT_TEXT}</p>
             <button
               onClick={toggleMarketing}
               disabled={mktBusy || marketingOn === null}
@@ -197,8 +197,8 @@ export default function DashboardPage() {
                 border: "1px solid",
                 borderColor: marketingOn ? "#2FB380" : "rgba(255,255,255,0.2)",
                 background: marketingOn ? "rgba(47,179,128,0.15)" : "transparent",
-                color: marketingOn ? "#2FB380" : "rgba(255,255,255,0.5)",
-                fontSize: 13,
+                color: marketingOn ? "#2FB380" : "rgba(255,255,255,0.74)",
+                fontSize: 15,
                 fontWeight: 700,
                 cursor: mktBusy || marketingOn === null ? "not-allowed" : "pointer",
               }}
@@ -206,7 +206,7 @@ export default function DashboardPage() {
               {marketingOn === null ? "…" : mktBusy ? "Guardando…" : marketingOn ? "Activadas" : "Desactivadas"}
             </button>
           </div>
-          <p style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", marginTop: 10 }}>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.74)", marginTop: 10 }}>
             {marketingOn === null
               ? ""
               : marketingOn
@@ -219,9 +219,9 @@ export default function DashboardPage() {
         {!isPro && (
           <div style={{ background: "linear-gradient(135deg, #13294B, #0B1B33)", border: "1px solid rgba(59,123,246,0.3)", borderRadius: 16, padding: "32px 36px", textAlign: "center" }}>
             <p style={{ fontSize: 18, fontWeight: 800, marginBottom: 8 }}>Estás en la apertura anticipada</p>
-            <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", marginBottom: 24, maxWidth: 480, margin: "0 auto 24px" }}>Tenés 3 consultas gratuitas en todos los módulos. Cuando abramos los planes te vamos a avisar. ¿Necesitás más consultas ahora? Escribinos.</p>
+            <p style={{ fontSize: 16, color: "rgba(255,255,255,0.74)", marginBottom: 24, maxWidth: 480, margin: "0 auto 24px" }}>Tenés 3 consultas gratuitas en todos los módulos. Cuando abramos los planes te vamos a avisar. ¿Necesitás más consultas ahora? Escribinos.</p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <a href={`mailto:${CONTACT_EMAIL}`} style={{ padding: "12px 28px", borderRadius: 10, background: "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
+              <a href={`mailto:${CONTACT_EMAIL}`} style={{ padding: "12px 28px", borderRadius: 10, background: "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 16, fontWeight: 700, textDecoration: "none" }}>
                 Escribinos →
               </a>
             </div>

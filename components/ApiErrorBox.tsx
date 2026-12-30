@@ -33,9 +33,9 @@ export default function ApiErrorBox({
         marginBottom: 4,
       }}
     >
-      <p style={{ fontSize: 13, color: "#fca5a5", lineHeight: 1.55, margin: 0 }}>{view.message}</p>
+      <p style={{ fontSize: 15, color: "#fca5a5", lineHeight: 1.55, margin: 0 }}>{view.message}</p>
       {note && (
-        <p style={{ fontSize: 12, color: "rgba(255,255,255,0.55)", marginTop: 6, marginBottom: 0 }}>{note}</p>
+        <p style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", marginTop: 6, marginBottom: 0 }}>{note}</p>
       )}
       {view.retryable && onRetry && (
         <button
@@ -48,7 +48,7 @@ export default function ApiErrorBox({
             border: "1px solid rgba(59,123,246,0.4)",
             background: retrying ? "rgba(59,123,246,0.2)" : "rgba(59,123,246,0.15)",
             color: "#9CC0FF",
-            fontSize: 13,
+            fontSize: 15,
             fontWeight: 700,
             cursor: retrying ? "not-allowed" : "pointer",
           }}
