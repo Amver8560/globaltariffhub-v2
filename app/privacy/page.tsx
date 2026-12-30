@@ -60,7 +60,7 @@ export default function Privacy() {
           },
           {
             title: "8. Changes to this policy",
-            body: "We may update this policy periodically. Any significant changes will be communicated by email to registered users. The date of last update will always be visible at the top of this document."
+            body: "We may update this policy periodically. Changes are published on this page. The date of last update will always be visible at the top of this document."
           },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 32 }}>

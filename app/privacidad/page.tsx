@@ -60,7 +60,7 @@ export default function Privacidad() {
           },
           {
             title: "8. Cambios a esta política",
-            body: "Podemos actualizar esta política periódicamente. Cualquier cambio significativo será comunicado por email a los usuarios registrados. La fecha de última actualización siempre estará visible al inicio de este documento."
+            body: "Podemos actualizar esta política periódicamente. Los cambios se publican en esta página. La fecha de última actualización siempre estará visible al inicio de este documento."
           },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 32 }}>

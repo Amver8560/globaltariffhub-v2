@@ -63,7 +63,7 @@ export default function Terminos() {
           },
           {
             title: "9. Modificaciones al servicio y a los términos",
-            body: "GTH se reserva el derecho de modificar, suspender o discontinuar el servicio en cualquier momento. Estos Términos de Uso pueden actualizarse periódicamente. Los cambios significativos serán notificados por email a los usuarios registrados. El uso continuado de la plataforma tras la notificación implica la aceptación de los nuevos términos.",
+            body: "GTH se reserva el derecho de modificar, suspender o discontinuar el servicio en cualquier momento. Estos Términos de Uso pueden actualizarse periódicamente. Los cambios se publican en esta página con su fecha de actualización. El uso continuado de la plataforma tras la publicación implica la aceptación de los nuevos términos.",
           },
           {
             title: "10. Jurisdicción y ley aplicable",
