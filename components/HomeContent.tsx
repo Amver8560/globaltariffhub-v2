@@ -50,7 +50,7 @@ const T = {
     cta_primary_closed: "Quiero conocer el lanzamiento →",
     cta_secondary: "Ver cómo funciona ↓",
     cta_microcopy_open:
-      "Acceso gratuito por tiempo limitado · Creá tu cuenta y explorá la plataforma",
+      "Acceso anticipado gratuito · 3 consultas incluidas al crear tu cuenta",
     cta_microcopy_closed: "Registrate para recibir novedades del lanzamiento",
 
     steps: [
@@ -214,12 +214,12 @@ const T = {
     final_eyebrow_closed: "PRÓXIMO LANZAMIENTO",
     final_h2: "Explorá Global Tariff Hub",
     final_p_open:
-      "Durante esta apertura anticipada podés crear tu cuenta y recorrer gratuitamente la plataforma.",
+      "Durante esta apertura anticipada podés crear tu cuenta y usar 3 consultas gratuitas en cualquiera de los módulos.",
     final_p_closed:
       "Global Tariff Hub se encuentra en preparación para su lanzamiento. Conocé cómo funciona y registrate para recibir novedades.",
     final_btn_open: "Crear cuenta y explorar →",
     final_btn_closed: "Quiero conocer el lanzamiento →",
-    final_micro_open: "Acceso gratuito por tiempo limitado · Sin tarjeta de crédito",
+    final_micro_open: "3 consultas gratis · Sin tarjeta de crédito",
     final_micro_closed: "Te avisamos cuando abra la plataforma",
 
     closing_a: "Nuestra misión no es calcular aranceles.",
@@ -242,7 +242,7 @@ const T = {
       ["#como-funciona", "How it works"],
       ["#modulos", "Modules"],
       ["#para-quien", "Who it's for"],
-      ["/biblioteca", "Library"],
+      ["/biblioteca", "Library (in Spanish)"],
       ["#fuentes", "Sources"],
       ["#mision", "Our mission"],
     ] as [string, string][],
@@ -262,7 +262,7 @@ const T = {
     cta_primary_open: "Explore GTH →",
     cta_primary_closed: "Get launch updates →",
     cta_secondary: "See how it works ↓",
-    cta_microcopy_open: "Free access for a limited time · Create your account and explore the platform",
+    cta_microcopy_open: "Free early access · 3 queries included when you create your account",
     cta_microcopy_closed: "Sign up to receive launch updates",
 
     steps: [
@@ -420,17 +420,17 @@ const T = {
     lib_eyebrow: "LIBRARY",
     lib_h2: "GTH Digital Library",
     lib_p: "Knowledge to understand, explore and evaluate international trade operations.",
-    lib_cta: "Go to the Library →",
+    lib_cta: "Go to the Library (in Spanish) →",
 
     final_eyebrow_open: "EARLY ACCESS",
     final_eyebrow_closed: "UPCOMING LAUNCH",
     final_h2: "Explore Global Tariff Hub",
-    final_p_open: "During this early opening you can create your account and explore the platform for free.",
+    final_p_open: "During this early opening you can create your account and use 3 free queries across any of the modules.",
     final_p_closed:
       "Global Tariff Hub is being prepared for launch. Learn how it works and sign up to get updates.",
     final_btn_open: "Create account and explore →",
     final_btn_closed: "Get launch updates →",
-    final_micro_open: "Free access for a limited time · No credit card",
+    final_micro_open: "3 free queries · No credit card",
     final_micro_closed: "We'll let you know when the platform opens",
 
     closing_a: "Our mission is not to calculate tariffs.",
@@ -439,8 +439,8 @@ const T = {
     footer_links: [
       ["/privacy", "Privacy"],
       ["/terms", "Terms"],
-      ["/legales", "Legal Notice"],
-      ["/biblioteca", "Library"],
+      ["/legal", "Legal Notice"],
+      ["/biblioteca", "Library (in Spanish)"],
     ] as [string, string][],
     footer_copy: `© ${new Date().getFullYear()} Global Tariff Hub. All rights reserved.`,
     footer_disclaimer:
@@ -451,7 +451,8 @@ const T = {
 export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
   const t = T[lang];
   const open = PUBLIC_ACCESS_MODE;
-  const otherLangHref = lang === "es" ? "/en" : "/";
+  // Las pantallas de cuenta y /modulos toman el idioma de ?lang=en
+  const loc = (href: string) => (lang === "en" ? `${href}?lang=en` : href);
 
   return (
     <div className="gth-home">
@@ -475,11 +476,11 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
 
         <div className="gth-nav-actions">
           <div className="gth-lang">
-            <Link href={lang === "es" ? "/" : "/en"} aria-current={lang === "es" ? "page" : undefined} className={lang === "es" ? "on" : ""}>ES</Link>
-            <Link href={otherLangHref} aria-current={lang === "en" ? "page" : undefined} className={lang === "en" ? "on" : ""}>EN</Link>
+            <Link href="/" aria-current={lang === "es" ? "page" : undefined} className={lang === "es" ? "on" : ""}>ES</Link>
+            <Link href="/en" aria-current={lang === "en" ? "page" : undefined} className={lang === "en" ? "on" : ""}>EN</Link>
           </div>
-          <Link href="/login" className="gth-link-muted">{t.nav_login}</Link>
-          <Link href="/register" className="gth-btn gth-btn-gold">{t.nav_cta}</Link>
+          <Link href={loc("/login")} className="gth-link-muted">{t.nav_login}</Link>
+          <Link href={loc("/register")} className="gth-btn gth-btn-gold">{t.nav_cta}</Link>
         </div>
       </header>
 
@@ -494,7 +495,7 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
             <p className="gth-signature">{t.signature}</p>
 
             <div className="gth-hero-ctas">
-              <Link href="/register" className="gth-btn gth-btn-primary">{open ? t.cta_primary_open : t.cta_primary_closed}</Link>
+              <Link href={loc("/register")} className="gth-btn gth-btn-primary">{open ? t.cta_primary_open : t.cta_primary_closed}</Link>
               <a href="#como-funciona" className="gth-btn gth-btn-ghost">{t.cta_secondary}</a>
             </div>
             <p className="gth-microcopy">{open ? t.cta_microcopy_open : t.cta_microcopy_closed}</p>
@@ -570,7 +571,7 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
 
             <div className="gth-modgrid">
               {t.modules.map((m) => (
-                <Link key={m.href} href={m.href} className="gth-modcard" style={{ borderColor: m.color + "55" }}>
+                <Link key={m.href} href={loc(m.href)} className="gth-modcard" style={{ borderColor: m.color + "55" }}>
                   <p className="gth-mod-q" style={{ color: m.color }}>{m.question}</p>
                   <h3>{m.name}</h3>
                   <p className="gth-mod-copy">{m.copy}</p>
@@ -585,7 +586,7 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
             </div>
 
             <div className="gth-center">
-              <Link href="/modulos" className="gth-btn gth-btn-ghost gth-btn-gold-outline">{t.mod_cta}</Link>
+              <Link href={loc("/modulos")} className="gth-btn gth-btn-ghost gth-btn-gold-outline">{t.mod_cta}</Link>
             </div>
           </div>
         </section>
@@ -680,7 +681,7 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
             <p className="gth-eyebrow">{open ? t.final_eyebrow_open : t.final_eyebrow_closed}</p>
             <h2>{t.final_h2}</h2>
             <p>{open ? t.final_p_open : t.final_p_closed}</p>
-            <Link href="/register" className="gth-btn gth-btn-gold">{open ? t.final_btn_open : t.final_btn_closed}</Link>
+            <Link href={loc("/register")} className="gth-btn gth-btn-gold">{open ? t.final_btn_open : t.final_btn_closed}</Link>
             <p className="gth-microcopy">{open ? t.final_micro_open : t.final_micro_closed}</p>
           </div>
         </section>

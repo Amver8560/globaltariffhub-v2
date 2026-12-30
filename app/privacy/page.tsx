@@ -26,7 +26,7 @@ export default function Privacy() {
             Legal
           </span>
           <h1 style={{ fontSize: 36, fontWeight: 800, marginTop: 20, marginBottom: 8 }}>Privacy Policy</h1>
-          <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13 }}>Last updated: June 2026</p>
+          <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13 }}>Last updated: December 2026</p>
         </div>
 
         {[
@@ -36,19 +36,19 @@ export default function Privacy() {
           },
           {
             title: "2. What data we collect",
-            body: "We collect only the email address you voluntarily provide in the early-access registration form. We do not collect browsing data, tracking cookies, or any additional personal information at this stage of the platform."
+            body: "When you create an account we collect your name, your email and your password, which is handled by our authentication provider. We also record the date and version of the documents you accept, whether you choose to receive news, and which site or campaign you came from. When you use the modules we process what you enter (descriptions, images, codes, countries and amounts) and count the queries used. We use cookies that are necessary to keep you signed in, and Vercel Analytics to obtain visit statistics. If you joined the news list without creating an account, we store your email and where you signed up from."
           },
           {
             title: "3. How we use your data",
-            body: "Your email is used solely to: (a) send you a registration confirmation email, (b) notify you when the platform becomes available, (c) send you updates about tariff news and the service launch. We do not sell or share your email with third parties."
+            body: "We use your data to: (a) create and manage your account, confirm your email and help you recover access, (b) answer the queries you make in the modules and count the ones you have available, (c) keep a record of the documents you accepted, (d) understand how the site is used and where visits come from, and (e) send you news, only if you agreed to it. You can stop receiving it from your dashboard, through the unsubscribe link in the emails or by writing to us. We do not sell your data."
           },
           {
             title: "4. Third-party services",
-            body: "GTH uses the following third-party providers that may process your data: (a) Supabase (supabase.com) — user account management and authentication; your login credentials are stored on their infrastructure. (b) Anthropic (anthropic.com) — the AI engine that processes the queries you submit through the platform's modules; queries may include product descriptions or images you upload. (c) Resend (resend.com) — delivery of confirmation emails and notifications. Each provider operates under its own privacy policy. GTH does not sell or share your data with third parties for advertising purposes."
+            body: "GTH uses the following third-party providers that may process your data: (a) Supabase (supabase.com) — user account management and authentication; your login credentials are stored on their infrastructure. (b) Anthropic (anthropic.com) — the AI engine that processes the queries you submit through the platform's modules; queries may include product descriptions or images you upload. (c) Resend (resend.com) — delivery of confirmation emails and notifications. (d) Vercel (vercel.com) — website hosting and visit statistics. Each provider operates under its own privacy policy. GTH does not sell or share your data with third parties for advertising purposes."
           },
           {
             title: "5. Data retention",
-            body: "We retain your email for as long as the service is active or until you request deletion. You may request removal at any time by writing to globaltariffhub@gmail.com with the subject line 'Unsubscribe'."
+            body: "We keep your account data for as long as your account is active or until you request its deletion. To delete your account, write to globaltariffhub@gmail.com with the subject line 'Delete account'; to stop receiving news, use the subject line 'Unsubscribe'."
           },
           {
             title: "6. Your rights",

@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-
-type Lang = "es" | "en";
+import { useLang, type Lang } from "@/lib/useLang";
 
 const t = {
   es: {
@@ -89,8 +88,9 @@ const MODULES = {
   ],
 };
 
-export default function ModulosPage() {
-  const [lang, setLang] = useState<Lang>("es");
+function ModulosView({ initialLang }: { initialLang: Lang }) {
+  const [lang, setLang] = useState<Lang>(initialLang);
+  const home = lang === "en" ? "/en" : "/";
   const c = t[lang];
   const mods = MODULES[lang];
 
@@ -99,12 +99,12 @@ export default function ModulosPage() {
 
       {/* Navbar */}
       <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 40px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#FFFFFF" }}>
+        <Link href={home} style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#FFFFFF" }}>
           <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg, #3B7BF6, #13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, color: "#E3B341", border: "1px solid #E3B341" }}>GTH</div>
           <span style={{ fontWeight: 700, fontSize: 18 }}>Global Tariff Hub</span>
         </Link>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <Link href="/" style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, textDecoration: "none" }}>{c.back_home}</Link>
+          <Link href={home} style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, textDecoration: "none" }}>{c.back_home}</Link>
           <div style={{ display: "flex", background: "#13294B", borderRadius: 20, padding: 3, border: "1px solid rgba(59,123,246,0.3)" }}>
             {(["es", "en"] as Lang[]).map((l) => (
               <button key={l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.5)" }}>{l.toUpperCase()}</button>
@@ -127,7 +127,7 @@ export default function ModulosPage() {
           {mods.map((m) => (
             <Link
               key={m.href}
-              href={m.href}
+              href={lang === "en" ? `${m.href}?lang=en` : m.href}
               style={{
                 textDecoration: "none", color: "inherit", display: "flex", flexDirection: "column", gap: 14,
                 background: "#13294B", border: `1px solid ${m.border}`, borderRadius: 18, padding: "28px 26px",
@@ -157,5 +157,20 @@ export default function ModulosPage() {
         <p style={{ textAlign: "center", fontSize: 13, color: "rgba(255,255,255,0.4)", marginTop: 36, lineHeight: 1.7 }}>{c.flow_hint}</p>
       </main>
     </div>
+  );
+}
+
+function ModulosWithLang() {
+  const { lang } = useLang();
+  return <ModulosView initialLang={lang} />;
+}
+
+export default function ModulosPage() {
+  // El fallback es la versión en español completa: así el HTML inicial
+  // conserva el contenido para buscadores.
+  return (
+    <Suspense fallback={<ModulosView initialLang="es" />}>
+      <ModulosWithLang />
+    </Suspense>
   );
 }

@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 
-type Props = React.InputHTMLAttributes<HTMLInputElement>;
+type Props = React.InputHTMLAttributes<HTMLInputElement> & { uiLang?: "es" | "en" };
 
 /** Input de contraseña con botón de ojito para mostrar/ocultar. */
-export default function PasswordInput({ style, ...props }: Props) {
+export default function PasswordInput({ style, uiLang = "es", ...props }: Props) {
   const [show, setShow] = useState(false);
 
   return (
@@ -18,7 +18,7 @@ export default function PasswordInput({ style, ...props }: Props) {
       <button
         type="button"
         onClick={() => setShow((s) => !s)}
-        aria-label={show ? "Ocultar contraseña" : "Mostrar contraseña"}
+        aria-label={uiLang === "en" ? (show ? "Hide password" : "Show password") : (show ? "Ocultar contraseña" : "Mostrar contraseña")}
         className="gth-password-toggle"
         style={{
           position: "absolute",

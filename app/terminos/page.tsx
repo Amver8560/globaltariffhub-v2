@@ -25,7 +25,7 @@ export default function Terminos() {
         <div style={{ marginBottom: 40 }}>
           <span style={{ background: "rgba(227,179,65,0.15)", border: "1px solid rgba(227,179,65,0.4)", borderRadius: 20, padding: "5px 16px", color: "#E3B341", fontSize: 12, fontWeight: 600 }}>Legal</span>
           <h1 style={{ fontSize: 34, fontWeight: 800, marginTop: 20, marginBottom: 8, letterSpacing: -0.5 }}>Términos de Uso</h1>
-          <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13 }}>Última actualización: junio 2026</p>
+          <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13 }}>Última actualización: diciembre 2026</p>
         </div>
 
         {[
@@ -35,7 +35,7 @@ export default function Terminos() {
           },
           {
             title: "2. Descripción del servicio",
-            body: "Global Tariff Hub es una plataforma de apoyo para el análisis de comercio internacional. Permite buscar códigos arancelarios (HS, NCM, TARIC), analizar operaciones con certificados de origen, calcular costos CIF y analizar la viabilidad de operaciones de importación. Los datos son de referencia y se obtienen de fuentes públicas como la OMC (WTO API), Siscomex de Brasil y TARIC de la Unión Europea, las cuales están sujetas a cambios que pueden no reflejarse en tiempo real.",
+            body: "Global Tariff Hub es una plataforma de apoyo para el análisis de comercio internacional. Permite buscar códigos arancelarios (HS, NCM, TARIC), analizar operaciones con certificados de origen, calcular costos CIF y analizar la viabilidad de operaciones de importación. Los datos son de referencia y se obtienen de fuentes públicas como la OMC (WTO API), WITS / UNCTAD TRAINS, Siscomex de Brasil y TARIC de la Unión Europea, las cuales están sujetas a cambios que pueden no reflejarse en tiempo real.",
           },
           {
             title: "3. Naturaleza de los datos — Carácter informativo",
@@ -47,7 +47,7 @@ export default function Terminos() {
           },
           {
             title: "5. Fuentes de referencia y limitación de responsabilidad",
-            body: "GTH utiliza como referencia datos de fuentes públicas (WTO API, BrasilAPI/Siscomex, TARIC EU). Estas fuentes están sujetas a cambios normativos frecuentes. No garantizamos la exactitud, integridad ni actualización en tiempo real de los datos provistos. Los resultados generados por inteligencia artificial son orientativos y no constituyen asesoramiento legal, tributario ni aduanero. GTH no será responsable por pérdidas económicas, sanciones aduaneras, errores de clasificación ni ningún otro daño derivado del uso de la plataforma.",
+            body: "GTH utiliza como referencia datos de fuentes públicas (WTO API, WITS / UNCTAD TRAINS, BrasilAPI/Siscomex, TARIC EU). Estas fuentes están sujetas a cambios normativos frecuentes. No garantizamos la exactitud, integridad ni actualización en tiempo real de los datos provistos. Los resultados generados por inteligencia artificial son orientativos y no constituyen asesoramiento legal, tributario ni aduanero. GTH no será responsable por pérdidas económicas, sanciones aduaneras, errores de clasificación ni ningún otro daño derivado del uso de la plataforma.",
           },
           {
             title: "6. Propiedad intelectual",
