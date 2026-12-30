@@ -68,7 +68,7 @@ export default function Terms() {
           },
           {
             title: "9. Modifications to the service and terms",
-            body: "GTH reserves the right to modify, suspend, or discontinue the service at any time. These Terms of Use may be updated periodically. Significant changes will be communicated by email to registered users. Continued use of the platform following notification constitutes acceptance of the updated terms.",
+            body: "GTH reserves the right to modify, suspend, or discontinue the service at any time. These Terms of Use may be updated periodically. Changes are published on this page with their update date. Continued use of the platform following publication constitutes acceptance of the updated terms.",
           },
           {
             title: "10. Governing law and jurisdiction",

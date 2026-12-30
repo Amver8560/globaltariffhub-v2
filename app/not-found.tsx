@@ -3,19 +3,26 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Página no encontrada", robots: { index: false } };
 
+const btn: React.CSSProperties = {
+  display: "inline-block", padding: "13px 24px", borderRadius: 10,
+  color: "#FFF", fontSize: 14, fontWeight: 700, textDecoration: "none",
+};
+
 export default function NotFound() {
   return (
-    <main style={{ minHeight: "100vh", background: "#0B1B33", color: "#FFF", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 24 }}>
-      <p style={{ fontSize: 64, fontWeight: 800, color: "#E3B341", lineHeight: 1 }}>404</p>
-      <h1 style={{ fontSize: 26, fontWeight: 800, margin: "16px 0 10px" }}>No encontramos esta página</h1>
-      <p style={{ fontSize: 15, color: "#A3B2CC", lineHeight: 1.7, maxWidth: 460 }}>
+    <main style={{ minHeight: "100vh", background: "#0B1B33", color: "#FFF", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 24, textAlign: "center" }}>
+      <p style={{ fontSize: 56, fontWeight: 800, color: "#E3B341", marginBottom: 8 }}>404</p>
+      <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 10 }}>No encontramos esta página</h1>
+      <p style={{ fontSize: 15, color: "rgba(255,255,255,0.65)", lineHeight: 1.7, maxWidth: 420, marginBottom: 28 }}>
         Puede que el enlace haya cambiado o que la dirección tenga un error.
       </p>
-      <p lang="en" style={{ fontSize: 13, color: "#A3B2CC", marginTop: 6 }}>We couldn&apos;t find this page.</p>
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center", marginTop: 28 }}>
-        <Link href="/" style={{ padding: "12px 24px", borderRadius: 8, background: "#2557C7", color: "#FFF", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Ir al inicio</Link>
-        <Link href="/modulos" style={{ padding: "12px 24px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.3)", color: "#FFF", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Ver los módulos</Link>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
+        <Link href="/" style={{ ...btn, background: "linear-gradient(135deg,#3B7BF6,#2557C7)" }}>Volver al inicio</Link>
+        <Link href="/modulos" style={{ ...btn, border: "1px solid rgba(59,123,246,0.5)" }}>Ver los módulos</Link>
       </div>
+      <p lang="en" style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", marginTop: 32 }}>
+        Page not found. <Link href="/en" style={{ color: "#9CC0FF" }}>Go to the English home page</Link>
+      </p>
     </main>
   );
 }

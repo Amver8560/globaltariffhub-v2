@@ -36,19 +36,19 @@ export default function Privacidad() {
           },
           {
             title: "2. Qué datos recopilamos",
-            body: "Recopilamos: (a) datos de tu cuenta: nombre, email y contraseña (la contraseña la gestiona nuestro proveedor de autenticación; GTH no puede verla); (b) registro de tus consentimientos: qué documentos aceptaste, su versión y la fecha; (c) uso de la cuenta: tu plan y la cantidad de consultas realizadas en el acceso gratuito; (d) origen del registro: por qué enlace o campaña llegaste, si corresponde; (e) lo que ingresás en los módulos: descripciones, códigos, imágenes de productos y datos de la operación. Usamos cookies necesarias para mantener tu sesión, guardamos en tu navegador el idioma elegido y medimos visitas de forma agregada con Vercel Analytics. No usamos cookies publicitarias."
+            body: "Al crear tu cuenta recopilamos tu nombre, tu email y tu contraseña, que gestiona nuestro proveedor de autenticación. También registramos la fecha y la versión de los documentos que aceptás, si elegís recibir novedades, y desde qué sitio o campaña llegaste. Cuando usás los módulos procesamos lo que ingresás (descripciones, imágenes, códigos, países e importes) y contamos las consultas utilizadas. Usamos cookies necesarias para mantener tu sesión y Vercel Analytics para obtener estadísticas de visitas. Si te anotaste en la lista de novedades sin crear una cuenta, guardamos tu email y el origen del registro."
           },
           {
             title: "3. Para qué usamos tus datos",
-            body: "Usamos tus datos para: (a) crear y administrar tu cuenta; (b) procesar tus consultas y mostrarte los resultados; (c) aplicar los límites de tu plan; (d) enviarte correos sobre tu cuenta y, sólo si lo autorizaste, novedades de GTH y de la Biblioteca (podés desactivarlas desde tu panel o desde el enlace de cada correo); (e) conservar constancia de los consentimientos; (f) entender el uso general del sitio y mejorarlo. No vendemos tus datos."
+            body: "Usamos tus datos para: (a) crear y administrar tu cuenta, confirmar tu email y ayudarte a recuperar el acceso, (b) responder las consultas que hacés en los módulos y contar las que tenés disponibles, (c) dejar constancia de los documentos que aceptaste, (d) entender cómo se usa el sitio y desde dónde llegan las visitas, y (e) enviarte novedades, solo si lo aceptaste. Podés dejar de recibirlas desde tu panel, desde el enlace de baja de los correos o escribiéndonos. No vendemos tus datos."
           },
           {
             title: "4. Servicios de terceros",
-            body: "GTH utiliza proveedores que procesan datos por cuenta nuestra: (a) Supabase (supabase.com) — cuentas, autenticación y base de datos; (b) Anthropic (anthropic.com) — inteligencia artificial que procesa lo que ingresás en los módulos, incluidas descripciones e imágenes; (c) Resend (resend.com) — envío de correos; (d) Vercel (vercel.com) — alojamiento del sitio y medición de visitas. Estos proveedores pueden procesar datos fuera de tu país. Para obtener aranceles consultamos fuentes públicas (WTO, WITS / UNCTAD TRAINS, BrasilAPI) enviando sólo códigos y países, no tus datos personales. Cada proveedor opera conforme a su propia política de privacidad. Evitá incluir datos personales o información confidencial en las descripciones e imágenes."
+            body: "GTH utiliza los siguientes proveedores externos que pueden procesar tus datos: (a) Supabase (supabase.com) — gestión de cuentas de usuario y autenticación; tus credenciales de acceso se almacenan en su infraestructura. (b) Anthropic (anthropic.com) — motor de inteligencia artificial que procesa las consultas que ingresás en los módulos de la plataforma; las consultas pueden incluir descripciones de productos o imágenes que subís. (c) Resend (resend.com) — envío de correos electrónicos de confirmación y notificaciones. (d) Vercel (vercel.com) — alojamiento del sitio y estadísticas de visitas. Estos proveedores pueden procesar datos fuera de tu país. Para obtener aranceles consultamos fuentes públicas (WTO, WITS / UNCTAD TRAINS, BrasilAPI) enviando solo códigos y países, no tus datos personales. Cada proveedor opera conforme a su propia política de privacidad. GTH no vende ni comparte tus datos con terceros para fines publicitarios."
           },
           {
             title: "5. Conservación de datos",
-            body: "Conservamos los datos de tu cuenta y de tus consentimientos mientras la cuenta esté activa o hasta que solicites su eliminación, salvo lo que debamos conservar por obligación legal. GTH no guarda en su base de datos las descripciones ni las imágenes que ingresás en los módulos: se envían al proveedor de inteligencia artificial para responder la consulta. Podés pedir la eliminación de tu cuenta escribiendo a globaltariffhub@gmail.com."
+            body: "Conservamos los datos de tu cuenta mientras esté activa o hasta que pidas su eliminación. Para eliminar tu cuenta escribí a globaltariffhub@gmail.com con el asunto 'Eliminar cuenta'; para dejar de recibir novedades, con el asunto 'Baja de lista'. GTH no guarda en su base de datos las descripciones ni las imágenes que ingresás en los módulos: se envían al proveedor de inteligencia artificial para responder la consulta."
           },
           {
             title: "6. Tus derechos",
@@ -60,7 +60,7 @@ export default function Privacidad() {
           },
           {
             title: "8. Cambios a esta política",
-            body: "Podemos actualizar esta política periódicamente. Cualquier cambio significativo será comunicado por email a los usuarios registrados. La fecha de última actualización siempre estará visible al inicio de este documento."
+            body: "Podemos actualizar esta política periódicamente. Los cambios se publican en esta página. La fecha de última actualización siempre estará visible al inicio de este documento."
           },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 32 }}>

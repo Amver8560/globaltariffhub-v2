@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 /** Botones de cuenta de la portada: si ya hay sesión, llevan al panel. */
-export default function AccountNav({ login, cta, panel }: { login: string; cta: string; panel: string }) {
+export default function AccountNav({ login, cta, panel, loginHref, registerHref }: {
+  login: string; cta: string; panel: string; loginHref: string; registerHref: string;
+}) {
   const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
@@ -20,8 +22,8 @@ export default function AccountNav({ login, cta, panel }: { login: string; cta: 
   if (signedIn) return <Link href="/dashboard" className="gth-btn gth-btn-gold">{panel}</Link>;
   return (
     <>
-      <Link href="/login" className="gth-link-muted">{login}</Link>
-      <Link href="/register" className="gth-btn gth-btn-gold">{cta}</Link>
+      <Link href={loginHref} className="gth-link-muted">{login}</Link>
+      <Link href={registerHref} className="gth-btn gth-btn-gold">{cta}</Link>
     </>
   );
 }

@@ -38,19 +38,19 @@ export default function Privacy() {
           },
           {
             title: "2. What data we collect",
-            body: "We collect: (a) account data: name, email and password (the password is handled by our authentication provider; GTH cannot see it); (b) a record of your consents: which documents you accepted, their version and the date; (c) account usage: your plan and the number of queries made under free access; (d) sign-up source: the link or campaign that brought you here, if any; (e) what you enter in the modules: descriptions, codes, product images and operation data. We use cookies needed to keep you signed in, store your chosen language in your browser and measure visits in aggregate with Vercel Analytics. We do not use advertising cookies."
+            body: "When you create an account we collect your name, your email and your password, which is handled by our authentication provider. We also record the date and version of the documents you accept, whether you choose to receive news, and which site or campaign you came from. When you use the modules we process what you enter (descriptions, images, codes, countries and amounts) and count the queries used. We use cookies that are necessary to keep you signed in, and Vercel Analytics to obtain visit statistics. If you joined the news list without creating an account, we store your email and where you signed up from."
           },
           {
             title: "3. How we use your data",
-            body: "We use your data to: (a) create and manage your account; (b) process your queries and show you the results; (c) apply your plan's limits; (d) send you emails about your account and, only if you authorized it, news about GTH and the Library (you can turn them off from your dashboard or from the link in each email); (e) keep a record of consents; (f) understand overall use of the site and improve it. We do not sell your data."
+            body: "We use your data to: (a) create and manage your account, confirm your email and help you recover access, (b) answer the queries you make in the modules and count the ones you have available, (c) keep a record of the documents you accepted, (d) understand how the site is used and where visits come from, and (e) send you news, only if you agreed to it. You can stop receiving it from your dashboard, through the unsubscribe link in the emails or by writing to us. We do not sell your data."
           },
           {
             title: "4. Third-party services",
-            body: "GTH uses providers that process data on our behalf: (a) Supabase (supabase.com) — accounts, authentication and database; (b) Anthropic (anthropic.com) — artificial intelligence that processes what you enter in the modules, including descriptions and images; (c) Resend (resend.com) — email delivery; (d) Vercel (vercel.com) — website hosting and visit measurement. These providers may process data outside your country. To obtain tariffs we query public sources (WTO, WITS / UNCTAD TRAINS, BrasilAPI), sending only codes and countries, not your personal data. Each provider operates under its own privacy policy. Please avoid including personal data or confidential information in descriptions and images."
+            body: "GTH uses the following third-party providers that may process your data: (a) Supabase (supabase.com) — user account management and authentication; your login credentials are stored on their infrastructure. (b) Anthropic (anthropic.com) — the AI engine that processes the queries you submit through the platform's modules; queries may include product descriptions or images you upload. (c) Resend (resend.com) — delivery of confirmation emails and notifications. (d) Vercel (vercel.com) — website hosting and visit statistics. These providers may process data outside your country. To obtain tariffs we query public sources (WTO, WITS / UNCTAD TRAINS, BrasilAPI), sending only codes and countries, not your personal data. Each provider operates under its own privacy policy. GTH does not sell or share your data with third parties for advertising purposes."
           },
           {
             title: "5. Data retention",
-            body: "We keep your account and consent data while the account is active or until you request its deletion, except for what we must retain by law. GTH does not store in its database the descriptions or images you enter in the modules: they are sent to the artificial intelligence provider to answer the query. You can request deletion of your account by writing to globaltariffhub@gmail.com."
+            body: "We keep your account data for as long as your account is active or until you request its deletion. To delete your account, write to globaltariffhub@gmail.com with the subject line 'Delete account'; to stop receiving news, use the subject line 'Unsubscribe'. GTH does not store in its database the descriptions or images you enter in the modules: they are sent to the artificial intelligence provider to answer the query."
           },
           {
             title: "6. Your rights",
@@ -62,7 +62,7 @@ export default function Privacy() {
           },
           {
             title: "8. Changes to this policy",
-            body: "We may update this policy periodically. Any significant changes will be communicated by email to registered users. The date of last update will always be visible at the top of this document."
+            body: "We may update this policy periodically. Changes are published on this page. The date of last update will always be visible at the top of this document."
           },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 32 }}>

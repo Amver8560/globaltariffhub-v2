@@ -6,10 +6,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import PasswordInput from "@/components/PasswordInput";
 import { Suspense } from "react";
+import { useLang } from "@/lib/useLang";
 
 function LoginInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { lang, tr, withLang, home } = useLang();
   const next = searchParams.get("next") || "/dashboard";
   const urlError = searchParams.get("error");
 
@@ -18,9 +20,9 @@ function LoginInner() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(
     urlError === "expired"
-      ? "Ese enlace venció o ya se usó. Pedí uno nuevo desde «¿Olvidaste tu contraseña?»."
+      ? tr("Ese enlace venció o ya se usó. Pedí uno nuevo desde «¿Olvidaste tu contraseña?».", "That link has expired or was already used. Request a new one from “Forgot your password?”.")
       : urlError === "auth"
-      ? "No pudimos validar el enlace. Volvé a intentar o pedí uno nuevo."
+      ? tr("No pudimos validar el enlace. Volvé a intentar o pedí uno nuevo.", "We couldn't validate the link. Try again or request a new one.")
       : ""
   );
   const [needsConfirm, setNeedsConfirm] = useState(false);
@@ -39,14 +41,14 @@ function LoginInner() {
     if (error) {
       const m = error.message.toLowerCase();
       if (m.includes("invalid login credentials")) {
-        setError("Email o contraseña incorrectos.");
+        setError(tr("Email o contraseña incorrectos.", "Incorrect email or password."));
       } else if (m.includes("email not confirmed") || m.includes("not confirmed")) {
-        setError("Tu email todavía no está confirmado. Revisá tu correo (y la carpeta de spam).");
+        setError(tr("Tu email todavía no está confirmado. Revisá tu correo (y la carpeta de spam).", "Your email isn't confirmed yet. Check your inbox (and spam folder)."));
         setNeedsConfirm(true);
       } else if (m.includes("rate limit") || m.includes("too many")) {
-        setError("Demasiados intentos. Esperá un minuto y probá de nuevo.");
+        setError(tr("Demasiados intentos. Esperá un minuto y probá de nuevo.", "Too many attempts. Wait a minute and try again."));
       } else {
-        setError("No pudimos iniciar sesión. Intentá de nuevo en un momento.");
+        setError(tr("No pudimos iniciar sesión. Intentá de nuevo en un momento.", "We couldn't sign you in. Try again in a moment."));
       }
       setLoading(false);
       return;
@@ -58,7 +60,7 @@ function LoginInner() {
 
   const handleResend = async () => {
     setResendMsg("");
-    if (!email) { setResendMsg("Ingresá tu email arriba primero."); return; }
+    if (!email) { setResendMsg(tr("Ingresá tu email arriba primero.", "Enter your email above first.")); return; }
     const supabase = createClient();
     const { error } = await supabase.auth.resend({
       type: "signup",
@@ -66,8 +68,8 @@ function LoginInner() {
       options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
     });
     setResendMsg(error
-      ? "No se pudo reenviar ahora. Esperá unos minutos e intentá otra vez."
-      : "Listo. Te reenviamos el email de confirmación.");
+      ? tr("No se pudo reenviar ahora. Esperá unos minutos e intentá otra vez.", "We couldn't resend it now. Wait a few minutes and try again.")
+      : tr("Listo. Te reenviamos el email de confirmación.", "Done. We resent the confirmation email."));
   };
 
   const inputStyle: React.CSSProperties = {
@@ -80,14 +82,14 @@ function LoginInner() {
     <div style={{ minHeight: "100vh", background: "#0B1B33", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 24 }}>
 
       {/* Logo */}
-      <Link href="/" style={{ textDecoration: "none", color: "#FFF", marginBottom: 40, display: "flex", alignItems: "center", gap: 10 }}>
+      <Link href={home} style={{ textDecoration: "none", color: "#FFF", marginBottom: 40, display: "flex", alignItems: "center", gap: 10 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg,#3B7BF6,#13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 12, color: "#E3B341", border: "1px solid #E3B341" }}>GTH</div>
         <span style={{ fontWeight: 700, fontSize: 16 }}>Global Tariff Hub</span>
       </Link>
 
       <div style={{ width: "100%", maxWidth: 400, background: "#13294B", borderRadius: 16, padding: 36, border: "1px solid rgba(59,123,246,0.2)" }}>
-        <h1 style={{ fontSize: 22, fontWeight: 800, marginBottom: 6, textAlign: "center" }}>Iniciar sesión</h1>
-        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", textAlign: "center", marginBottom: 28 }}>Accedé a tus módulos de análisis</p>
+        <h1 style={{ fontSize: 22, fontWeight: 800, marginBottom: 6, textAlign: "center" }}>{tr("Iniciar sesión", "Sign in")}</h1>
+        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", textAlign: "center", marginBottom: 28 }}>{tr("Accedé a tus módulos de análisis", "Access your analysis modules")}</p>
 
         <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div>
@@ -96,15 +98,16 @@ function LoginInner() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="tu@email.com"
+              placeholder={tr("tu@email.com", "you@email.com")}
               required
               style={inputStyle}
             />
           </div>
 
           <div>
-            <label style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", display: "block", marginBottom: 6 }}>Contraseña</label>
+            <label style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", display: "block", marginBottom: 6 }}>{tr("Contraseña", "Password")}</label>
             <PasswordInput
+              uiLang={lang}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
@@ -119,7 +122,7 @@ function LoginInner() {
 
           {needsConfirm && (
             <button type="button" onClick={handleResend} style={{ fontSize: 12, color: "#9CC0FF", background: "none", border: "1px solid rgba(59,123,246,0.3)", borderRadius: 8, padding: "8px 12px", cursor: "pointer" }}>
-              Reenviar email de confirmación
+              {tr("Reenviar email de confirmación", "Resend confirmation email")}
             </button>
           )}
           {resendMsg && (
@@ -131,21 +134,21 @@ function LoginInner() {
             disabled={loading}
             style={{ width: "100%", padding: "14px", borderRadius: 10, border: "none", background: loading ? "rgba(59,123,246,0.4)" : "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 15, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", marginTop: 4 }}
           >
-            {loading ? "Ingresando..." : "Ingresar"}
+            {loading ? tr("Ingresando...", "Signing in...") : tr("Ingresar", "Sign in")}
           </button>
         </form>
 
         <div style={{ marginTop: 16, textAlign: "center" }}>
-          <Link href="/recuperar" style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>
-            ¿Olvidaste tu contraseña?
+          <Link href={withLang("/recuperar")} style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>
+            {tr("¿Olvidaste tu contraseña?", "Forgot your password?")}
           </Link>
         </div>
 
         <div style={{ marginTop: 16, textAlign: "center", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 16 }}>
           <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)" }}>
-            ¿No tenés cuenta?{" "}
-            <Link href="/register" style={{ color: "#E3B341", fontWeight: 700, textDecoration: "none" }}>
-              Registrate gratis
+            {tr("¿No tenés cuenta?", "Don't have an account?")}{" "}
+            <Link href={withLang("/register")} style={{ color: "#E3B341", fontWeight: 700, textDecoration: "none" }}>
+              {tr("Registrate gratis", "Sign up free")}
             </Link>
           </p>
         </div>

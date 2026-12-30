@@ -19,6 +19,12 @@ export function useModuleLang(defaultLang: Lang = "es"): [Lang, (l: Lang) => voi
   useEffect(() => {
     let saved: string | null = null;
     try { saved = localStorage.getItem(KEY); } catch { /* idem */ }
+    // ?lang=en (enlaces desde la portada en inglés) manda sobre lo guardado.
+    const param = new URLSearchParams(window.location.search).get("lang");
+    if (param === "en" || param === "es") {
+      saved = param;
+      applyLang(param);
+    }
     const l: Lang = saved === "en" || saved === "es" ? saved : defaultLang;
     document.documentElement.lang = l;
     // Se lee después de hidratar para que servidor y cliente coincidan.
