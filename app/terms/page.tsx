@@ -4,6 +4,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description: "Terms and conditions of use for the Global Tariff Hub platform.",
+  alternates: {
+    canonical: "https://globaltariffhub.com/terms",
+    languages: {
+      "es-AR": "https://globaltariffhub.com/terminos",
+      "en-US": "https://globaltariffhub.com/terms",
+      "x-default": "https://globaltariffhub.com/terminos",
+    },
+  },
 };
 
 export default function Terms() {

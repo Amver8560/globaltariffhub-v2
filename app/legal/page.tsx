@@ -4,6 +4,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Legal Notice",
   description: "Legal notice, limitation of liability and intellectual property rights for Global Tariff Hub.",
+  alternates: {
+    canonical: "https://globaltariffhub.com/legal",
+    languages: {
+      "es-AR": "https://globaltariffhub.com/legales",
+      "en-US": "https://globaltariffhub.com/legal",
+      "x-default": "https://globaltariffhub.com/legales",
+    },
+  },
 };
 
 export default function Legal() {

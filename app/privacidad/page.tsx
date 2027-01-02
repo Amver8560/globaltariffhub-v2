@@ -2,6 +2,14 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Política de Privacidad",
+  alternates: {
+    canonical: "https://globaltariffhub.com/privacidad",
+    languages: {
+      "es-AR": "https://globaltariffhub.com/privacidad",
+      "en-US": "https://globaltariffhub.com/privacy",
+      "x-default": "https://globaltariffhub.com/privacidad",
+    },
+  },
 };
 
 export default function Privacidad() {
