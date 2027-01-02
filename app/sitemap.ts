@@ -14,6 +14,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/legal`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${base}/legal`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
 }
