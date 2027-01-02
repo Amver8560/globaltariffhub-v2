@@ -3,6 +3,8 @@
 import { useState, useEffect, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { useModuleLang, type Lang } from "@/lib/moduleLang";
+import { countryLabel } from "@/lib/countryNames";
 import { exportCIFPDF } from "@/lib/exportPDF";
 import LegalDisclaimer from "@/components/LegalDisclaimer";
 import { buildOpQuery, readOpContext } from "@/lib/opContext";
@@ -14,6 +16,7 @@ import {
   INCOTERM_META,
   ASK_FOR_BASE,
   ALREADY_IN_PRICE,
+  alreadyInPriceLabels,
   type Incoterm,
 } from "@/lib/incoterms";
 import {
@@ -45,8 +48,9 @@ const t = {
     seller_covers: "El vendedor cubre",
     buyer_covers: "El comprador cubre",
     section_price: "Precio comercial cotizado",
-    declared_value: "Precio cotizado",
-    quantity: "Cantidad",
+    declared_value: "Precio total cotizado",
+    declared_help: "Es el total de la operación, no el precio por unidad.",
+    quantity: "Cantidad de unidades (para calcular el costo por unidad)",
     currency: "Moneda",
     section_components: "Componentes a agregar según el Incoterm",
     pre_shipment: "Costos hasta dejar la mercadería lista para el transporte internacional",
@@ -96,8 +100,9 @@ const t = {
     seller_covers: "Seller covers",
     buyer_covers: "Buyer covers",
     section_price: "Quoted commercial price",
-    declared_value: "Quoted price",
-    quantity: "Quantity",
+    declared_value: "Total quoted price",
+    declared_help: "This is the total for the operation, not the price per unit.",
+    quantity: "Number of units (used to work out the cost per unit)",
     currency: "Currency",
     section_components: "Components to add for this Incoterm",
     pre_shipment: "Costs to get the goods ready for international transport",
@@ -139,11 +144,10 @@ const t = {
   },
 };
 
-type Lang = "es" | "en";
 
 function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
   const searchParams = useSearchParams();
-  const [lang, setLang] = useState<Lang>(defaultLang);
+  const [lang, setLang] = useModuleLang(defaultLang);
   const c = t[lang];
 
   // ── Tariff lookup (Bloque 2 — intacto) ──
@@ -390,7 +394,7 @@ function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
           <Link href="/modulo01" style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, textDecoration: "none" }}>{c.back}</Link>
           <div style={{ display: "flex", background: "#13294B", borderRadius: 20, padding: 3, border: "1px solid rgba(59,123,246,0.3)" }}>
             {(["es", "en"] as Lang[]).map((l) => (
-              <button key={l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.5)" }}>{l.toUpperCase()}</button>
+              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.5)" }}>{l.toUpperCase()}</button>
             ))}
           </div>
         </div>
@@ -398,7 +402,7 @@ function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
 
       <main style={{ maxWidth: 1000, margin: "0 auto", padding: "40px 24px 80px" }}>
         <div style={{ marginBottom: 28, textAlign: "center" }}>
-          <span style={{ background: "rgba(59,123,246,0.15)", border: "1px solid rgba(59,123,246,0.4)", borderRadius: 20, padding: "5px 16px", color: "#3B7BF6", fontSize: 12, fontWeight: 600 }}>Módulo 03</span>
+          <span style={{ background: "rgba(59,123,246,0.15)", border: "1px solid rgba(59,123,246,0.4)", borderRadius: 20, padding: "5px 16px", color: "#3B7BF6", fontSize: 12, fontWeight: 600 }}>{lang === "es" ? "Módulo 03" : "Module 03"}</span>
           <h1 style={{ fontSize: 30, fontWeight: 800, marginTop: 14, marginBottom: 6 }}>{c.title}</h1>
           <p style={{ color: "#E3B341", fontSize: 15, fontWeight: 600, maxWidth: 640, margin: "0 auto" }}>{c.subtitle}</p>
         </div>
@@ -429,7 +433,7 @@ function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
                   disabled={rateLoading || !tariffCode}
                   style={{ padding: "10px 20px", borderRadius: 8, border: "none", background: rateLoading || !tariffCode ? "rgba(59,123,246,0.2)" : "rgba(59,123,246,0.85)", color: "#FFF", fontSize: 13, fontWeight: 700, cursor: rateLoading || !tariffCode ? "not-allowed" : "pointer", whiteSpace: "nowrap" }}
                 >
-                  {rateLoading ? "⏳ Buscando..." : lang === "es" ? "🔍 Buscar arancel" : "🔍 Look up tariff"}
+                  {rateLoading ? (lang === "es" ? "⏳ Buscando..." : "⏳ Searching...") : lang === "es" ? "🔍 Buscar arancel" : "🔍 Look up tariff"}
                 </button>
               </div>
               <div className="gth-stack" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
@@ -437,14 +441,14 @@ function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
                   <label style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", display: "block", marginBottom: 4 }}>{lang === "es" ? "País de origen" : "Origin country"}</label>
                   <select value={origin} onChange={(e) => setOrigin(e.target.value)} style={{ ...inputStyle }}>
                     <option value="">{lang === "es" ? "— Origen —" : "— Origin —"}</option>
-                    {["Argentina","Brasil","Uruguay","Paraguay","Chile","Bolivia","Perú","Colombia","Ecuador","México","Estados Unidos","Canadá","España","Alemania","Francia","Italia","China","Japón","Corea del Sur","India","Australia","Reino Unido"].map(co => <option key={co} value={co}>{co}</option>)}
+                    {["Argentina","Brasil","Uruguay","Paraguay","Chile","Bolivia","Perú","Colombia","Ecuador","México","Estados Unidos","Canadá","España","Alemania","Francia","Italia","China","Japón","Corea del Sur","India","Australia","Reino Unido"].map(co => <option key={co} value={co}>{countryLabel(co, lang)}</option>)}
                   </select>
                 </div>
                 <div>
                   <label style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", display: "block", marginBottom: 4 }}>{lang === "es" ? "País de destino *" : "Destination country *"}</label>
                   <select value={destination} onChange={(e) => setDestination(e.target.value)} style={{ ...inputStyle, borderColor: !destination ? "rgba(239,68,68,0.4)" : "rgba(59,123,246,0.3)" }}>
                     <option value="">{lang === "es" ? "— Destino —" : "— Destination —"}</option>
-                    {["Argentina","Brasil","Uruguay","Paraguay","Chile","Bolivia","Perú","Colombia","Ecuador","México","Estados Unidos","Canadá","España","Alemania","Francia","Italia","China","Japón","Corea del Sur","India","Australia","Reino Unido"].map(co => <option key={co} value={co}>{co}</option>)}
+                    {["Argentina","Brasil","Uruguay","Paraguay","Chile","Bolivia","Perú","Colombia","Ecuador","México","Estados Unidos","Canadá","España","Alemania","Francia","Italia","China","Japón","Corea del Sur","India","Australia","Reino Unido"].map(co => <option key={co} value={co}>{countryLabel(co, lang)}</option>)}
                   </select>
                 </div>
               </div>
@@ -506,8 +510,8 @@ function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
               {meta && (
                 <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 8, padding: "12px 14px" }}>
                   <p style={{ fontSize: 13, fontWeight: 700, marginBottom: 6, color: "#FFFFFF" }}>{meta.code} — {lang === "es" ? meta.name_es : meta.name_en}</p>
-                  <p style={{ fontSize: 12, color: "#2FB380", marginBottom: 4 }}>📤 {c.seller_covers}: {meta.seller_es}</p>
-                  <p style={{ fontSize: 12, color: "#E3B341", marginBottom: meta.scope_note_es ? 4 : 0 }}>📥 {c.buyer_covers}: {meta.buyer_es}</p>
+                  <p style={{ fontSize: 12, color: "#2FB380", marginBottom: 4 }}>📤 {c.seller_covers}: {lang === "es" ? meta.seller_es : meta.seller_en}</p>
+                  <p style={{ fontSize: 12, color: "#E3B341", marginBottom: meta.scope_note_es ? 4 : 0 }}>📥 {c.buyer_covers}: {lang === "es" ? meta.buyer_es : meta.buyer_en}</p>
                   {meta.scope_note_es && (
                     <p style={{ fontSize: 11, color: "rgba(255,255,255,0.45)" }}>ℹ {lang === "es" ? meta.scope_note_es : meta.scope_note_en}</p>
                   )}
@@ -522,11 +526,14 @@ function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
                 <div>
                   <label style={labelStyle}>{c.declared_value}{meta ? ` (${meta.code})` : ""}{fx.currency ? ` · ${fx.currency}` : ""}</label>
                   <input type="number" value={declaredValue} onChange={(e) => setDeclaredValue(e.target.value)} placeholder="10000" style={inputStyle} />
+                  <p style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", marginTop: 4 }}>{c.declared_help}</p>
                 </div>
                 <div>
                   <label style={labelStyle}>{c.currency}</label>
                   <select value={fx.currency} onChange={(e) => fx.setCurrency(e.target.value)} style={{ ...inputStyle, cursor: "pointer" }}>
-                    {FX_CURRENCIES.map((cu) => <option key={cu}>{cu}</option>)}
+                    {/* Sin opción vacía el navegador mostraba "USD" aunque no hubiera moneda elegida. */}
+                    {!fx.currency && <option value="">{lang === "es" ? "— Elegí —" : "— Choose —"}</option>}
+                    {FX_CURRENCIES.map((cu) => <option key={cu} value={cu}>{cu}</option>)}
                   </select>
                 </div>
               </div>
@@ -543,7 +550,7 @@ function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
 
                 {alreadyInPrice.length > 0 && (
                   <div style={{ background: "rgba(47,179,128,0.07)", border: "1px solid rgba(47,179,128,0.2)", borderRadius: 8, padding: "10px 12px", marginBottom: 14 }}>
-                    <p style={{ fontSize: 11.5, color: "#2FB380", lineHeight: 1.5 }}>✓ {c.already_in_price}: {alreadyInPrice.join(" · ")}</p>
+                    <p style={{ fontSize: 11.5, color: "#2FB380", lineHeight: 1.5 }}>✓ {c.already_in_price}: {alreadyInPriceLabels(alreadyInPrice, lang).join(" · ")}</p>
                   </div>
                 )}
 
@@ -636,12 +643,15 @@ function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
 
                 <div style={{ background: "linear-gradient(135deg, #13294B, #0B1B33)", borderRadius: 16, padding: 24, border: "1px solid rgba(227,179,65,0.3)", marginBottom: 16 }}>
                   <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 4 }}>
-                    {c.section_result} · {meta.code} — {cur}
+                    {c.section_result} · {meta.code}{cur ? ` — ${cur}` : ""}
                   </p>
                   {result.scope_note_es && (
                     <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 10 }}>ℹ {lang === "es" ? result.scope_note_es : result.scope_note_en}</p>
                   )}
-                  {fx.currency !== "USD" && (
+                  {!fx.currency && (
+                    <p style={{ fontSize: 12, color: "#E3B341", marginBottom: 10, lineHeight: 1.5 }}>⚠ {lang === "es" ? "Elegí la moneda del precio para completar el informe." : "Choose the price currency to complete the report."}</p>
+                  )}
+                  {fx.currency && fx.currency !== "USD" && (
                     fx.fxRate ? (
                       <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 8, lineHeight: 1.6 }}>
                         {lang === "es" ? "Cotización de referencia (sólo para el equivalente en USD): " : "Reference rate (only for the USD equivalent): "}1 USD = {fx.fxRate.toLocaleString("es-AR", { maximumFractionDigits: 4 })} {fx.currency}
@@ -655,14 +665,14 @@ function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
                   {/* Ya incluido en el precio */}
                   {result.already_in_price.length > 0 && (
                     <p style={{ fontSize: 11.5, color: "rgba(255,255,255,0.5)", marginBottom: 10, lineHeight: 1.5 }}>
-                      ✓ {lang === "es" ? "Ya en el precio según" : "Already in the price for"} {meta.code}: {result.already_in_price.join(" · ")} — {lang === "es" ? "no se vuelve a sumar" : "not added again"}.
+                      ✓ {lang === "es" ? "Ya en el precio según" : "Already in the price for"} {meta.code}: {alreadyInPriceLabels(result.already_in_price, lang).join(" · ")} — {lang === "es" ? "no se vuelve a sumar" : "not added again"}.
                     </p>
                   )}
 
                   {/* Componentes agregados a la base */}
                   {result.added_to_base.map((li) => (
                     <div key={li.key} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-                      <span style={{ fontSize: 12.5, color: "rgba(255,255,255,0.6)" }}>+ {li.label_es}</span>
+                      <span style={{ fontSize: 12.5, color: "rgba(255,255,255,0.6)" }}>+ {lang === "es" ? li.label_es : li.label_en}</span>
                       <span style={{ fontSize: 12.5, fontWeight: 600 }}>{cur} {fmt(li.amount)}</span>
                     </div>
                   ))}
@@ -678,14 +688,14 @@ function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
                   {result.missing_base_components.length > 0 && (
                     <div style={{ background: "rgba(227,179,65,0.1)", border: "1px solid rgba(227,179,65,0.3)", borderRadius: 8, padding: "10px 12px", marginBottom: 12 }}>
                       <p style={{ fontSize: 11.5, color: "#E3B341", lineHeight: 1.5 }}>
-                        {c.not_informed}: {result.missing_base_components.join(", ")}. {lang === "es" ? "La estimación puede variar al incorporarlo(s). No se asume ningún valor." : "The estimate may change once added. No value is assumed."}
+                        {c.not_informed}: {(lang === "es" ? result.missing_base_components : result.missing_base_components_en).join(", ")}. {lang === "es" ? "La estimación puede variar al incorporarlo(s). No se asume ningún valor." : "The estimate may change once added. No value is assumed."}
                       </p>
                     </div>
                   )}
 
                   {/* Arancel + estimación */}
                   {result.completeness === "not_computable" ? (
-                    <p style={{ fontSize: 12.5, color: "#e2e8f0", lineHeight: 1.6 }}>{result.note_es}</p>
+                    <p style={{ fontSize: 12.5, color: "#e2e8f0", lineHeight: 1.6 }}>{lang === "es" ? result.note_es : result.note_en}</p>
                   ) : (
                     <>
                       <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
@@ -703,7 +713,7 @@ function ModuloInner({ defaultLang = "es" }: { defaultLang?: Lang }) {
                         {fx.usdEquiv(result.operation_estimate ?? 0) && <p style={{ fontSize: 11.5, color: "rgba(255,255,255,0.45)", marginTop: 4 }}>≈ {fx.usdEquiv(result.operation_estimate ?? 0)} {lang === "es" ? "(equivalente de referencia)" : "(reference equivalent)"}</p>}
                       </div>
                       {result.completeness === "partial" && (
-                        <p style={{ fontSize: 11, color: "#E3B341", marginTop: 8, lineHeight: 1.5 }}>{result.note_es}</p>
+                        <p style={{ fontSize: 11, color: "#E3B341", marginTop: 8, lineHeight: 1.5 }}>{lang === "es" ? result.note_es : result.note_en}</p>
                       )}
 
                       {/* Preferencial */}

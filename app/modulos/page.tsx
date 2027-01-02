@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
+import { useModuleLang, type Lang } from "@/lib/moduleLang";
 
-type Lang = "es" | "en";
 
 const t = {
   es: {
@@ -30,7 +29,7 @@ const MODULES = {
   es: [
     {
       href: "/modulo01", badge: "Módulo 01", icon: "🔍",
-      question: "¿Qué impuestos paga este producto?",
+      question: "¿Qué arancel paga este producto?",
       title: "Clasificación Arancelaria con IA",
       desc: "Encontrá el código HS / NCM / TARIC de tu producto y su arancel de referencia por país, con los acuerdos comerciales aplicables.",
       color: "#3B7BF6", bg: "rgba(59,123,246,0.12)", border: "rgba(59,123,246,0.4)",
@@ -44,23 +43,23 @@ const MODULES = {
     },
     {
       href: "/modulo03", badge: "Módulo 03", icon: "📦",
-      question: "¿Cuánto cuesta realmente traerlo?",
+      question: "¿Cuánto podría costar traerlo?",
       title: "Calculadora CIF",
-      desc: "Calculá el costo CIF con flete, seguro y todos los tributos de importación desglosados por país de destino.",
+      desc: "Estimá el costo de la operación con precio, flete, seguro y arancel según el Incoterm. No incluye IVA ni otros impuestos internos.",
       color: "#E3B341", bg: "rgba(227,179,65,0.12)", border: "rgba(227,179,65,0.4)",
     },
     {
       href: "/modulo04", badge: "Módulo 04", icon: "💡",
       question: "¿Conviene el negocio?",
       title: "Viabilidad de Importación",
-      desc: "Subí una foto o descripción y obtené costo nacionalizado, margen estimado y precio de venta sugerido para decidir si el negocio cierra.",
+      desc: "Subí una foto o descripción y obtené costo estimado con arancel, margen antes de impuestos internos y precio de venta sugerido.",
       color: "#a855f7", bg: "rgba(168,85,247,0.12)", border: "rgba(168,85,247,0.4)",
     },
   ],
   en: [
     {
       href: "/modulo01", badge: "Module 01", icon: "🔍",
-      question: "What taxes does this product pay?",
+      question: "What tariff does this product pay?",
       title: "AI Tariff Classification",
       desc: "Find your product's HS / NCM / TARIC code and its reference tariff by country, with the applicable trade agreements.",
       color: "#3B7BF6", bg: "rgba(59,123,246,0.12)", border: "rgba(59,123,246,0.4)",
@@ -74,23 +73,24 @@ const MODULES = {
     },
     {
       href: "/modulo03", badge: "Module 03", icon: "📦",
-      question: "What does it really cost to bring it in?",
+      question: "What could it cost to bring it in?",
       title: "CIF Calculator",
-      desc: "Calculate CIF cost with freight, insurance and every import tax broken down by destination country.",
+      desc: "Estimate the operation cost with price, freight, insurance and tariff based on the Incoterm. VAT and other internal taxes are not included.",
       color: "#E3B341", bg: "rgba(227,179,65,0.12)", border: "rgba(227,179,65,0.4)",
     },
     {
       href: "/modulo04", badge: "Module 04", icon: "💡",
       question: "Is the business worth it?",
       title: "Import Viability",
-      desc: "Upload a photo or description and get landed cost, estimated margin and suggested sale price to decide if the deal makes sense.",
+      desc: "Upload a photo or description and get an estimated cost including the tariff, margin before internal taxes and a suggested sale price.",
       color: "#a855f7", bg: "rgba(168,85,247,0.12)", border: "rgba(168,85,247,0.4)",
     },
   ],
 };
 
 export default function ModulosPage() {
-  const [lang, setLang] = useState<Lang>("es");
+  const [lang, setLang] = useModuleLang("es");
+  const home = lang === "en" ? "/en" : "/";
   const c = t[lang];
   const mods = MODULES[lang];
 
@@ -99,15 +99,15 @@ export default function ModulosPage() {
 
       {/* Navbar */}
       <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 40px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#FFFFFF" }}>
+        <Link href={home} style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#FFFFFF" }}>
           <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg, #3B7BF6, #13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, color: "#E3B341", border: "1px solid #E3B341" }}>GTH</div>
           <span style={{ fontWeight: 700, fontSize: 18 }}>Global Tariff Hub</span>
         </Link>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <Link href="/" style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, textDecoration: "none" }}>{c.back_home}</Link>
+          <Link href={home} style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, textDecoration: "none" }}>{c.back_home}</Link>
           <div style={{ display: "flex", background: "#13294B", borderRadius: 20, padding: 3, border: "1px solid rgba(59,123,246,0.3)" }}>
             {(["es", "en"] as Lang[]).map((l) => (
-              <button key={l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.5)" }}>{l.toUpperCase()}</button>
+              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.5)" }}>{l.toUpperCase()}</button>
             ))}
           </div>
         </div>

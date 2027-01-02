@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { PUBLIC_ACCESS_MODE } from "@/lib/accessMode";
+import AccountNav from "@/components/AccountNav";
+import PageLang from "@/components/PageLang";
 
 // ─────────────────────────────────────────────────────────────
 // GTH — Home (Server Component, SSR completo para rastreo/SEO).
@@ -35,6 +37,7 @@ const T = {
     ] as [string, string][],
     nav_login: "Iniciar sesión",
     nav_cta: "Crear cuenta →",
+    nav_panel: "Ir a mi panel →",
 
     hero_eyebrow_open: "ACCESO ANTICIPADO · GRATIS POR TIEMPO LIMITADO",
     hero_eyebrow_closed: "PRÓXIMO LANZAMIENTO",
@@ -50,7 +53,7 @@ const T = {
     cta_primary_closed: "Quiero conocer el lanzamiento →",
     cta_secondary: "Ver cómo funciona ↓",
     cta_microcopy_open:
-      "Acceso gratuito por tiempo limitado · Creá tu cuenta y explorá la plataforma",
+      "Acceso anticipado gratuito · 3 consultas incluidas al crear tu cuenta",
     cta_microcopy_closed: "Registrate para recibir novedades del lanzamiento",
 
     steps: [
@@ -82,8 +85,8 @@ const T = {
         "Indicás el país desde donde exportás y el país de destino. GTH ayuda a identificar requisitos de entrada, restricciones y documentación que puede ser necesaria para analizar la operación.",
       ],
       [
-        "¿Qué impuestos tendría?",
-        "Según el país de destino y la clasificación arancelaria del producto, GTH permite explorar aranceles, impuestos y otros tributos que pueden afectar la operación.",
+        "¿Qué arancel tendría?",
+        "Según el país de destino y la clasificación arancelaria del producto, GTH muestra el arancel de referencia y, si hay un acuerdo, la tasa preferencial. Los impuestos internos, como el IVA, se consultan aparte.",
       ],
       [
         "¿Necesito certificados?",
@@ -94,8 +97,8 @@ const T = {
         "GTH permite explorar restricciones y tratamientos especiales vinculados al producto y al corredor origen-destino, incluyendo licencias, cuotas u otras condiciones cuando corresponda.",
       ],
       [
-        "¿Cuál sería el costo total?",
-        "La Calculadora CIF permite estimar el costo de la operación incorporando variables como precio de compra, flete, seguro, aranceles, tributos y tipo de cambio utilizado en el cálculo.",
+        "¿Cuánto podría costar?",
+        "La Calculadora CIF permite estimar el costo de la operación a partir del precio de compra, el flete, el seguro y el arancel, según el Incoterm. No incluye IVA ni otros impuestos internos.",
       ],
       [
         "¿Hay beneficios arancelarios disponibles?",
@@ -118,9 +121,9 @@ const T = {
         href: "/modulo01",
         color: C.blueBright,
         name: "Clasificación Arancelaria de Productos con IA",
-        question: "¿Qué impuestos paga este producto?",
+        question: "¿Qué arancel paga este producto?",
         copy:
-          "Subí una foto o describí el producto. GTH utiliza inteligencia artificial para ayudarte a identificar su clasificación arancelaria, explorar impuestos, documentación y posibles beneficios aplicables a la operación.",
+          "Subí una foto o describí el producto. GTH utiliza inteligencia artificial para ayudarte a identificar su clasificación arancelaria, explorar el arancel, la documentación y los posibles beneficios aplicables a la operación.",
         tags: ["HS Code", "NCM Mercosur", "TARIC Europa", "Acuerdos Comerciales"],
       },
       {
@@ -138,8 +141,8 @@ const T = {
         name: "Calculadora CIF",
         question: "¿Cuánto podría costar traerlo?",
         copy:
-          "El precio del proveedor es solo una parte de la operación. La Calculadora CIF permite estimar el costo incorporando precio, flete, seguro, aranceles, tributos y otras variables aplicables.",
-        tags: ["Incoterms", "CIF", "FOB", "Costo nacionalizado"],
+          "El precio del proveedor es solo una parte de la operación. La Calculadora CIF permite estimar el costo con precio, flete, seguro y arancel. No incluye IVA ni otros impuestos internos.",
+        tags: ["Incoterms", "CIF", "FOB", "Arancel"],
       },
       {
         href: "/modulo04",
@@ -214,12 +217,12 @@ const T = {
     final_eyebrow_closed: "PRÓXIMO LANZAMIENTO",
     final_h2: "Explorá Global Tariff Hub",
     final_p_open:
-      "Durante esta apertura anticipada podés crear tu cuenta y recorrer gratuitamente la plataforma.",
+      "Durante esta apertura anticipada podés crear tu cuenta y usar 3 consultas gratuitas en cualquiera de los módulos.",
     final_p_closed:
       "Global Tariff Hub se encuentra en preparación para su lanzamiento. Conocé cómo funciona y registrate para recibir novedades.",
     final_btn_open: "Crear cuenta y explorar →",
     final_btn_closed: "Quiero conocer el lanzamiento →",
-    final_micro_open: "Acceso gratuito por tiempo limitado · Sin tarjeta de crédito",
+    final_micro_open: "3 consultas gratis · Sin tarjeta de crédito",
     final_micro_closed: "Te avisamos cuando abra la plataforma",
 
     closing_a: "Nuestra misión no es calcular aranceles.",
@@ -242,12 +245,13 @@ const T = {
       ["#como-funciona", "How it works"],
       ["#modulos", "Modules"],
       ["#para-quien", "Who it's for"],
-      ["/biblioteca", "Library"],
+      ["/biblioteca", "Library (in Spanish)"],
       ["#fuentes", "Sources"],
       ["#mision", "Our mission"],
     ] as [string, string][],
     nav_login: "Sign in",
     nav_cta: "Create account →",
+    nav_panel: "Go to my dashboard →",
 
     hero_eyebrow_open: "EARLY ACCESS · FREE FOR A LIMITED TIME",
     hero_eyebrow_closed: "UPCOMING LAUNCH",
@@ -262,7 +266,7 @@ const T = {
     cta_primary_open: "Explore GTH →",
     cta_primary_closed: "Get launch updates →",
     cta_secondary: "See how it works ↓",
-    cta_microcopy_open: "Free access for a limited time · Create your account and explore the platform",
+    cta_microcopy_open: "Free early access · 3 queries included when you create your account",
     cta_microcopy_closed: "Sign up to receive launch updates",
 
     steps: [
@@ -294,8 +298,8 @@ const T = {
         "You indicate the country you export from and the destination country. GTH helps identify entry requirements, restrictions and documentation that may be needed to analyze the operation.",
       ],
       [
-        "What taxes would apply?",
-        "Based on the destination country and the product's tariff classification, GTH lets you explore tariffs, taxes and other charges that may affect the operation.",
+        "What tariff would apply?",
+        "Based on the destination country and the product's tariff classification, GTH shows the reference tariff and, where an agreement exists, the preferential rate. Internal taxes such as VAT need to be checked separately.",
       ],
       [
         "Do I need certificates?",
@@ -306,8 +310,8 @@ const T = {
         "GTH lets you explore restrictions and special treatments linked to the product and the origin-destination corridor, including licenses, quotas or other conditions where applicable.",
       ],
       [
-        "What would the total cost be?",
-        "The CIF Calculator lets you estimate the operation cost incorporating variables such as purchase price, freight, insurance, tariffs, taxes and the exchange rate used in the calculation.",
+        "What could it cost?",
+        "The CIF Calculator lets you estimate the operation cost from the purchase price, freight, insurance and tariff, based on the Incoterm. It does not include VAT or other internal taxes.",
       ],
       [
         "Are there tariff benefits available?",
@@ -330,9 +334,9 @@ const T = {
         href: "/modulo01",
         color: C.blueBright,
         name: "AI Product Tariff Classification",
-        question: "What taxes does this product pay?",
+        question: "What tariff does this product pay?",
         copy:
-          "Upload a photo or describe the product. GTH uses artificial intelligence to help you identify its tariff classification and explore taxes, documentation and potential benefits that apply to the operation.",
+          "Upload a photo or describe the product. GTH uses artificial intelligence to help you identify its tariff classification and explore the tariff, documentation and potential benefits that apply to the operation.",
         tags: ["HS Code", "NCM Mercosur", "TARIC Europe", "Trade Agreements"],
       },
       {
@@ -350,8 +354,8 @@ const T = {
         name: "CIF Calculator",
         question: "What could it cost to bring it in?",
         copy:
-          "The supplier price is only part of the operation. The CIF Calculator lets you estimate the cost incorporating price, freight, insurance, tariffs, taxes and other applicable variables.",
-        tags: ["Incoterms", "CIF", "FOB", "Landed cost"],
+          "The supplier price is only part of the operation. The CIF Calculator lets you estimate the cost with price, freight, insurance and tariff. It does not include VAT or other internal taxes.",
+        tags: ["Incoterms", "CIF", "FOB", "Tariff"],
       },
       {
         href: "/modulo04",
@@ -420,17 +424,17 @@ const T = {
     lib_eyebrow: "LIBRARY",
     lib_h2: "GTH Digital Library",
     lib_p: "Knowledge to understand, explore and evaluate international trade operations.",
-    lib_cta: "Go to the Library →",
+    lib_cta: "Go to the Library (in Spanish) →",
 
     final_eyebrow_open: "EARLY ACCESS",
     final_eyebrow_closed: "UPCOMING LAUNCH",
     final_h2: "Explore Global Tariff Hub",
-    final_p_open: "During this early opening you can create your account and explore the platform for free.",
+    final_p_open: "During this early opening you can create your account and use 3 free queries across any of the modules.",
     final_p_closed:
       "Global Tariff Hub is being prepared for launch. Learn how it works and sign up to get updates.",
     final_btn_open: "Create account and explore →",
     final_btn_closed: "Get launch updates →",
-    final_micro_open: "Free access for a limited time · No credit card",
+    final_micro_open: "3 free queries · No credit card",
     final_micro_closed: "We'll let you know when the platform opens",
 
     closing_a: "Our mission is not to calculate tariffs.",
@@ -439,8 +443,8 @@ const T = {
     footer_links: [
       ["/privacy", "Privacy"],
       ["/terms", "Terms"],
-      ["/legales", "Legal Notice"],
-      ["/biblioteca", "Library"],
+      ["/legal", "Legal Notice"],
+      ["/biblioteca", "Library (in Spanish)"],
     ] as [string, string][],
     footer_copy: `© ${new Date().getFullYear()} Global Tariff Hub. All rights reserved.`,
     footer_disclaimer:
@@ -451,10 +455,12 @@ const T = {
 export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
   const t = T[lang];
   const open = PUBLIC_ACCESS_MODE;
-  const otherLangHref = lang === "es" ? "/en" : "/";
+  // Las pantallas de cuenta y /modulos toman el idioma de ?lang=en
+  const loc = (href: string) => (lang === "en" ? `${href}?lang=en` : href);
 
   return (
-    <div className="gth-home">
+    <div className="gth-home" lang={lang}>
+      <PageLang lang={lang} remember />
       <style>{CSS}</style>
 
       {/* ── Header ─────────────────────────────── */}
@@ -475,11 +481,10 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
 
         <div className="gth-nav-actions">
           <div className="gth-lang">
-            <Link href={lang === "es" ? "/" : "/en"} aria-current={lang === "es" ? "page" : undefined} className={lang === "es" ? "on" : ""}>ES</Link>
-            <Link href={otherLangHref} aria-current={lang === "en" ? "page" : undefined} className={lang === "en" ? "on" : ""}>EN</Link>
+            <Link href="/" aria-current={lang === "es" ? "page" : undefined} className={lang === "es" ? "on" : ""}>ES</Link>
+            <Link href="/en" aria-current={lang === "en" ? "page" : undefined} className={lang === "en" ? "on" : ""}>EN</Link>
           </div>
-          <Link href="/login" className="gth-link-muted">{t.nav_login}</Link>
-          <Link href="/register" className="gth-btn gth-btn-gold">{t.nav_cta}</Link>
+          <AccountNav login={t.nav_login} cta={t.nav_cta} panel={t.nav_panel}  loginHref={loc("/login")} registerHref={loc("/register")} />
         </div>
       </header>
 
@@ -494,7 +499,7 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
             <p className="gth-signature">{t.signature}</p>
 
             <div className="gth-hero-ctas">
-              <Link href="/register" className="gth-btn gth-btn-primary">{open ? t.cta_primary_open : t.cta_primary_closed}</Link>
+              <Link href={loc("/register")} className="gth-btn gth-btn-primary">{open ? t.cta_primary_open : t.cta_primary_closed}</Link>
               <a href="#como-funciona" className="gth-btn gth-btn-ghost">{t.cta_secondary}</a>
             </div>
             <p className="gth-microcopy">{open ? t.cta_microcopy_open : t.cta_microcopy_closed}</p>
@@ -570,7 +575,7 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
 
             <div className="gth-modgrid">
               {t.modules.map((m) => (
-                <Link key={m.href} href={m.href} className="gth-modcard" style={{ borderColor: m.color + "55" }}>
+                <Link key={m.href} href={loc(m.href)} className="gth-modcard" style={{ borderColor: m.color + "55" }}>
                   <p className="gth-mod-q" style={{ color: m.color }}>{m.question}</p>
                   <h3>{m.name}</h3>
                   <p className="gth-mod-copy">{m.copy}</p>
@@ -585,7 +590,7 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
             </div>
 
             <div className="gth-center">
-              <Link href="/modulos" className="gth-btn gth-btn-ghost gth-btn-gold-outline">{t.mod_cta}</Link>
+              <Link href={loc("/modulos")} className="gth-btn gth-btn-ghost gth-btn-gold-outline">{t.mod_cta}</Link>
             </div>
           </div>
         </section>
@@ -680,7 +685,7 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
             <p className="gth-eyebrow">{open ? t.final_eyebrow_open : t.final_eyebrow_closed}</p>
             <h2>{t.final_h2}</h2>
             <p>{open ? t.final_p_open : t.final_p_closed}</p>
-            <Link href="/register" className="gth-btn gth-btn-gold">{open ? t.final_btn_open : t.final_btn_closed}</Link>
+            <Link href={loc("/register")} className="gth-btn gth-btn-gold">{open ? t.final_btn_open : t.final_btn_closed}</Link>
             <p className="gth-microcopy">{open ? t.final_micro_open : t.final_micro_closed}</p>
           </div>
         </section>
@@ -716,9 +721,9 @@ export default function HomeContent({ lang = "es" }: { lang?: Lang }) {
 
 const CSS = `
 .gth-home{background:${C.bg};color:${C.white};font-family:var(--font-inter),'Helvetica Neue',Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-.gth-home a{color:inherit;text-decoration:none}
-.gth-home h1,.gth-home h2,.gth-home h3{margin:0;letter-spacing:-0.5px}
-.gth-home p{margin:0}
+:where(.gth-home) a{color:inherit;text-decoration:none}
+:where(.gth-home) h1,:where(.gth-home) h2,:where(.gth-home) h3{margin:0;letter-spacing:-0.5px}
+:where(.gth-home) p{margin:0}
 
 .gth-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 48px;border-bottom:1px solid ${C.border};background:rgba(11,27,51,0.97);position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);flex-wrap:wrap}
 .gth-logo{display:flex;align-items:center;gap:10px}
@@ -731,7 +736,7 @@ const CSS = `
 .gth-lang{display:flex;background:rgba(255,255,255,0.06);border-radius:20px;padding:3px;border:1px solid ${C.border}}
 .gth-lang a{padding:3px 10px;border-radius:16px;font-size:11px;font-weight:700;color:${C.textMuted}}
 .gth-lang a.on{background:${C.blue};color:${C.white}}
-.gth-link-muted{font-size:13px;color:${C.textMuted}}
+.gth-link-muted{font-size:13px;color:${C.textSec}}
 .gth-link-muted:hover{color:${C.white}}
 .gth-btn{display:inline-block;border-radius:8px;font-weight:700;cursor:pointer;transition:opacity .15s}
 .gth-btn:hover{opacity:.9}
@@ -762,7 +767,7 @@ const CSS = `
 .gth-narrow{max-width:820px;margin:0 auto}
 .gth-wide{max-width:1160px;margin:0 auto}
 .gth-section h2{font-size:clamp(22px,3vw,32px);font-weight:800;margin-bottom:18px}
-.gth-section p{font-size:16px;color:${C.textSec};line-height:1.8;margin-bottom:14px}
+:where(.gth-section) p{font-size:16px;color:${C.textSec};line-height:1.8;margin-bottom:14px}
 .gth-lead{max-width:720px}
 .gth-why h2{font-size:clamp(22px,3vw,30px)}
 .gth-why-key{color:${C.white};font-weight:600;border-left:3px solid ${C.borderGold};padding-left:16px;margin-top:8px}
@@ -828,13 +833,20 @@ const CSS = `
 .gth-footer-copy{max-width:1160px;margin:20px auto 6px;font-size:11px;color:rgba(255,255,255,0.4)}
 .gth-footer-disclaimer{max-width:1160px;margin:0 auto;font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6}
 
+@media (max-width:1240px){
+  .gth-nav{padding:14px 24px;gap:12px}
+  .gth-nav-links{gap:16px;font-size:12.5px}
+  .gth-nav .gth-logo-tag{display:none}
+}
 @media (max-width:1024px){
   .gth-nav{padding:14px 24px}
   .gth-section{padding:56px 24px}
   .gth-hero{padding:48px 24px 40px}
 }
-@media (max-width:860px){
+@media (max-width:960px){
   .gth-nav-links{display:none}
+}
+@media (max-width:860px){
   .gth-hero{grid-template-columns:1fr;gap:28px}
   .gth-hero-img{order:-1}
   .gth-hero-img img{max-width:360px}

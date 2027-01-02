@@ -28,6 +28,7 @@ export type TariffBasis =
 export interface TariffSourceRef {
   id: string;                   // "WTO.HS_A_0010", "WITS.TRN", "EU.TARIC.table", "EU.TARIC.portal"
   name: string;                 // etiqueta legible
+  name_en?: string;
   kind: "api" | "table" | "scrape" | "user" | "none";
   retrieved_at?: string;        // ISO — cuándo GTH obtuvo el dato
   url?: string;
@@ -64,6 +65,9 @@ export interface TariffDatum {
   confidence: TariffConfidence; // interno; la UI muestra `status`
   requires_validation: boolean;
   note?: string;
+  note_en?: string;
+  /** Cambio normativo conocido que la tasa puede no reflejar. Se muestra destacado. */
+  alert?: { es: string; en: string };
 }
 
 // ── deriveConfidence — factores verificables, nunca la IA ─────
@@ -110,7 +114,7 @@ export function deriveConfidence(f: ConfidenceFactors): TariffConfidence {
 }
 
 // ── Constructores ────────────────────────────────────────────
-export function notDetermined(country: string, note: string): TariffDatum {
+export function notDetermined(country: string, note: string, note_en?: string): TariffDatum {
   return {
     value: null,
     unit: "%",
@@ -123,6 +127,7 @@ export function notDetermined(country: string, note: string): TariffDatum {
     confidence: { level: "low", rationale: "No hay dato sobre el cual evaluar confianza." },
     requires_validation: true,
     note,
+    note_en,
   };
 }
 

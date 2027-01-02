@@ -7,7 +7,13 @@ Actualizar cuando haya cambios normativos.
 
 ## 🇦🇷 Argentina — Sistema de Importaciones
 
-### Cambios al sistema de importaciones (SIRA → SEDI)
+### SITUACIÓN VIGENTE (revisado 30/12/2026)
+- **El SEDI fue derogado** desde el 26/02/2025: Resolución General Conjunta ARCA–SIC 5651/2025 (https://www.boletinoficial.gob.ar/detalleAviso/primera/321841/1).
+- No hay SIRA, SIMI, SEDI ni licencias automáticas / no automáticas. Se importa con el despacho de importación (SIM, ARCA).
+- **Decreto 236/2025** (vigente 31/03/2025): confecciones y calzado de 35% a 20%, tejidos de 26% a 18%, hilados a 12–16%. Los anexos por posición están en el Boletín Oficial.
+- En el código, estas notas viven en `lib/regulatoryNotes.ts`: actualizar ahí cuando cambie la norma.
+
+### Histórico: cambios al sistema de importaciones (SIRA → SEDI)
 - **URL:** https://www.argentina.gob.ar/noticias/cambios-en-el-sistema-de-importaciones
 - **Organismo:** Secretaría de Comercio / AFIP / Banco Central (BCRA)
 - **Fecha referencia:** Junio 2026

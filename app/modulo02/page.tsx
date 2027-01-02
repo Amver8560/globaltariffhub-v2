@@ -3,6 +3,8 @@
 import { useState, useEffect, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { useModuleLang, type Lang } from "@/lib/moduleLang";
+import { countryLabel } from "@/lib/countryNames";
 import { exportCertificatePDF } from "@/lib/exportPDF";
 import LegalDisclaimer from "@/components/LegalDisclaimer";
 import { getTradeAgreement } from "@/lib/tradeAgreements";
@@ -20,6 +22,8 @@ const COUNTRIES = [
 
 const AGREEMENTS = ["MERCOSUR", "TLC", "SGP", "Automático"];
 const UNITS = ["kg", "toneladas", "litros", "unidades", "m²", "cajas", "pallets"];
+const UNITS_EN: Record<string, string> = { toneladas: "tonnes", litros: "liters", unidades: "units", cajas: "boxes" };
+const AGREEMENTS_EN: Record<string, string> = { TLC: "FTA", SGP: "GSP", "Automático": "Automatic" };
 
 const t = {
   es: {
@@ -31,7 +35,7 @@ const t = {
     destination: "País importador",
     hs_code: "Código HS (opcional)",
     hs_placeholder: "Ej: 2204.21",
-    fob_value: "Valor FOB (USD)",
+    fob_value: "Valor FOB total (USD)",
     fob_placeholder: "Ej: 10000",
     quantity: "Cantidad",
     unit: "Unidad",
@@ -42,6 +46,10 @@ const t = {
     result_title: "Resultado del análisis",
     without_cert: "Sin certificado",
     with_cert: "Con certificado",
+    gross_saving: "Ahorro de arancel estimado",
+    cert_cost_input: "Costo del certificado en USD (opcional)",
+    cert_cost_help: "Consultalo con la entidad emisora: varía según el país y la cámara. Si lo ingresás, calculamos el ahorro neto y el ROI.",
+    ai_note: "Plazos, validez, regla de origen y documentos: orientación generada con IA. Confirmalos con la entidad emisora.",
     cert_cost: "Costo del certificado",
     net_saving: "Ahorro neto",
     roi: "ROI",
@@ -79,7 +87,7 @@ const t = {
     agreement_none_msg: "No existe un acuerdo comercial vigente entre estos dos países para este producto. El arancel aplicable es el general.",
     general_tariff: "Arancel general aplicable",
     referential_badge: "Estimación referencial",
-    referential_result_note: "El ahorro, el beneficio y el ROI son estimaciones referenciales, no resultados definitivos. Las tasas son promedios a nivel HS6 y la preferencia está sujeta a las reglas de origen del acuerdo y a validación en la fuente oficial.",
+    referential_result_note: "El ahorro y el ROI son estimaciones referenciales, no resultados definitivos. Las tasas son promedios a nivel HS6 y la preferencia está sujeta a las reglas de origen del acuerdo y a validación en la fuente oficial.",
   },
   en: {
     title: "Can you pay lower import tariffs?",
@@ -90,7 +98,7 @@ const t = {
     destination: "Importing country",
     hs_code: "HS Code (optional)",
     hs_placeholder: "E.g: 2204.21",
-    fob_value: "FOB Value (USD)",
+    fob_value: "Total FOB value (USD)",
     fob_placeholder: "E.g: 10000",
     quantity: "Quantity",
     unit: "Unit",
@@ -101,6 +109,10 @@ const t = {
     result_title: "Analysis result",
     without_cert: "Without certificate",
     with_cert: "With certificate",
+    gross_saving: "Estimated tariff saving",
+    cert_cost_input: "Certificate cost in USD (optional)",
+    cert_cost_help: "Ask the issuing entity: it varies by country and chamber. If you enter it, we work out the net saving and ROI.",
+    ai_note: "Processing time, validity, rule of origin and documents: AI-generated guidance. Confirm them with the issuing entity.",
     cert_cost: "Certificate cost",
     net_saving: "Net saving",
     roi: "ROI",
@@ -142,11 +154,10 @@ const t = {
   },
 };
 
-type Lang = "es" | "en";
 
 function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
   const searchParams = useSearchParams();
-  const [lang, setLang] = useState<Lang>(defaultLang);
+  const [lang, setLang] = useModuleLang(defaultLang);
   const [origin, setOrigin] = useState("");
   const [destination, setDestination] = useState("");
   const [tariffCode, setTariffCode] = useState("");
@@ -157,6 +168,8 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
   const [agreement, setAgreement] = useState("Automático");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
+  // Lo informa el usuario: GTH no tiene una fuente para este costo.
+  const [certCost, setCertCost] = useState("");
   const [error, setError] = useState("");
   const [apiError, setApiError] = useState<AIErrorView | null>(null);
   const [rateLoading, setRateLoading] = useState(false);
@@ -221,6 +234,14 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
 
   const c = t[lang];
 
+  // savings.net = bruto − costo · ROI = neto / costo × 100
+  const usd = (n: number) => `USD ${n.toLocaleString(lang === "es" ? "es-AR" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const gross: number = result?.savings?.gross ?? 0;
+  const certCostNum = parseFloat(certCost);
+  const hasCertCost = Number.isFinite(certCostNum) && certCostNum > 0;
+  const netSaving = hasCertCost ? gross - certCostNum : null;
+  const roi = hasCertCost ? Math.round(((gross - certCostNum) / certCostNum) * 100) : null;
+
   const handleSimulate = async () => {
     if (!origin || !destination || !fobValue) return;
     if (!convenio) return; // sin acuerdo no hay análisis de ahorro (defensa; el botón no se renderiza)
@@ -267,7 +288,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
           <Link href="/modulo01" style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, textDecoration: "none" }}>{c.back_search}</Link>
           <div style={{ display: "flex", background: "#13294B", borderRadius: 20, padding: 3, border: "1px solid rgba(59,123,246,0.3)" }}>
             {(["es", "en"] as Lang[]).map((l) => (
-              <button key={l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.5)" }}>{l.toUpperCase()}</button>
+              <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} style={{ padding: "5px 14px", borderRadius: 16, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600, background: lang === l ? "#3B7BF6" : "transparent", color: lang === l ? "#FFFFFF" : "rgba(255,255,255,0.5)" }}>{l.toUpperCase()}</button>
             ))}
           </div>
         </div>
@@ -277,7 +298,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
 
         {/* Header */}
         <div style={{ marginBottom: 24, textAlign: "center" }}>
-          <span style={{ background: "rgba(47,179,128,0.15)", border: "1px solid rgba(47,179,128,0.4)", borderRadius: 20, padding: "5px 16px", color: "#2FB380", fontSize: 12, fontWeight: 600 }}>Módulo 02</span>
+          <span style={{ background: "rgba(47,179,128,0.15)", border: "1px solid rgba(47,179,128,0.4)", borderRadius: 20, padding: "5px 16px", color: "#2FB380", fontSize: 12, fontWeight: 600 }}>{lang === "es" ? "Módulo 02" : "Module 02"}</span>
           <h1 style={{ fontSize: 30, fontWeight: 800, marginTop: 14, marginBottom: 8 }}>{c.title}</h1>
           <p style={{ color: "rgba(255,255,255,0.55)", fontSize: 14, fontWeight: 400, lineHeight: 1.6, maxWidth: 620, margin: "0 auto" }}>{c.subtitle}</p>
         </div>
@@ -357,15 +378,15 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
             <div>
               <label style={labelStyle}>{c.origin}</label>
               <select value={origin} onChange={(e) => setOrigin(e.target.value)} style={selectStyle}>
-                <option value="">— Seleccioná país —</option>
-                {COUNTRIES.map((co) => <option key={co} value={co}>{co}</option>)}
+                <option value="">{lang === "es" ? "— Seleccioná país —" : "— Select a country —"}</option>
+                {COUNTRIES.map((co) => <option key={co} value={co}>{countryLabel(co, lang)}</option>)}
               </select>
             </div>
             <div>
               <label style={labelStyle}>{c.destination}</label>
               <select value={destination} onChange={(e) => setDestination(e.target.value)} style={selectStyle}>
-                <option value="">— Seleccioná país —</option>
-                {COUNTRIES.map((co) => <option key={co} value={co}>{co}</option>)}
+                <option value="">{lang === "es" ? "— Seleccioná país —" : "— Select a country —"}</option>
+                {COUNTRIES.map((co) => <option key={co} value={co}>{countryLabel(co, lang)}</option>)}
               </select>
             </div>
           </div>
@@ -389,8 +410,8 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
             <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 12, padding: "20px 22px" }}>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.7 }}>
                 {lang === "es"
-                  ? "Sin un acuerdo aplicable no hay ahorro arancelario para analizar. Para estimar el costo total de la operación, usá el Módulo 03."
-                  : "Without an applicable agreement there is no tariff saving to analyze. To estimate the full cost of the operation, use Module 03."}
+                  ? "Sin un acuerdo aplicable no hay ahorro arancelario para analizar. Para estimar el costo de la operación, usá el Módulo 03."
+                  : "Without an applicable agreement there is no tariff saving to analyze. To estimate the cost of the operation, use Module 03."}
               </p>
               {rateInfo?.tariff?.general && (
                 <div style={{ marginTop: 14, padding: "12px 14px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10 }}>
@@ -412,12 +433,12 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
             </div>
             <div>
               <label style={labelStyle}>{c.quantity}</label>
-              <input type="number" value={quantity} onChange={(e) => setQuantity(e.target.value)} placeholder="Ej: 1000" style={inputStyle} />
+              <input type="number" value={quantity} onChange={(e) => setQuantity(e.target.value)} placeholder={lang === "es" ? "Ej: 1000" : "E.g: 1000"} style={inputStyle} />
             </div>
             <div>
               <label style={labelStyle}>{c.unit}</label>
               <select value={unit} onChange={(e) => setUnit(e.target.value)} style={selectStyle}>
-                {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
+                {UNITS.map((u) => <option key={u} value={u}>{lang === "en" ? UNITS_EN[u] ?? u : u}</option>)}
               </select>
             </div>
           </div>
@@ -473,7 +494,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
           <div style={{ marginBottom: 20 }}>
             <label style={labelStyle}>{c.agreement}</label>
             <select value={agreement} onChange={(e) => setAgreement(e.target.value)} style={selectStyle}>
-              {AGREEMENTS.map((a) => <option key={a} value={a}>{a}</option>)}
+              {AGREEMENTS.map((a) => <option key={a} value={a}>{lang === "en" ? AGREEMENTS_EN[a] ?? a : a}</option>)}
             </select>
           </div>
 
@@ -507,7 +528,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
             {convenio && (
             <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
               <button
-                onClick={() => exportCertificatePDF(result, { origin, destination, tariffCode, tariffSystem, fobValue, lang })}
+                onClick={() => exportCertificatePDF(result, { origin, destination, tariffCode, tariffSystem, fobValue, lang, certCost: hasCertCost ? certCostNum : null })}
                 style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 20px", borderRadius: 8, border: "1px solid rgba(227,179,65,0.4)", background: "rgba(227,179,65,0.1)", color: "#E3B341", fontSize: 13, fontWeight: 700, cursor: "pointer" }}
               >
                 📄 {lang === "es" ? "Exportar informe de análisis (PDF)" : "Export analysis report (PDF)"}
@@ -549,47 +570,53 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
                 </div>
               ) : (result.tariff_with && result.savings) ? (
               <>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, marginBottom: 20 }}>
+              <div className="gth-stack" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
                 <div style={{ background: "rgba(239,68,68,0.1)", borderRadius: 10, padding: "16px", border: "1px solid rgba(239,68,68,0.2)", textAlign: "center" }}>
                   <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 8 }}>{c.without_cert}</p>
-                  <p style={{ fontSize: 22, fontWeight: 800, color: "#ef4444" }}>USD {result.tariff_without?.amount?.toLocaleString()}</p>
+                  <p style={{ fontSize: 22, fontWeight: 800, color: "#ef4444" }}>{usd(result.tariff_without?.amount ?? 0)}</p>
                   <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginTop: 4 }}>{result.tariff_without?.rate}</p>
                 </div>
                 <div style={{ background: "rgba(47,179,128,0.1)", borderRadius: 10, padding: "16px", border: "1px solid rgba(47,179,128,0.3)", textAlign: "center" }}>
                   <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 8 }}>{c.with_cert} — {result.agreement?.name}</p>
-                  <p style={{ fontSize: 22, fontWeight: 800, color: "#2FB380" }}>USD {result.tariff_with?.amount?.toLocaleString()}</p>
+                  <p style={{ fontSize: 22, fontWeight: 800, color: "#2FB380" }}>{usd(result.tariff_with?.amount ?? 0)}</p>
                   <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginTop: 4 }}>{result.tariff_with?.rate}</p>
-                </div>
-                <div style={{ background: "rgba(227,179,65,0.1)", borderRadius: 10, padding: "16px", border: "1px solid rgba(227,179,65,0.3)", textAlign: "center" }}>
-                  <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 8 }}>{c.cert_cost}</p>
-                  <p style={{ fontSize: 22, fontWeight: 800, color: "#E3B341" }}>USD {result.certificate_cost?.amount?.toLocaleString()}</p>
-                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginTop: 4 }}>{result.certificate_cost?.issuer}</p>
                 </div>
               </div>
 
-              {/* Ahorro neto destacado */}
+              {/* Ahorro destacado */}
               <div style={{ background: "linear-gradient(135deg, rgba(47,179,128,0.15), rgba(59,123,246,0.15))", borderRadius: 12, padding: "20px 24px", border: "1px solid rgba(47,179,128,0.3)", marginBottom: 16 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-                  <div>
-                    <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", marginBottom: 6 }}>{c.net_saving}{result.tariff_basis === "referential" ? ` · ${c.referential_badge.toLowerCase()}` : ""}</p>
-                    <p style={{ fontSize: 32, fontWeight: 800, color: result.tariff_basis === "referential" ? "#E3B341" : "#2FB380" }}>USD {result.savings?.net?.toLocaleString()}</p>
-                  </div>
-                  <div style={{ textAlign: "right" }}>
-                    <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", marginBottom: 6 }}>{c.roi}</p>
-                    <p style={{ fontSize: 32, fontWeight: 800, color: "#E3B341" }}>{result.savings?.roi_percent}%</p>
-                  </div>
+                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", marginBottom: 6 }}>{c.gross_saving}</p>
+                <p style={{ fontSize: 32, fontWeight: 800, color: "#E3B341" }}>{usd(gross)}</p>
+
+                <div style={{ marginTop: 16, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,0.1)" }}>
+                  <label htmlFor="cert-cost" style={labelStyle}>{c.cert_cost_input}</label>
+                  <input id="cert-cost" type="number" min="0" value={certCost} onChange={(e) => setCertCost(e.target.value)} style={{ ...inputStyle, maxWidth: 220 }} />
+                  <p style={{ fontSize: 11.5, color: "rgba(255,255,255,0.5)", marginTop: 6, lineHeight: 1.5 }}>{c.cert_cost_help}</p>
                 </div>
-                <p style={{ fontSize: 13, color: result.tariff_basis === "referential" ? "#E3B341" : "#2FB380", marginTop: 12, fontWeight: 600, lineHeight: 1.5 }}>
-                  {result.tariff_basis === "referential" ? "≈ " : "✓ "}{result.savings?.recommendation}
-                </p>
+
+                {netSaving !== null && (
+                  <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginTop: 14 }}>
+                    <div>
+                      <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", marginBottom: 4 }}>{c.net_saving}</p>
+                      <p style={{ fontSize: 24, fontWeight: 800, color: netSaving >= 0 ? "#E3B341" : "#ef4444" }}>{usd(netSaving)}</p>
+                    </div>
+                    <div>
+                      <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", marginBottom: 4 }}>{c.roi}</p>
+                      <p style={{ fontSize: 24, fontWeight: 800, color: "#E3B341" }}>{roi!.toLocaleString(lang === "es" ? "es-AR" : "en-US")}%</p>
+                    </div>
+                  </div>
+                )}
+                {result.savings?.recommendation && (
+                  <p style={{ fontSize: 12.5, color: "rgba(255,255,255,0.65)", marginTop: 14, lineHeight: 1.5 }}>{result.savings.recommendation}</p>
+                )}
               </div>
 
               {/* Info del certificado */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
                 {[
-                  [c.processing, `${result.certificate_cost?.processing_days} ${c.days_label}`],
-                  [c.validity, `${result.certificate_cost?.validity_days} ${c.days}`],
-                  [c.issuer, result.certificate_cost?.issuer],
+                  [c.processing, result.certificate_cost?.processing_days != null ? `${result.certificate_cost.processing_days} ${c.days_label}` : "—"],
+                  [c.validity, result.certificate_cost?.validity_days != null ? `${result.certificate_cost.validity_days} ${c.days}` : "—"],
+                  [c.issuer, result.certificate_cost?.issuer ?? "—"],
                 ].map(([label, value], i) => (
                   <div key={i} style={{ background: "rgba(255,255,255,0.04)", borderRadius: 8, padding: "12px" }}>
                     <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 4 }}>{label}</p>
@@ -597,11 +624,12 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
                   </div>
                 ))}
               </div>
+              <p style={{ fontSize: 11.5, color: "rgba(255,255,255,0.5)", marginTop: 10, lineHeight: 1.5 }}>{c.ai_note}</p>
               </>
               ) : (
                 <div style={{ background: "rgba(239,68,68,0.1)", borderRadius: 12, padding: "22px", border: "1px solid rgba(239,68,68,0.25)", textAlign: "center" }}>
                   <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 8 }}>{c.general_tariff}</p>
-                  <p style={{ fontSize: 28, fontWeight: 800, color: "#ef4444" }}>USD {result.tariff_without?.amount?.toLocaleString()}</p>
+                  <p style={{ fontSize: 28, fontWeight: 800, color: "#ef4444" }}>{usd(result.tariff_without?.amount ?? 0)}</p>
                   <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginTop: 4 }}>{result.tariff_without?.rate}</p>
                 </div>
               )}
@@ -673,7 +701,7 @@ function Modulo03Inner({ defaultLang = "es" }: { defaultLang?: Lang }) {
       </main>
 
       <footer style={{ borderTop: "1px solid rgba(255,255,255,0.06)", padding: "20px 40px", textAlign: "center" }}>
-        <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", lineHeight: 1.6 }}>© {new Date().getFullYear()} Global Tariff Hub — Análisis de referencia. No emite documentos oficiales.</p>
+        <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", lineHeight: 1.6 }}>© {new Date().getFullYear()} Global Tariff Hub — {lang === "es" ? "Análisis de referencia. No emite documentos oficiales." : "Reference analysis. Does not issue official documents."}</p>
       </footer>
     </div>
   );

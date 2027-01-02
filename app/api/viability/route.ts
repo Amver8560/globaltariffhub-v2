@@ -4,6 +4,7 @@ import { checkAndConsumeCredit } from "@/lib/credits";
 import { aiErrorResponse, MODEL_DEADLINE_MS } from "@/lib/aiError";
 import { resolveTariff } from "@/lib/tariffResolver";
 import { notDetermined } from "@/lib/tariffDatum";
+import { argentinaNote, sanitizeRegulatory } from "@/lib/regulatoryNotes";
 import { isSupportedIncoterm, type Incoterm } from "@/lib/incoterms";
 import { computeLandedCost, toMoney, toInsurance, type CostInput, type OtherCost } from "@/lib/landedCost";
 
@@ -174,7 +175,8 @@ Identify the product and return ONLY valid JSON without extra text:
   "confidence": "high/medium/low"
 }`;
 
-      content.push({ type: "text", text: promptText });
+      const arNote = argentinaNote(supplier_country, destination);
+      content.push({ type: "text", text: arNote ? `${promptText}\n\n${arNote}` : promptText });
       messages.push({ role: "user", content });
 
       // Con código conocido, la IA sólo aporta permisos/restricciones: si falla,
@@ -199,7 +201,7 @@ Identify the product and return ONLY valid JSON without extra text:
       const jsonMatch = text.match(/\{[\s\S]*\}/);
       if (jsonMatch) {
         try {
-          const parsed = JSON.parse(jsonMatch[0]);
+          const parsed = sanitizeRegulatory(JSON.parse(jsonMatch[0]), supplier_country, destination);
           productInfo = { ...productInfo, ...parsed };
           restrictionsChecked = true;
         } catch {

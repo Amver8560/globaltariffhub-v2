@@ -77,6 +77,37 @@ export async function getNCMCode(ncm8: string): Promise<NCMResult | null> {
   }
 }
 
+const existsCache = new Map<string, { exists: boolean; ts: number }>();
+
+/**
+ * ¿Existe la línea NCM de 8 dígitos? true / false según la fuente;
+ * null si no se pudo consultar (nunca se afirma que un código no existe
+ * por una falla de red).
+ */
+export async function ncmLineExists(code: string): Promise<boolean | null> {
+  const digits = code.replace(/\D/g, "");
+  if (digits.length !== 8) return digits.length === 0 ? null : false;
+  const hit = existsCache.get(digits);
+  if (hit && Date.now() - hit.ts < CACHE_TTL) return hit.exists;
+  try {
+    const res = await fetch(`${BASE_URL}/${digits}`, {
+      headers: { "Accept": "application/json" },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (res.status !== 404 && !res.ok) return null;
+    let exists = false;
+    if (res.ok) {
+      const data = await res.json();
+      const item = Array.isArray(data) ? data[0] : data;
+      exists = String(item?.codigo ?? "").replace(/\D/g, "") === digits;
+    }
+    existsCache.set(digits, { exists, ts: Date.now() });
+    return exists;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Busca NCMs por texto de descripción
  * Ej: "regaliz" → lista de códigos NCM que contienen esa palabra

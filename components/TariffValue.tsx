@@ -9,6 +9,7 @@
 // El `confidence` interno no se muestra como eje primario.
 // ─────────────────────────────────────────────────────────────
 import type { TariffDatum, TariffStatus } from "@/lib/tariffDatum";
+import { countryLabel } from "@/lib/countryNames";
 
 const LABEL: Record<TariffStatus, { es: string; en: string; color: string; bg: string }> = {
   determined:     { es: "Determinado",    en: "Determined",     color: "#2FB380", bg: "rgba(47,179,128,0.12)" },
@@ -61,15 +62,20 @@ export default function TariffValue({
       {d && (() => {
         // Sólo se listan los campos con contenido: sin fuente/nivel no hay separador vacío.
         const parts: string[] = [];
-        if (d.source?.name && d.source.name !== "—") parts.push(`${en ? "Source" : "Fuente"}: ${d.source.name}`);
+        if (d.source?.name && d.source.name !== "—") parts.push(`${en ? "Source" : "Fuente"}: ${en ? d.source.name_en ?? d.source.name : d.source.name}`);
         if (lvl && (en ? lvl.en : lvl.es)) parts.push(`${en ? "Level" : "Nivel"}: ${en ? lvl.en : lvl.es}`);
         if (d.as_of?.value) parts.push(`${en ? "As of" : "Dato de"} ${d.as_of.value}`);
-        if (d.jurisdiction?.country) parts.push(`${en ? "Jurisdiction" : "Jurisdicción"}: ${d.jurisdiction.country}`);
+        if (d.jurisdiction?.country) parts.push(`${en ? "Jurisdiction" : "Jurisdicción"}: ${countryLabel(d.jurisdiction.country, lang)}`);
         return parts.length ? (
           <div style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", lineHeight: 1.55 }}>{parts.join(" · ")}</div>
         ) : null;
       })()}
 
+      {d?.alert && (
+        <p style={{ fontSize: 12, color: "#FCD34D", background: "rgba(227,179,65,0.12)", border: "1px solid rgba(227,179,65,0.4)", borderRadius: 8, padding: "8px 10px", margin: 0, lineHeight: 1.5 }}>
+          {en ? d.alert.en : d.alert.es}
+        </p>
+      )}
       {d?.requires_validation && status !== "not_determined" && (
         <p style={{ fontSize: 11, color: "#E3B341", margin: 0 }}>
           ⚠ {en
@@ -78,7 +84,7 @@ export default function TariffValue({
         </p>
       )}
       {d?.note && (
-        <p style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", margin: 0, lineHeight: 1.5 }}>{d.note}</p>
+        <p style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", margin: 0, lineHeight: 1.5 }}>{en ? d.note_en ?? d.note : d.note}</p>
       )}
     </div>
   );

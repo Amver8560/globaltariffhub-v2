@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { createBrowserClient } from "@supabase/ssr";
+import { useLang } from "@/lib/useLang";
 
-export default function RecuperarPage() {
+function RecuperarInner() {
+  const { tr, withLang, home } = useLang();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -34,9 +36,9 @@ export default function RecuperarPage() {
     if (error) {
       const msg = error.message.toLowerCase();
       if (msg.includes("rate limit") || msg.includes("too many")) {
-        setError("Enviamos demasiados correos en poco tiempo. Esperá unos minutos y volvé a intentar.");
+        setError(tr("Enviamos demasiados correos en poco tiempo. Esperá unos minutos y volvé a intentar.", "We sent too many emails in a short time. Wait a few minutes and try again."));
       } else {
-        setError("No pudimos procesar el pedido. Intentá de nuevo en un momento.");
+        setError(tr("No pudimos procesar el pedido. Intentá de nuevo en un momento.", "We couldn't process your request. Try again in a moment."));
       }
       return;
     }
@@ -51,7 +53,7 @@ export default function RecuperarPage() {
 
   return (
     <div style={{ minHeight: "100vh", background: "#0B1B33", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 24 }}>
-      <Link href="/" style={{ textDecoration: "none", color: "#FFF", marginBottom: 40, display: "flex", alignItems: "center", gap: 10 }}>
+      <Link href={home} style={{ textDecoration: "none", color: "#FFF", marginBottom: 40, display: "flex", alignItems: "center", gap: 10 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg,#3B7BF6,#13294B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 12, color: "#E3B341", border: "1px solid #E3B341" }}>GTH</div>
         <span style={{ fontWeight: 700, fontSize: 16 }}>Global Tariff Hub</span>
       </Link>
@@ -60,28 +62,28 @@ export default function RecuperarPage() {
         {sent ? (
           <div style={{ textAlign: "center" }}>
             <p style={{ fontSize: 44, marginBottom: 14 }}>📩</p>
-            <h1 style={{ fontSize: 20, fontWeight: 800, marginBottom: 10 }}>Revisá tu correo</h1>
+            <h1 style={{ fontSize: 20, fontWeight: 800, marginBottom: 10 }}>{tr("Revisá tu correo", "Check your email")}</h1>
             <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.7, marginBottom: 24 }}>
-              Si existe una cuenta con <strong style={{ color: "#E3B341" }}>{email}</strong>, te enviamos un enlace para crear una nueva contraseña. El enlace vence en 1 hora y se usa una sola vez.
+              {tr("Si existe una cuenta con", "If there is an account for")}{" "}<strong style={{ color: "#E3B341" }}>{email}</strong>{tr(", te enviamos un enlace para crear una nueva contraseña. El enlace vence en 1 hora y se usa una sola vez.", ", we sent a link to create a new password. The link expires in 1 hour and can be used only once.")}
             </p>
             <p style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", marginBottom: 20 }}>
-              Abrilo apenas te llegue. ¿No aparece? Revisá spam o escribinos a globaltariffhub@gmail.com y te ayudamos a recuperar el acceso.
+              {tr("Abrilo apenas te llegue. ¿No aparece? Revisá spam o escribinos a globaltariffhub@gmail.com y te ayudamos a recuperar el acceso.", "Open it as soon as it arrives. Can't find it? Check your spam folder or write to globaltariffhub@gmail.com and we'll help you regain access.")}
             </p>
-            <Link href="/login" style={{ display: "block", padding: "13px", borderRadius: 10, background: "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
-              Volver al login
+            <Link href={withLang("/login")} style={{ display: "block", padding: "13px", borderRadius: 10, background: "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
+              {tr("Volver al login", "Back to sign in")}
             </Link>
           </div>
         ) : (
           <>
-            <h1 style={{ fontSize: 22, fontWeight: 800, marginBottom: 6, textAlign: "center" }}>Recuperar contraseña</h1>
+            <h1 style={{ fontSize: 22, fontWeight: 800, marginBottom: 6, textAlign: "center" }}>{tr("Recuperar contraseña", "Reset password")}</h1>
             <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", textAlign: "center", marginBottom: 28 }}>
-              Ingresá tu email y te mandamos un enlace para crear una nueva.
+              {tr("Ingresá tu email y te mandamos un enlace para crear una nueva.", "Enter your email and we'll send you a link to create a new one.")}
             </p>
 
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <div>
                 <label style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", display: "block", marginBottom: 6 }}>Email</label>
-                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@email.com" required autoFocus style={inputStyle} />
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={tr("tu@email.com", "you@email.com")} required autoFocus style={inputStyle} />
               </div>
 
               {error && (
@@ -89,18 +91,26 @@ export default function RecuperarPage() {
               )}
 
               <button type="submit" disabled={loading} style={{ width: "100%", padding: "14px", borderRadius: 10, border: "none", background: loading ? "rgba(59,123,246,0.4)" : "linear-gradient(135deg,#3B7BF6,#2557C7)", color: "#FFF", fontSize: 15, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", marginTop: 4 }}>
-                {loading ? "Enviando..." : "Enviar enlace"}
+                {loading ? tr("Enviando...", "Sending...") : tr("Enviar enlace", "Send link")}
               </button>
             </form>
 
             <div style={{ marginTop: 22, textAlign: "center" }}>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)" }}>
-                <Link href="/login" style={{ color: "#E3B341", fontWeight: 700, textDecoration: "none" }}>← Volver al login</Link>
+                <Link href={withLang("/login")} style={{ color: "#E3B341", fontWeight: 700, textDecoration: "none" }}>{tr("← Volver al login", "← Back to sign in")}</Link>
               </p>
             </div>
           </>
         )}
       </div>
     </div>
+  );
+}
+
+export default function RecuperarPage() {
+  return (
+    <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0B1B33" }} />}>
+      <RecuperarInner />
+    </Suspense>
   );
 }

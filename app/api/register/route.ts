@@ -34,6 +34,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "Solicitud inválida." }, { status: 400 });
   }
 
+  // Idioma de los mensajes de error (el formulario manda lang: "en" en /register?lang=en)
+  const tr = (es: string, en: string) => (body.lang === "en" ? en : es);
+
   const email = str(body.email).trim();
   const password = str(body.password);
   const name = str(body.name).trim();
@@ -47,11 +50,11 @@ export async function POST(req: NextRequest) {
 
   // ── Validación ──────────────────────────────────────────────
   if (!email || !email.includes("@")) {
-    return NextResponse.json({ ok: false, error: "El email no parece válido." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: tr("El email no parece válido.", "That email doesn't look valid.") }, { status: 400 });
   }
   if (password.length < 8) {
     return NextResponse.json(
-      { ok: false, error: "La contraseña debe tener al menos 8 caracteres." },
+      { ok: false, error: tr("La contraseña debe tener al menos 8 caracteres.", "Your password must have at least 8 characters.") },
       { status: 400 }
     );
   }
@@ -59,7 +62,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Tenés que aceptar los Términos de Uso, la Política de Privacidad y el Aviso Legal.",
+        error: tr("Tenés que aceptar los Términos de Uso, la Política de Privacidad y el Aviso Legal.", "You need to accept the Terms of Use, the Privacy Policy and the Legal Notice."),
       },
       { status: 400 }
     );
@@ -112,17 +115,17 @@ export async function POST(req: NextRequest) {
 
   if (error) {
     const m = error.message.toLowerCase();
-    let msg = "No pudimos crear la cuenta. Intentá de nuevo en un momento.";
+    let msg = tr("No pudimos crear la cuenta. Intentá de nuevo en un momento.", "We couldn't create your account. Try again in a moment.");
     if (m.includes("already registered") || m.includes("already exists") || error.status === 422) {
-      msg = "Ya existe una cuenta con ese email. Probá iniciar sesión o recuperar tu contraseña.";
+      msg = tr("Ya existe una cuenta con ese email. Probá iniciar sesión o recuperar tu contraseña.", "An account with that email already exists. Try signing in or resetting your password.");
     } else if (m.includes("rate limit") || m.includes("too many") || m.includes("email send")) {
-      msg = "Estamos recibiendo muchos registros en este momento. Esperá unos minutos y volvé a intentar.";
+      msg = tr("Estamos recibiendo muchos registros en este momento. Esperá unos minutos y volvé a intentar.", "We're receiving many sign-ups right now. Wait a few minutes and try again.");
     } else if (m.includes("signups not allowed") || m.includes("disabled")) {
-      msg = "El registro está temporalmente deshabilitado. Escribinos a globaltariffhub@gmail.com.";
+      msg = tr("El registro está temporalmente deshabilitado. Escribinos a globaltariffhub@gmail.com.", "Sign-up is temporarily disabled. Write to us at globaltariffhub@gmail.com.");
     } else if (m.includes("database error")) {
-      msg = "Hubo un problema al crear tu cuenta. Escribinos a globaltariffhub@gmail.com y lo resolvemos.";
+      msg = tr("Hubo un problema al crear tu cuenta. Escribinos a globaltariffhub@gmail.com y lo resolvemos.", "There was a problem creating your account. Write to globaltariffhub@gmail.com and we'll sort it out.");
     } else if (m.includes("invalid") && m.includes("email")) {
-      msg = "El email no parece válido. Revisalo e intentá de nuevo.";
+      msg = tr("El email no parece válido. Revisalo e intentá de nuevo.", "That email doesn't look valid. Check it and try again.");
     }
     return applyCookies(NextResponse.json({ ok: false, error: msg, code: "SIGNUP_FAILED" }, { status: 400 }));
   }
@@ -131,7 +134,7 @@ export async function POST(req: NextRequest) {
   if (!userId) {
     return applyCookies(
       NextResponse.json(
-        { ok: false, error: "No pudimos crear la cuenta. Intentá de nuevo.", code: "SIGNUP_FAILED" },
+        { ok: false, error: tr("No pudimos crear la cuenta. Intentá de nuevo.", "We couldn't create your account. Try again."), code: "SIGNUP_FAILED" },
         { status: 400 }
       )
     );
@@ -182,13 +185,13 @@ export async function POST(req: NextRequest) {
           ? {
               ok: false,
               code: "CONSENT_PERSIST_FAILED",
-              error: "No pudimos completar el registro. Probá de nuevo en unos minutos.",
+              error: tr("No pudimos completar el registro. Probá de nuevo en unos minutos.", "We couldn't complete your sign-up. Try again in a few minutes."),
             }
           : {
               ok: false,
               code: "REGISTRATION_INCOMPLETE",
               error:
-                "Tu cuenta se creó pero hubo un problema al completarla. Escribinos a globaltariffhub@gmail.com y lo resolvemos.",
+                tr("Tu cuenta se creó pero hubo un problema al completarla. Escribinos a globaltariffhub@gmail.com y lo resolvemos.", "Your account was created but there was a problem completing it. Write to globaltariffhub@gmail.com and we'll sort it out."),
             },
         { status: deleted ? 503 : 500 }
       );

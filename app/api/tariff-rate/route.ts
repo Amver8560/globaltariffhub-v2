@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { checkAndConsumeCredit } from "@/lib/credits";
 import { aiErrorResponse, MODEL_DEADLINE_MS } from "@/lib/aiError";
 import { resolveTariff, toLegacyView } from "@/lib/tariffResolver";
+import { argentinaNote, sanitizeRegulatory } from "@/lib/regulatoryNotes";
 
 export const maxDuration = 60;
 
@@ -82,7 +83,7 @@ Respond with this exact JSON:
         {
           model: "claude-sonnet-4-6",
           max_tokens: 512,
-          system: systemPrompt,
+          system: [systemPrompt, argentinaNote(origin, destination)].filter(Boolean).join("\n\n"),
           messages: [{ role: "user", content: userPrompt }],
         },
         { signal: AbortSignal.timeout(MODEL_DEADLINE_MS), maxRetries: 1 },
@@ -92,7 +93,7 @@ Respond with this exact JSON:
 
     const text = message.content[0].type === "text" ? message.content[0].text : "";
     const jsonMatch = text.match(/\{[\s\S]*\}/);
-    const ai = jsonMatch ? safeParse(jsonMatch[0]) : null;
+    const ai = sanitizeRegulatory(jsonMatch ? safeParse(jsonMatch[0]) : null, origin || "", destination);
 
     const legacy = toLegacyView(resolved);
 

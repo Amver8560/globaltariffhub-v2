@@ -34,7 +34,7 @@ export default function Privacidad() {
             Legal
           </span>
           <h1 style={{ fontSize: 36, fontWeight: 800, marginTop: 20, marginBottom: 8 }}>Política de Privacidad</h1>
-          <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13 }}>Última actualización: junio 2026</p>
+          <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13 }}>Última actualización: diciembre 2026</p>
         </div>
 
         {[
@@ -44,19 +44,19 @@ export default function Privacidad() {
           },
           {
             title: "2. Qué datos recopilamos",
-            body: "Recopilamos únicamente la dirección de correo electrónico que ingresás voluntariamente en el formulario de registro anticipado. No recopilamos datos de navegación, cookies de seguimiento ni información personal adicional en esta etapa del sitio."
+            body: "Al crear tu cuenta recopilamos tu nombre, tu email y tu contraseña, que gestiona nuestro proveedor de autenticación. También registramos la fecha y la versión de los documentos que aceptás, si elegís recibir novedades, y desde qué sitio o campaña llegaste. Cuando usás los módulos procesamos lo que ingresás (descripciones, imágenes, códigos, países e importes) y contamos las consultas utilizadas. Usamos cookies necesarias para mantener tu sesión y Vercel Analytics para obtener estadísticas de visitas. Si te anotaste en la lista de novedades sin crear una cuenta, guardamos tu email y el origen del registro."
           },
           {
             title: "3. Para qué usamos tus datos",
-            body: "Tu email se usa exclusivamente para: (a) enviarte un correo de confirmación de registro, (b) notificarte cuando la plataforma esté disponible, (c) enviarte actualizaciones sobre novedades arancelarias y el lanzamiento del servicio. No vendemos ni compartimos tu email con terceros."
+            body: "Usamos tus datos para: (a) crear y administrar tu cuenta, confirmar tu email y ayudarte a recuperar el acceso, (b) responder las consultas que hacés en los módulos y contar las que tenés disponibles, (c) dejar constancia de los documentos que aceptaste, (d) entender cómo se usa el sitio y desde dónde llegan las visitas, y (e) enviarte novedades, solo si lo aceptaste. Podés dejar de recibirlas desde tu panel, desde el enlace de baja de los correos o escribiéndonos. No vendemos tus datos."
           },
           {
             title: "4. Servicios de terceros",
-            body: "GTH utiliza los siguientes proveedores externos que pueden procesar tus datos: (a) Supabase (supabase.com) — gestión de cuentas de usuario y autenticación; tus credenciales de acceso se almacenan en su infraestructura. (b) Anthropic (anthropic.com) — motor de inteligencia artificial que procesa las consultas que ingresás en los módulos de la plataforma; las consultas pueden incluir descripciones de productos o imágenes que subís. (c) Resend (resend.com) — envío de correos electrónicos de confirmación y notificaciones. Cada proveedor opera conforme a su propia política de privacidad. GTH no vende ni comparte tus datos con terceros para fines publicitarios."
+            body: "GTH utiliza los siguientes proveedores externos que pueden procesar tus datos: (a) Supabase (supabase.com) — gestión de cuentas de usuario y autenticación; tus credenciales de acceso se almacenan en su infraestructura. (b) Anthropic (anthropic.com) — motor de inteligencia artificial que procesa las consultas que ingresás en los módulos de la plataforma; las consultas pueden incluir descripciones de productos o imágenes que subís. (c) Resend (resend.com) — envío de correos electrónicos de confirmación y notificaciones. (d) Vercel (vercel.com) — alojamiento del sitio y estadísticas de visitas. Estos proveedores pueden procesar datos fuera de tu país. Para obtener aranceles consultamos fuentes públicas (WTO, WITS / UNCTAD TRAINS, BrasilAPI) enviando solo códigos y países, no tus datos personales. Cada proveedor opera conforme a su propia política de privacidad. GTH no vende ni comparte tus datos con terceros para fines publicitarios."
           },
           {
             title: "5. Conservación de datos",
-            body: "Conservamos tu email mientras el servicio esté activo o hasta que solicites su eliminación. Podés solicitar la baja en cualquier momento escribiendo a globaltariffhub@gmail.com con el asunto 'Baja de lista'."
+            body: "Conservamos los datos de tu cuenta mientras esté activa o hasta que pidas su eliminación. Para eliminar tu cuenta escribí a globaltariffhub@gmail.com con el asunto 'Eliminar cuenta'; para dejar de recibir novedades, con el asunto 'Baja de lista'. GTH no guarda en su base de datos las descripciones ni las imágenes que ingresás en los módulos: se envían al proveedor de inteligencia artificial para responder la consulta."
           },
           {
             title: "6. Tus derechos",
@@ -68,7 +68,7 @@ export default function Privacidad() {
           },
           {
             title: "8. Cambios a esta política",
-            body: "Podemos actualizar esta política periódicamente. Cualquier cambio significativo será comunicado por email a los usuarios registrados. La fecha de última actualización siempre estará visible al inicio de este documento."
+            body: "Podemos actualizar esta política periódicamente. Los cambios se publican en esta página. La fecha de última actualización siempre estará visible al inicio de este documento."
           },
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: 32 }}>

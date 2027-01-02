@@ -4,6 +4,7 @@ import { checkAndConsumeCredit } from "@/lib/credits";
 import { aiErrorResponse, MODEL_DEADLINE_MS } from "@/lib/aiError";
 import { resolveTariff } from "@/lib/tariffResolver";
 import { getTradeAgreement } from "@/lib/tradeAgreements";
+import { argentinaNote, sanitizeRegulatory } from "@/lib/regulatoryNotes";
 
 export const maxDuration = 60;
 
@@ -33,17 +34,12 @@ Devolvés ÚNICAMENTE un JSON con este formato exacto, sin texto adicional:
     "description": "Arancel preferencial MERCOSUR"
   },
   "certificate_cost": {
-    "amount": 85.00,
-    "currency": "USD",
     "issuer": "Cámara de Comercio",
     "processing_days": 3,
     "validity_days": 180
   },
   "savings": {
-    "gross": 1400.00,
-    "net": 1315.00,
-    "roi_percent": 1547,
-    "recommendation": "Altamente recomendable tramitar el certificado"
+    "gross": 1400.00
   },
   "requirements": {
     "origin_rule": "Transformación sustancial o contenido regional mínimo 60%",
@@ -66,10 +62,8 @@ FÓRMULAS OBLIGATORIAS — usá siempre estas:
 - tariff_without.amount = fob_value × (tasa_general / 100)
 - tariff_with.amount = fob_value × (tasa_preferencial / 100)
 - savings.gross = tariff_without.amount − tariff_with.amount
-- savings.net = savings.gross − certificate_cost.amount
-- savings.roi_percent = Math.round((savings.net / certificate_cost.amount) × 100)
-  → Ejemplo: net=1315, cert_cost=85 → ROI = (1315/85)×100 = 1547%
-  → Si savings.net es negativo, el ROI es negativo y la recomendación debe desaconsejar el certificado.
+
+NO informes el costo del certificado: varía por entidad y GTH no tiene una fuente para ese dato.
 
 Organismos de Chile: DIRECON ya no existe; desde 2019 es la SUBREI (Subsecretaría de Relaciones Económicas Internacionales). Nunca nombres DIRECON como organismo vigente.
 
@@ -101,7 +95,7 @@ export async function POST(req: NextRequest) {
         {
           model: "claude-sonnet-4-6",
           max_tokens: 2048,
-          system: SYSTEM_PROMPT,
+          system: [SYSTEM_PROMPT, argentinaNote(origin, destination)].filter(Boolean).join("\n\n"),
           messages: [{ role: "user", content: prompt }],
         },
         { signal: AbortSignal.timeout(MODEL_DEADLINE_MS), maxRetries: 1 },
@@ -112,7 +106,14 @@ export async function POST(req: NextRequest) {
     const text = response.content[0].type === "text" ? response.content[0].text : "";
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) throw new Error("No JSON in response");
-    const parsed = JSON.parse(jsonMatch[0]);
+    const parsed = sanitizeRegulatory(JSON.parse(jsonMatch[0]), origin, destination);
+
+    // El costo del certificado no tiene fuente: se descarta cualquier cifra del
+    // modelo. El neto y el ROI los calcula la interfaz si el usuario lo informa.
+    if (parsed.certificate_cost && typeof parsed.certificate_cost === "object") {
+      delete parsed.certificate_cost.amount;
+      delete parsed.certificate_cost.currency;
+    }
 
     // Mismo nombre de acuerdo que M01 y M04 (tabla común), no el que escriba el modelo.
     const knownAgreement = getTradeAgreement(origin, destination);
@@ -153,14 +154,7 @@ export async function POST(req: NextRequest) {
           amount: r2((fob * prefRate) / 100),
           description: parsed.tariff_with?.description ?? "Arancel preferencial",
         };
-        const cc = parsed.certificate_cost?.amount;
-        const gross = r2(parsed.tariff_without.amount - parsed.tariff_with.amount);
-        parsed.savings = parsed.savings || {};
-        parsed.savings.gross = gross;
-        if (typeof cc === "number") {
-          parsed.savings.net = r2(gross - cc);
-          parsed.savings.roi_percent = cc > 0 ? Math.round((parsed.savings.net / cc) * 100) : null;
-        }
+        parsed.savings = { gross: r2(parsed.tariff_without.amount - parsed.tariff_with.amount) };
       } else {
         // Sin tasa preferencial de fuente: no se arma un comparativo con número inventado.
         parsed.tariff_with = null;

@@ -1,3 +1,4 @@
+import { alreadyInPriceLabels } from "@/lib/incoterms";
 import jsPDF from "jspdf";
 
 const BLUE = [0, 87, 255] as const;
@@ -120,8 +121,9 @@ function tariffDatumRows(
   y = row(doc, es ? "Tasa arancelaria" : "Tariff rate",
     d?.value != null ? `${fmtRate(d.value)} (${stLabel})` : (es ? `No determinado` : `Not determined`), y, RED);
   if (d?.source?.name && d.source.name !== "—") {
-    y = row(doc, es ? "Fuente" : "Source", String(d.source.name) + (d.as_of?.value ? ` · ${d.as_of.value}` : ""), y);
+    y = row(doc, es ? "Fuente" : "Source", (es ? d.source.name : d.source.name_en ?? d.source.name) + (d.as_of?.value ? ` · ${d.as_of.value}` : ""), y);
   }
+  if (d?.alert) y = row(doc, es ? "Cambio normativo" : "Regulatory change", es ? d.alert.es : d.alert.en, y, GOLD);
   if (d?.requires_validation) {
     y = row(doc, es ? "Validación" : "Validation",
       es ? "Requiere validación en el sistema oficial del país importador o con un despachante."
@@ -134,10 +136,14 @@ function tariffDatumRows(
 export function exportCertificatePDF(result: any, params: {
   origin: string; destination: string; tariffCode: string;
   tariffSystem: string; fobValue: string; lang: string;
+  /** Informado por el usuario; null si no lo cargó. */
+  certCost?: number | null;
 }) {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const { origin, destination, tariffCode, tariffSystem, fobValue, lang } = params;
   const es = lang === "es";
+  const usd = (n: number) => `USD ${n.toLocaleString(es ? "es-AR" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const certCost = params.certCost ?? null;
   const date = new Date().toLocaleDateString(es ? "es-AR" : "en-US", { day: "2-digit", month: "long", year: "numeric" });
 
   header(doc, es ? "Informe de Análisis — Preferencia Arancelaria por Origen" : "Analysis Report — Preferential Tariff by Origin", date);
@@ -149,7 +155,7 @@ export function exportCertificatePDF(result: any, params: {
   y = row(doc, es ? "País de origen" : "Country of origin", origin, y);
   y = row(doc, es ? "País de destino" : "Country of destination", destination, y);
   y = row(doc, `${es ? "Código" : "Code"} ${tariffSystem}`, tariffCode || "—", y);
-  y = row(doc, `${es ? "Valor FOB" : "FOB Value"}`, `USD ${parseFloat(fobValue).toLocaleString()}`, y);
+  y = row(doc, `${es ? "Valor FOB" : "FOB Value"}`, usd(parseFloat(fobValue) || 0), y);
   y += 4;
 
   // Acuerdo
@@ -174,28 +180,32 @@ export function exportCertificatePDF(result: any, params: {
 
   // Comparativa
   y = sectionTitle(doc, es ? "COMPARATIVA DE COSTOS" : "COST COMPARISON", y);
-  y = row(doc, es ? "Arancel SIN certificado" : "Tariff WITHOUT certificate", `USD ${result.tariff_without?.amount?.toLocaleString() ?? "—"}`, y, RED);
-  y = row(doc, es ? "Arancel CON certificado" : "Tariff WITH certificate", `USD ${result.tariff_with?.amount?.toLocaleString() ?? "—"}`, y, GREEN);
-  y = row(doc, es ? "Costo certificado" : "Certificate cost", `USD ${result.certificate_cost?.amount?.toLocaleString() ?? "—"}`, y, GOLD as any);
+  y = row(doc, es ? "Arancel SIN certificado" : "Tariff WITHOUT certificate", result.tariff_without?.amount != null ? usd(result.tariff_without.amount) : "—", y, RED);
+  y = row(doc, es ? "Arancel CON certificado" : "Tariff WITH certificate", result.tariff_with?.amount != null ? usd(result.tariff_with.amount) : "—", y, GREEN);
+  y = row(doc, es ? "Costo certificado" : "Certificate cost", certCost != null ? usd(certCost) : (es ? "No informado — consultalo con la entidad emisora" : "Not informed — ask the issuing entity"), y, GOLD as any);
   y += 2;
 
   // Ahorro highlight
-  const netSaving = result.savings?.net ?? 0;
+  if (y > 252) { doc.addPage(); y = 20; }
+  const gross = result.savings?.gross ?? 0;
+  const netSaving = certCost != null ? gross - certCost : gross;
   doc.setFillColor(netSaving >= 0 ? 34 : 239, netSaving >= 0 ? 197 : 68, netSaving >= 0 ? 94 : 68);
   doc.roundedRect(14, y, 182, 14, 3, 3, "F");
   setColor(doc, WHITE);
   doc.setFontSize(10);
   doc.setFont("helvetica", "bold");
   doc.text(
-    (es ? "Ahorro neto estimado" : "Estimated net savings") +
+    (certCost != null
+      ? (es ? "Ahorro neto estimado" : "Estimated net savings")
+      : (es ? "Ahorro de arancel estimado" : "Estimated tariff savings")) +
       (result.tariff_basis === "referential" ? (es ? " (referencial)" : " (referential)") : ""),
     20, y + 6,
   );
   doc.setFontSize(13);
-  doc.text(`USD ${netSaving.toLocaleString()}`, 190, y + 9, { align: "right" });
-  if (result.savings?.roi_percent) {
+  doc.text(usd(netSaving), 190, y + 9, { align: "right" });
+  if (certCost) {
     doc.setFontSize(8);
-    doc.text(`ROI ${result.savings.roi_percent}%`, 190, y + 3, { align: "right" });
+    doc.text(`ROI ${Math.round((netSaving / certCost) * 100)}%`, 190, y + 3, { align: "right" });
   }
   y += 20;
 
@@ -237,7 +247,7 @@ export function exportCertificatePDF(result: any, params: {
   doc.setTextColor(180, 40, 40);
   doc.setFontSize(7);
   doc.setFont("helvetica", "bold");
-  doc.text(es ? "⚠  ANÁLISIS ORIENTATIVO" : "⚠  INDICATIVE ANALYSIS", 18, y + 5);
+  doc.text(es ? "ANÁLISIS ORIENTATIVO" : "INDICATIVE ANALYSIS", 18, y + 5);
   doc.setFont("helvetica", "normal");
   const disc = es
     ? "Este documento es un análisis informativo de referencia. No constituye un certificado de origen válido ni asesoramiento legal o aduanero."
@@ -269,10 +279,10 @@ function costResultRows(
   y = row(doc, `${es ? "Precio comercial cotizado" : "Quoted commercial price"} (${incoterm})`, fmt(declaredValue), y);
 
   if (cost.already_in_price?.length) {
-    y = row(doc, es ? "Ya en el precio (no se re-suma)" : "Already in price (not re-added)", cost.already_in_price.join(" · "), y);
+    y = row(doc, es ? "Ya en el precio (no se re-suma)" : "Already in price (not re-added)", alreadyInPriceLabels(cost.already_in_price, es ? "es" : "en").join(" · "), y);
   }
   for (const li of cost.added_to_base ?? []) {
-    y = row(doc, `+ ${li.label_es}`, fmt(li.amount), y);
+    y = row(doc, `+ ${es ? li.label_es : li.label_en}`, fmt(li.amount), y);
   }
   y = row(doc, es ? "Base estimada para el arancel" : "Estimated duty base", fmt(cost.base_known), y, BLUE);
   y = row(
@@ -290,7 +300,7 @@ function costResultRows(
       doc,
       es ? "No informado" : "Not informed",
       (es ? "Falta: " : "Missing: ") +
-        cost.missing_base_components.join(", ") +
+        (es ? cost.missing_base_components : cost.missing_base_components_en ?? cost.missing_base_components).join(", ") +
         (es ? ". La estimación puede variar al incorporarlo(s). No se asume ningún valor." : ". The estimate may change once added. No value is assumed."),
       y,
       GOLD,
@@ -298,13 +308,15 @@ function costResultRows(
   }
 
   if (cost.completeness === "not_computable") {
-    y = row(doc, es ? "Estado" : "Status", cost.note_es || (es ? "No se puede estimar el arancel." : "The tariff cannot be estimated."), y, GOLD);
+    y = row(doc, es ? "Estado" : "Status", (es ? cost.note_es : cost.note_en) || (es ? "No se puede estimar el arancel." : "The tariff cannot be estimated."), y, GOLD);
     return y + 2;
   }
 
   y = row(doc, `${es ? "Arancel" : "Tariff"} (${cost.duty?.rate ?? "—"}% · ${es ? "referencial" : "referential"})`, fmt(cost.duty?.amount ?? 0), y, RED);
   y += 2;
 
+  // El recuadro no debe pisar el pie de página.
+  if (y > 252) { doc.addPage(); y = 20; }
   setFill(doc, DARK);
   doc.roundedRect(14, y, 182, 16, 3, 3, "F");
   setColor(doc, WHITE);
@@ -599,7 +611,7 @@ export function exportViabilityPDF(result: any, params: {
       doc.setFontSize(8);
       doc.setFont("helvetica", "normal");
       setColor(doc, RED);
-      doc.text(`⚠  ${p}`, 18, y); y += 6;
+      doc.text(`•  ${p}`, 18, y); y += 6;
     });
   }
 
